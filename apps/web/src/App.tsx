@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { Check } from './screens/Check';
 import { Landing } from './screens/Landing';
 
 // DEV일 때만 import가 남고, 프로덕션 빌드에서는 청크째 제거된다.
@@ -14,5 +15,7 @@ export function App() {
       </Suspense>
     );
   }
+  // 작업 03 임시 실기기 점검 화면 (07에서 제거)
+  if (location.pathname === '/check') return <Check />;
   return <Landing />;
 }

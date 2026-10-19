@@ -79,3 +79,4 @@ pnpm --filter web build           # 배포 빌드 → apps/web/dist
 ## 현재 상태
 
 - 2026-10-19: 작업 01·01b·02 완료 (뼈대, Node 22·헤더, 영수증·배지 렌더러와 `/dev/receipts`). 다음: 03 저장·공유 + 실기기 검증.
+- 2026-10-19: 작업 03 코드 완료 (`lib/env.ts`, `lib/share.ts`, 임시 `/check` 화면, `docs/device-check.md`). 배포 후 이지원의 실기기 검증 대기.
