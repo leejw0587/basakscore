@@ -80,4 +80,4 @@ pnpm --filter web build           # 배포 빌드 → apps/web/dist
 
 - 2026-10-19: 작업 01·01b·02 완료 (뼈대, Node 22·헤더, 영수증·배지 렌더러와 `/dev/receipts`). 다음: 03 저장·공유 + 실기기 검증.
 - 2026-10-19: 작업 03 코드 완료 (`lib/env.ts`, `lib/share.ts`, 임시 `/check` 화면, `docs/device-check.md`). 실기기 검증 통과. 다음: 04 영상 입력 + 디코딩 + Worker.
-- 2026-10-19: 작업 04 코드 완료 (`lib/decode.ts`, `lib/analyze.ts`, `worker/score.worker.ts` 골격, 랜딩 입력 버튼). `/?debug=1`로 디코딩 경로 확인. 실기기 확인 통과. 다음: 05 채점 엔진 v0 (Opus 권장).
+- 2026-10-19: 작업 04 코드 완료 (`lib/decode.ts`, `lib/analyze.ts`, `worker/score.worker.ts` 골격, 랜딩 입력 버튼). `/?debug=1`로 디코딩 경로 확인. 실기기 영상 확인 대기.
