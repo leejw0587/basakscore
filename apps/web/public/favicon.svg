@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- 다크 브라운 바탕 -->
-  <rect width="512" height="512" rx="112" fill="#1E0E06"/>
+  <!-- 잉크색 바탕, 앱의 ink 색 -->
+  <rect width="512" height="512" rx="112" fill="#1D1B18"/>
   <g transform="translate(256 256) scale(0.9) rotate(16) translate(-262 -262)">
-    <!-- 오렌지 낙엽과 줄기 -->
-    <path d="M300 54 C214 92 112 190 128 316 C140 398 204 442 262 444 C326 442 396 400 408 316 C426 198 380 104 300 54 Z" fill="#FF6B1A"/>
-    <path d="M262 440 C260 468 246 488 224 500" fill="none" stroke="#FF6B1A" stroke-width="32" stroke-linecap="round"/>
+    <!-- 낙엽과 줄기, 앱의 leaf 색 -->
+    <path d="M300 54 C214 92 112 190 128 316 C140 398 204 442 262 444 C326 442 396 400 408 316 C426 198 380 104 300 54 Z" fill="#D9692B"/>
+    <path d="M262 440 C260 468 246 488 224 500" fill="none" stroke="#D9692B" stroke-width="32" stroke-linecap="round"/>
     <!-- 바삭 소리: 낙엽에서 파내어 바탕색으로 보이는 3개의 음파 막대 -->
-    <g fill="none" stroke="#1E0E06" stroke-width="44" stroke-linecap="round">
+    <g fill="none" stroke="#1D1B18" stroke-width="44" stroke-linecap="round">
       <path d="M190 292 L190 334"/>
       <path d="M264 226 L264 378"/>
       <path d="M338 274 L338 350"/>
