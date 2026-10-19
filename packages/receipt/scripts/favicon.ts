@@ -1,61 +1,28 @@
 /**
- * favicon: 감열지 한 장(종이색 바탕, 테두리 없음)에 낙엽 한 장. 16×16 픽셀로 그리고 정수배로 키운다.
- * 색은 DESIGN.md §3.1 토큰만 쓴다 (종이 --paper, 잉크 --ink, 낙엽 --leaf).
- * 실행: pnpm favicon → apps/web/public/favicon.svg, favicon.ico, apple-touch-icon.png
+ * favicon 래스터 파일 만들기. 원본은 apps/web/public/favicon.svg (이지원이 만든 디자인)다.
+ * 실행: pnpm favicon → favicon.ico(16·32·48), apple-touch-icon.png(180)
+ * 아이폰 홈 화면 아이콘은 iOS가 모서리를 직접 깎으므로 둥근 모서리를 뺀 정사각형으로 그린다.
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { createCanvas } from '@napi-rs/canvas';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 
-const OUT = resolve(import.meta.dirname, '../../../apps/web/public');
-const N = 16;
-const COLOR = { paper: '#F5F2EB', ink: '#1D1B18', leaf: '#D9692B' } as const;
-type C = keyof typeof COLOR;
+const PUBLIC = resolve(import.meta.dirname, '../../../apps/web/public');
+const svg = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8');
+const square = svg.replace(/ rx="112"/, '');
 
-// 16×16 격자: 종이 바탕 → 낙엽(회전한 타원) → 잎맥·줄기
-const grid: C[][] = Array.from({ length: N }, () => Array.from({ length: N }, (): C => 'paper'));
-const R = Math.SQRT1_2;
-for (let y = 0; y < N; y++) {
-  for (let x = 0; x < N; x++) {
-    const dx = x + 0.5 - 8.6;
-    const dy = y + 0.5 - 7.4;
-    const m = dx * R - dy * R; // 낙엽의 긴 축 (왼쪽 아래 → 오른쪽 위)
-    const n = (dx + dy) * R; // 짧은 축
-    if ((m / 7.2) ** 2 + (n / 3.9) ** 2 <= 1) grid[y]![x] = Math.abs(n) < 0.55 && m > -5.6 ? 'ink' : 'leaf';
-  }
-}
-for (const [x, y] of [[3, 12], [2, 13], [1, 14]] as const) grid[y]![x] = 'ink'; // 줄기
-
-// SVG: 같은 색끼리 가로로 묶은 사각형
-const rects: string[] = [];
-for (let y = 0; y < N; y++) {
-  for (let x = 0; x < N; ) {
-    const c = grid[y]![x]!;
-    let w = 1;
-    while (x + w < N && grid[y]![x + w] === c) w++;
-    if (c !== 'paper') rects.push(`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${COLOR[c]}"/>`);
-    x += w;
-  }
-}
-writeFileSync(
-  join(OUT, 'favicon.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges"><rect width="${N}" height="${N}" fill="${COLOR.paper}"/>${rects.join('')}</svg>\n`,
-);
-
-function png(size: number): Buffer {
+async function png(source: string, size: number): Promise<Buffer> {
+  const img = await loadImage(Buffer.from(source));
   const canvas = createCanvas(size, size);
   const ctx = canvas.getContext('2d');
-  const k = size / N;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    ctx.fillStyle = COLOR[grid[y]![x]!];
-    ctx.fillRect(Math.round(x * k), Math.round(y * k), Math.ceil(k), Math.ceil(k));
-  }
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, size, size);
   return canvas.toBuffer('image/png');
 }
 
-// ICO: PNG를 그대로 담는다 (16·32·48)
+// ICO: PNG를 그대로 담는다
 const sizes = [16, 32, 48];
-const pngs = sizes.map(png);
+const pngs = await Promise.all(sizes.map((s) => png(svg, s)));
 const head = Buffer.alloc(6 + 16 * sizes.length);
 head.writeUInt16LE(1, 2);
 head.writeUInt16LE(sizes.length, 4);
@@ -70,8 +37,10 @@ sizes.forEach((s, i) => {
   head.writeUInt32LE(offset, e + 12);
   offset += pngs[i]!.length;
 });
-writeFileSync(join(OUT, 'favicon.ico'), Buffer.concat([head, ...pngs]));
-writeFileSync(join(OUT, 'apple-touch-icon.png'), png(180));
-// 미리보기(저장소에는 넣지 않는다)
-writeFileSync('/tmp/favicon-preview.png', png(256));
-console.log('저장: favicon.svg, favicon.ico, apple-touch-icon.png');
+writeFileSync(join(PUBLIC, 'favicon.ico'), Buffer.concat([head, ...pngs]));
+writeFileSync(join(PUBLIC, 'apple-touch-icon.png'), await png(square, 180));
+// 미리보기 (저장소에 넣지 않는다): 큰 것과 16px·32px 실제 크기
+writeFileSync('/tmp/favicon-preview.png', await png(svg, 256));
+writeFileSync('/tmp/favicon-16.png', pngs[0]!);
+writeFileSync('/tmp/favicon-32.png', pngs[1]!);
+console.log('저장: favicon.ico, apple-touch-icon.png');
