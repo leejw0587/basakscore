@@ -5,7 +5,7 @@ import { join } from 'node:path';
 // 콘솔 오류 0 상시 검사 (09). 위에서 일부러 막은 외부 스크립트의 로드 실패는 제외
 const errors = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|google-analytics\.com|daumcdn\.net/, (r) => r.abort());
+  await page.route(/googletagmanager\.com|google-analytics\.com|(daumcdn|kakaocdn)\.net/, (r) => r.abort());
   const list: string[] = [];
   errors.set(page, list);
   page.on('pageerror', (e) => list.push(`pageerror: ${e.message}`));

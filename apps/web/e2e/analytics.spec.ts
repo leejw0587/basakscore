@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // 실제 GA·광고 서버로는 아무것도 보내지 않는다. 이벤트는 window.dataLayer에 쌓인 것으로 확인한다.
 test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|google-analytics\.com|daumcdn\.net/, (r) => r.abort());
+  await page.route(/googletagmanager\.com|google-analytics\.com|(daumcdn|kakaocdn)\.net/, (r) => r.abort());
 });
 
 type Ev = { name: string; params: Record<string, unknown> };

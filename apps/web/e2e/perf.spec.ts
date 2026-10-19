@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
  */
 test.skip(!process.env.PERF, 'PERF=1일 때만');
 test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|google-analytics\.com|daumcdn\.net/, (r) => r.abort());
+  await page.route(/googletagmanager\.com|google-analytics\.com|(daumcdn|kakaocdn)\.net/, (r) => r.abort());
 });
 
 async function throttle(page: Page) {

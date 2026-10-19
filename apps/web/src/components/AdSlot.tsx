@@ -4,7 +4,7 @@ import { AD_LABEL } from '../lib/copy';
 /** 카카오 애드핏 단위 크기. AdFit에서 단위를 만들 때 같은 크기로 만든다 (SETUP-LOG.md) */
 const AD_W = 320;
 const AD_H = 100;
-const ADFIT_SCRIPT = 'https://t1.daumcdn.net/kas/static/ba.min.js';
+const ADFIT_SCRIPT = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
 
 const UNITS = {
   analyzing: import.meta.env.VITE_ADFIT_UNIT_ANALYZING as string | undefined,
