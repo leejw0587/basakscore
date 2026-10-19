@@ -116,6 +116,7 @@ File
 | 2 | 결과 화면에 PNG를 `<img>`로 크게 표시 + "이미지를 길게 눌러 저장하세요" 안내 | 1이 불가하거나 실패 |
 | 3 | "외부 브라우저에서 열기" 안내 띠 | 인스타 앱 내 브라우저에서 1·2 모두 어려울 때. Android는 `intent://` 링크로 Chrome 열기 버튼 제공, iOS는 "우측 상단 ··· → 외부 브라우저에서 열기" 안내 문구 |
 
+- **이미지 복사** (결과 화면의 별도 버튼): `navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])`. 성공하면 사용자가 인스타 스토리·릴스 편집 화면에서 붙여넣기로 바로 스티커를 붙일 수 있다. `ClipboardItem` 미지원·권한 거부·인앱 브라우저 실패 시 버튼을 숨기지 말고 "복사가 안 되면 스티커 저장을 이용하세요" 안내로 전환. 결과는 `sticker_saved`의 `share_method: 'clipboard'`로 기록.
 - PNG 생성: `canvas.toBlob('image/png')` → `File` (파일명 규칙 DESIGN.md §4.4).
 - 일반 다운로드(`<a download>`)는 인앱 브라우저에서 동작이 불안정하므로 1·2 이후의 보조 수단으로만.
 - **캡션 복사**: `navigator.clipboard.writeText` → 실패 시 숨김 textarea 선택 복사.
@@ -138,7 +139,7 @@ File
 | `analyze_start` | `source`(`camera`/`gallery`), `platform`, `in_app` | 영상 선택 직후 |
 | `analyze_success` | `score`, `score_bucket`, `grade`, `is_gold`, `calib_version`, `decode_path`, `proc_ms`, `platform`, `in_app`, `f_crisp`, `f_impact`, `f_density`, `f_decay`, `valid_steps` | 결과 표시 직전 |
 | `analyze_fail` | `fail_reason`(`DECODE_FAILED`/`TOO_SHORT`/`NO_CRUNCH`/`SILENT`), `decode_path`, `platform`, `in_app` | 예외 화면 표시 |
-| `sticker_saved` | `sticker_type`(`receipt`/`badge`), `share_method`(`share_api`/`long_press`/`download`) | 저장·공유 성공 추정 시 |
+| `sticker_saved` | `sticker_type`(`receipt`/`badge`), `share_method`(`share_api`/`clipboard`/`long_press`/`download`) | 저장·공유 성공 추정 시 |
 | `caption_copied` | — | |
 | `challenge_created` | `score_bucket` | 도전 링크 공유 |
 | `challenge_opened` | `score_bucket` | `?vs=` 있는 랜딩 진입 |
@@ -184,10 +185,11 @@ File
 | 항목 | 값 |
 |---|---|
 | Pages 프로젝트 | `basakscore` |
-| 빌드 명령 | `pnpm install && pnpm --filter web build` |
+| 빌드 명령 | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build` |
 | 출력 폴더 | `apps/web/dist` |
 | 커스텀 도메인 | `basakscore.online` (+ 기본 `basakscore.pages.dev`) |
-| 환경 변수 | `VITE_GA_ID=G-V454DDVGMH`, `VITE_ADFIT_UNIT_ANALYZING`, `VITE_ADFIT_UNIT_RESULT` |
+| 환경 변수 | `NODE_VERSION=22`, `VITE_GA_ID=G-V454DDVGMH`, `VITE_ADFIT_UNIT_ANALYZING`, `VITE_ADFIT_UNIT_RESULT` |
+| Node 버전 | 로컬·`.node-version`·Pages 모두 **22**로 통일 |
 | 캐시 (`_headers`) | `/assets/*`, `/fonts/*`: `Cache-Control: public, max-age=31536000, immutable`. `index.html`: `no-cache` |
 | 미리보기 배포 | PR마다 자동 (Pages 기본 기능). 실기기 테스트에 사용 |
 
