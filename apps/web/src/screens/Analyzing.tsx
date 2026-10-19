@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AdSlot } from '../components/AdSlot';
 import { Button } from '../components/Button';
 import { Header } from '../components/Header';
 import { Paper, PaperHead } from '../components/Paper';
@@ -36,6 +37,9 @@ export function Analyzing({ lines, onConfirm }: { lines: string[]; onConfirm?: (
             <Button onClick={onConfirm}>{ANALYZING.confirm}</Button>
           </div>
         )}
+        <div className="mt-8">
+          <AdSlot slot="analyzing" />
+        </div>
       </div>
     </div>
   );

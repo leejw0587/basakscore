@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Grade } from 'scoring';
+import { scoreBucket } from './analytics';
 import { challengeUrl, parseChallenge } from './challenge';
 import {
   ADVICE_LINES,
@@ -150,5 +151,16 @@ describe('재감정 이력 (SCORING.md §8.2)', () => {
         },
       }),
     ).toBe(false);
+  });
+});
+
+describe('score_bucket (ARCHITECTURE.md §6.3)', () => {
+  it('5점 단위 구간 문자열, ERR은 "ERR"', () => {
+    expect(scoreBucket(92.4)).toBe('90-95');
+    expect(scoreBucket(90)).toBe('90-95');
+    expect(scoreBucket(99.9)).toBe('95-100');
+    expect(scoreBucket(55.3)).toBe('55-60');
+    expect(scoreBucket(0)).toBe('0-5');
+    expect(scoreBucket(null)).toBe('ERR');
   });
 });

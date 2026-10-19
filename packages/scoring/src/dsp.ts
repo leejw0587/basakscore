@@ -202,9 +202,9 @@ export function analyzeSignal(samples: Float32Array, sr: number, p: Params, hook
     for (let m = startMs; m < endMs; m++) if (env[m]! > env[pk]!) pk = m;
     const peak = env[pk]!;
     const peakOverFloorDb = db(peak * peak) - noiseFloorDb;
-    let i90 = pk, i10 = pk;
+    let i90 = pk;
     while (i90 > startMs && env[i90 - 1]! >= 0.9 * peak) i90--;
-    i10 = i90;
+    let i10 = i90;
     while (i10 > startMs && env[i10 - 1]! >= 0.1 * peak) i10--;
     const attackMs = i90 - i10;
 

@@ -2,6 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+test.beforeEach(async ({ page }) => {
+  await page.route(/googletagmanager\.com|google-analytics\.com|daumcdn\.net/, (r) => r.abort());
+});
+
 const CAPTURES = join(import.meta.dirname, '../../../docs/design/captures');
 mkdirSync(CAPTURES, { recursive: true });
 
@@ -63,6 +67,7 @@ test.describe('랜딩', () => {
     await expect(page.getByText('영상은 기기 밖으로 나가지 않습니다')).toBeVisible();
     await expect(page.getByRole('link', { name: '개인정보처리방침' })).toBeVisible();
     await expect(page.getByText('친구의')).toHaveCount(0);
+    await expect(page.locator('[data-ad-slot]')).toHaveCount(0); // 랜딩에는 광고 없음
     await expect(page.getByAltText(/샘플 영수증/)).toBeVisible();
     await page.screenshot({ path: join(CAPTURES, `${info.project.name}-landing.png`), fullPage: true });
   });
@@ -83,6 +88,7 @@ test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) =>
   await page.goto('/');
   await upload(page, CRUNCH);
   await expect(page.getByText('> 오디오 추출')).toBeVisible();
+  await expect(page.locator('[data-ad-slot="analyzing"]')).toHaveText('광고'); // 단위 ID가 없으면 점선 자리표시
   await page.waitForTimeout(2500);
   await page.screenshot({ path: join(CAPTURES, `${name}-analyzing.png`) });
   // 감정이 끝나도 결과로 자동 이동하지 않는다. 버튼을 눌러야 넘어간다
@@ -99,6 +105,7 @@ test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) =>
   for (const label of ['스티커 저장', '이미지 복사', '미니 배지 저장', '캡션 복사', '친구에게 도전장 보내기', '다시 밟기 →']) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
+  await expect(page.locator('[data-ad-slot="result"]')).toHaveText('광고');
   await expect(page.getByText('이미 감정한 낙엽입니다')).toHaveCount(0);
   await expect(page.locator('p.sr-only')).toContainText('등급');
   await page.waitForTimeout(300);
@@ -125,4 +132,25 @@ test('예외 영수증: 소리 없음 · 바삭 신호 미검출', async ({ page
   await upload(page, SINE);
   await expect(page.getByText('바삭 신호 미검출')).toBeVisible({ timeout: 10_000 });
   await page.screenshot({ path: join(CAPTURES, `${name}-error-no-crunch.png`) });
+});
+
+test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음, 푸터에서 이동)', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: '소개' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '소개' })).toBeVisible();
+  await expect(page.getByText('CRISP가 듣는 것')).toBeVisible();
+  await expect(page.getByText('낙엽의 실제 품질을 보증하지 않습니다.')).toBeVisible();
+  await expect(page.locator('[data-ad-slot]')).toHaveCount(0);
+  await page.screenshot({ path: join(CAPTURES, `${info.project.name}-about.png`), fullPage: true });
+
+  await page.goto('/privacy');
+  await expect(page.getByRole('heading', { level: 1, name: '개인정보처리방침' })).toBeVisible();
+  await expect(page.getByText('보관 기간은 14개월입니다.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'support@basakscore.online' })).toHaveAttribute('href', 'mailto:support@basakscore.online');
+
+  await page.goto('/contact');
+  await expect(page.getByRole('heading', { level: 1, name: '문의' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'support@basakscore.online' })).toBeVisible();
+  await page.getByRole('link', { name: '바삭점수' }).click(); // 헤더 제목 = 첫 화면 링크
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
 });

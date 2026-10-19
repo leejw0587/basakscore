@@ -61,7 +61,7 @@
 | **Pretendard** | 400, 700 | 앱 UI 본문·버튼·안내문 (가독성용) |
 
 - **픽셀 폰트는 원래 크기의 정수배로만 쓴다.** Galmuri9 → 9px(또는 18px), Galmuri11 → 11·22·33·44px. 그 외 크기는 흐려진다. 영수증 본문의 10.5px·12px·46px 등은 Canvas에 3배로 그려 출력하므로 예외로 허용하되, **앱 UI(HTML)에서는 정수배 규칙을 지킨다.** 앱 헤더의 `CRISP v1.0`은 Galmuri11 11px.
-- 원본 파일: `docs/design/fonts/`. 앱에서는 `apps/web/public/fonts/`로 복사해서 쓴다.
+- 원본 파일: `docs/design/fonts/`. 앱에서는 `pnpm fonts`가 만든 서브셋(`apps/web/public/fonts/*.<해시>.woff2`, 합계 약 125KB)과 `styles/fonts.css`(@font-face, 자동 생성)를 쓴다.
 - **Galmuri는 서브셋 필수.** 영수증에 들어가는 글자는 COPY.md의 템플릿에서 모두 정해지므로, 빌드 시 COPY에 쓰인 글자 + 숫자 + 영문 + 기호만 남긴다 (ARCHITECTURE.md §8). 원본 약 500KB → 목표 60KB 이하.
 - Pretendard는 앱 UI 문구만 쓰므로 동일하게 서브셋한다.
 - Canvas에 그리기 전에 반드시 `document.fonts.load()`로 로드 완료를 확인한다. 확인 전에는 그리지 않는다.

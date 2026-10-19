@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "e2e": "pnpm --filter web e2e",
     "calibrate": "tsx calibration/run.ts",
-    "fonts": "node -e \"console.log('fonts: not implemented')\""
+    "fonts": "python3 scripts/subset-fonts.py",
+    "og": "pnpm --filter receipt og"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

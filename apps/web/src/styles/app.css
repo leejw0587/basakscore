@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './fonts.css';
 
 /* 기본 팔레트·폰트·그림자·둥글기를 비우고 DESIGN.md 토큰만 등록 */
 @theme inline {

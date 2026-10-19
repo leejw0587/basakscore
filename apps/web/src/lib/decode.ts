@@ -70,6 +70,7 @@ export async function decodeVideo(file: File, onFallback?: () => void): Promise<
       console.info('[decode] ffmpeg failed', e);
     }
   }
+  // eslint-disable-next-line no-useless-assignment -- 원본 참조를 일부러 끊는다 (메모리)
   buf = null; // 원본 참조 해제 (ARCHITECTURE.md §4)
   const decodeMs = Math.round(performance.now() - t0);
   if (!samples) {

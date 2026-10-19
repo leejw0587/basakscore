@@ -80,7 +80,7 @@ export const LANDING = {
   note: '영상은 기기 밖으로 나가지 않습니다',
   challenge: (score: string) => `친구의 ${score}점을 이겨보세요`,
   challengeErr: '친구가 측정기를 고장 냈습니다. 도전하시겠습니까?',
-  sampleAlt: '샘플 영수증. 바삭점수 92.4점, A+ 등급, 레전드 바삭',
+  sampleAlt: '샘플 영수증. 바삭점수 96.4점, A+ 등급, 레전드 바삭',
 } as const;
 
 /** §5.3 분석 중 — 인쇄되는 줄 */
@@ -141,3 +141,38 @@ export function receiptAlt(d: { score: number | null; grade: Grade; title: strin
   const subjects = SUBJECT_KEYS.map((k) => `${SUBJECT_NAMES[k]} ${d.subjects[k].toFixed(1)}`).join(', ');
   return `${head}, ${d.grade} 등급, ${d.title}. ${subjects}`;
 }
+
+/** §8 정적 페이지 */
+export const SUPPORT_EMAIL = 'support@basakscore.online';
+export const PAGES = {
+  about: {
+    title: '소개',
+    body: '바삭점수는 낙엽 밟는 영상을 올리면 분석 AI CRISP가 소리를 채점해 바삭점수(100점 만점)와 등급을 매기고, 인스타그램 스토리·릴스에 붙일 영수증 스티커를 만들어 주는 시즌 한정 서비스입니다.',
+    listenTitle: 'CRISP가 듣는 것',
+    listen: [
+      { name: '바삭도', text: '고음역 소리의 비율. 높을수록 바삭하게 들립니다.' },
+      { name: '타격감', text: '밟는 순간의 세기와 날카로움.' },
+      { name: '파열 밀도', text: '초당 터지는 미세한 파열음의 수.' },
+      { name: '여운', text: '바삭거림이 이어지는 시간.' },
+    ],
+    notice: '바삭점수는 재미를 위한 서비스입니다. 점수는 소리의 특징을 계산한 결과이며, 낙엽의 실제 품질을 보증하지 않습니다.',
+  },
+  privacy: {
+    title: '개인정보처리방침',
+    sections: [
+      { title: '수집하지 않는 것', text: '영상, 소리, 이름, 연락처를 수집하지 않습니다. 영상은 이용자의 기기 안에서만 처리되며 서버로 전송되지 않습니다.' },
+      { title: '수집하는 것', text: 'Google Analytics 4를 통해 이용 통계를 수집합니다. 쿠키, 대략적인 위치, 기기 정보, 분석 점수 등 개인을 식별하지 않는 익명 이벤트이며, 보관 기간은 14개월입니다.' },
+      { title: '브라우저 저장소', text: '같은 영상을 다시 감정했는지 확인하기 위해 점수 계산값의 해시를 브라우저에 저장합니다. 이 기록은 기기 밖으로 나가지 않습니다.' },
+      { title: '광고', text: '카카오 애드핏(승인 시 Google 애드센스 포함)이 자체 쿠키를 사용할 수 있습니다.' },
+      { title: '문의처', text: SUPPORT_EMAIL },
+    ],
+  },
+  contact: {
+    title: '문의',
+    body: (email: string) => `문의는 ${email} 으로 보내 주세요.`,
+    reply: '확인 후 순차적으로 답변드립니다.',
+  },
+} as const;
+
+/** §9 광고 자리표시 */
+export const AD_LABEL = '광고';

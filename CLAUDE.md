@@ -53,7 +53,8 @@ pnpm test                         # 전체 Vitest
 pnpm --filter scoring test        # 채점 모듈만
 pnpm e2e                          # Playwright (iPhone 13 / Pixel 7)
 pnpm calibrate                    # samples/ → packages/scoring/src/calibration.json
-pnpm fonts                        # COPY 기준 폰트 서브셋 (prebuild에 연결)
+pnpm fonts                        # COPY 기준 폰트 서브셋 (처음엔 python3 -m venv .venv && .venv/bin/pip install fonttools brotli). 빌드의 prebuild는 --check만
+pnpm og                           # apps/web/public/og.png 재생성
 pnpm --filter web build           # 배포 빌드 → apps/web/dist
 ```
 
@@ -86,3 +87,4 @@ pnpm --filter web build           # 배포 빌드 → apps/web/dist
 - 2026-10-19: ③ 바닥 소음을 무음 제외 p10으로 개정하고 다시 보정 (D-24). ρ 0.692 · 교차검증 0.653, 평균 66.9, 가중치 0.05/0.05/0.25/0.65, `NO_CRUNCH` 4→2.
 - 2026-10-19: 작업 07 완료 (랜딩·분석 중·결과·예외 화면, `lib/` copy·receipt-data·history·easter·challenge·printer, 앱 테스트 16개, e2e 10개, 캡션 `docs/design/captures/`). 임시 `/check` 제거. 미룬 것은 D-25. 다음: 08 계측·광고·정적 페이지·성능.
 - 2026-10-19: 점수 후하게(평균 80·표준편차 7.5, D-26), 분석 화면 5초 + `분석 결과 확인하기` 버튼(D-27), 낙엽 이미지 폐기(D-28). 다음: 08.
+- 2026-10-20: 작업 08 코드 완료 (`lib/analytics.ts` 이벤트 8종·`?internal=1`, `AdSlot`, 소개·개인정보처리방침·문의, 폰트 서브셋 125KB, OG 이미지, e2e 20개). 🧑 GA4 DebugView 확인 · 애드핏 가입 · 정적 페이지 문구 확인(D-29). 다음: 09 출시 점검.

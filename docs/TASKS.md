@@ -84,7 +84,7 @@
 - 완료 조건: 실제 영상 업로드 → 결과 → 저장까지 끊김 없이 동작 · DESIGN.md §2 금지 목록 위반 없음 · iPhone 13/Pixel 7 캡처 보고
 - 권장 모델: Sonnet
 
-## [ ] 08 · 계측·광고·정적 페이지·성능 (10/29)
+## [x] 08 · 계측·광고·정적 페이지·성능 (10/20) — 코드 완료. 🧑 GA4 DebugView 확인·애드핏 가입·단위 ID 입력 남음
 - 읽을 문서: ARCHITECTURE.md §6·§7·§8·§11, COPY.md §7·§8
 - 범위: `lib/analytics.ts` (이벤트 표 그대로, `?internal=1`) · `AdSlot` (단위 ID 비어 있으면 점선 자리표시) · 소개·개인정보처리방침·문의 페이지 · `scripts/subset-fonts.py` + `pnpm fonts` · OG 이미지 · `_headers`
 - 🧑 이지원: GA4 DebugView에서 이벤트 수신 확인 · 애드핏 가입·매체 등록(사이트 주소 필요) · 승인되면 단위 ID를 Pages 환경 변수에 입력

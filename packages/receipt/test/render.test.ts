@@ -8,7 +8,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { BADGE_SIZE, receiptSize, renderBadge, renderReceipt, SAMPLE_RECEIPTS } from '../src/index';
 import type { Ctx2D, ReceiptData } from '../src/index';
 
-const FONTS = resolve(__dirname, '../../../apps/web/public/fonts');
+// 앱의 public/fonts는 COPY 기준 서브셋이라, 테스트는 원본 폰트를 쓴다
+const FONTS = resolve(__dirname, '../../../docs/design/fonts');
 
 // Node 캔버스(skia)가 Galmuri woff2를 직접 읽지 못해 TTF로 풀어서 등록한다 (테스트 전용).
 beforeAll(async () => {

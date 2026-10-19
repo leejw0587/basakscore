@@ -176,7 +176,11 @@ File
 | LCP (4G, 중급 안드로이드) | 2초 이하 |
 | 분석 처리 시간 p95 | 15초 영상 기준 5초 이하 |
 
-- **폰트 서브셋**: `scripts/subset-fonts.py`(fonttools `pyftsubset`)가 `apps/web/src/lib/copy.ts`의 모든 문자열 + 숫자 + 영문 + 기호를 모아 Galmuri11/9, Plex Mono, Pretendard를 woff2로 서브셋한다. 문구를 바꾸면 다시 실행. 빌드 전 단계(`prebuild`)에 연결.
+- **폰트 서브셋 (구현됨)**: `scripts/subset-fonts.py`(fonttools)가 `apps/web/src/lib/copy.ts`의 모든 문자열 + 숫자 + 영문 + 기호를 모아 Galmuri11/9, Plex Mono, Pretendard를 woff2로 서브셋한다. 문구를 바꾸면 다시 실행. 빌드 전 단계(`prebuild`)에 연결.
+  - 글자는 `apps/web/src`와 `packages/receipt/src`의 문자열 리터럴·JSX 글자에서 모은다(주석·테스트·개발 화면 제외). 새 문구를 코드에 직접 쓰면 서브셋에 자동 포함되지만 `pnpm fonts`를 다시 돌려야 한다.
+  - 파일 이름에 해시를 넣는다 (`/fonts/*`는 immutable 캐시). `styles/fonts.css`는 자동 생성물이다.
+  - `apps/web`의 `prebuild`는 `--check`로 글자 집합이 커밋된 서브셋과 같은지만 확인하고 다르면 빌드를 멈춘다 (Pages 빌드에 fonttools를 설치하지 않으려는 구성).
+  - 처음 한 번: `python3 -m venv .venv && .venv/bin/pip install fonttools brotli`
 - 닉네임 등 자유 입력이 없으므로 서브셋으로 충분하다.
 
 ## 9. 배포

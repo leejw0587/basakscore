@@ -1,41 +1,4 @@
-/* DESIGN.md §3 토큰. 값은 임의로 바꾸지 않는다. */
-@font-face {
-  font-family: 'Galmuri11';
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Galmuri11.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Galmuri11';
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/Galmuri11-Bold.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Galmuri9';
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Galmuri9.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Pretendard';
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Pretendard-Regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Pretendard';
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/Pretendard-Bold.woff2') format('woff2');
-}
-
+/* DESIGN.md §3 토큰. 값은 임의로 바꾸지 않는다. @font-face는 scripts/subset-fonts.py가 fonts.css로 만든다. */
 :root {
   color-scheme: light;
 
