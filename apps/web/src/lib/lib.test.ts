@@ -5,7 +5,6 @@ import { challengeUrl, parseChallenge } from './challenge';
 import {
   ADVICE_LINES,
   ANNIVERSARY_ADVICE,
-  caption,
   ESTIMATE_LINES,
   GOLD_LINES,
   MEASURE_LINE,
@@ -95,15 +94,7 @@ describe('영수증 데이터', () => {
   });
 });
 
-describe('캡션·alt (COPY.md §6, DESIGN.md §8)', () => {
-  it('등급별 캡션', () => {
-    expect(caption('A+', '92.4', false)).toBe('내 낙엽 92.4점 나옴 #바삭점수');
-    expect(caption('B+', '79.5', false)).toBe('B+ 받은 낙엽 #바삭점수');
-    expect(caption('D', '55.0', false)).toBe('CRISP가 좀 박하네 #바삭점수');
-    expect(caption('F', '41.3', false)).toBe('내 낙엽 눅눅하대 #바삭점수');
-    expect(caption('S', '', false)).toBe('측정기 고장냄 #바삭점수');
-    expect(caption('A', '85.1', true)).toBe('골드 영수증 떴다 #바삭점수');
-  });
+describe('alt (DESIGN.md §8)', () => {
   it('alt는 DESIGN.md 예시와 같은 형식', () => {
     expect(receiptAlt({ score: 92.4, grade: 'A+', title: '레전드 바삭', subjects: { crisp: 94.1, impact: 88.7, density: 96, decay: 79.3 } })).toBe(
       '바삭점수 92.4점, A+ 등급, 레전드 바삭. 바삭도 94.1, 타격감 88.7, 파열 밀도 96.0, 여운 79.3',

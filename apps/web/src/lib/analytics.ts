@@ -31,7 +31,6 @@ export type Events = {
   };
   analyze_fail: Common & { fail_reason: ErrorCode; decode_path: DecodePath };
   sticker_saved: { sticker_type: 'receipt' | 'badge'; share_method: 'share_api' | 'clipboard' | 'long_press' | 'download' };
-  caption_copied: Record<string, never>;
   challenge_created: { score_bucket: string };
   challenge_opened: { score_bucket: string };
   debug_opened: Record<string, never>;

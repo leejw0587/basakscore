@@ -118,7 +118,6 @@ File
 - **이미지 복사** (결과 화면의 별도 버튼): `navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])`. 성공하면 사용자가 인스타 스토리·릴스 편집 화면에서 붙여넣기로 바로 스티커를 붙일 수 있다. `ClipboardItem` 미지원·권한 거부·인앱 브라우저 실패 시 버튼을 숨기지 말고 "복사가 안 되면 스티커 저장을 이용하세요" 안내로 전환. 결과는 `sticker_saved`의 `share_method: 'clipboard'`로 기록.
 - PNG 생성: `canvas.toBlob('image/png')` → `File` (파일명 규칙 DESIGN.md §4.4).
 - 일반 다운로드(`<a download>`)는 인앱 브라우저에서 동작이 불안정하므로 1·2 이후의 보조 수단으로만.
-- **캡션 복사**: `navigator.clipboard.writeText` → 실패 시 숨김 textarea 선택 복사.
 - **도전 링크**: `https://basakscore.online/?vs=92.4` (ERR이면 `?vs=err`). `navigator.share({ url, text })` → 실패 시 클립보드 복사.
   - `?vs=` 검증: `^(\d{1,2}\.\d|err)$`, 0.0~99.9 범위. 벗어나면 무시.
 - 인앱 브라우저 감지(`env.ts`): UA에 `Instagram`, `FBAN`/`FBAV`, `KAKAOTALK` 포함 여부. 결과는 `in_app` 매개변수로 기록.
@@ -139,7 +138,6 @@ File
 | `analyze_success` | `score`, `score_bucket`, `grade`, `is_gold`, `calib_version`, `decode_path`, `proc_ms`, `platform`, `in_app`, `f_crisp`, `f_impact`, `f_density`, `f_decay`, `valid_steps` | 결과 표시 직전 |
 | `analyze_fail` | `fail_reason`(`DECODE_FAILED`/`TOO_SHORT`/`NO_CRUNCH`/`SILENT`), `decode_path`, `platform`, `in_app` | 예외 화면 표시 |
 | `sticker_saved` | `sticker_type`(`receipt`/`badge`), `share_method`(`share_api`/`clipboard`/`long_press`/`download`) | 저장·공유 성공 추정 시 |
-| `caption_copied` | — | |
 | `challenge_created` | `score_bucket` | 도전 링크 공유 |
 | `challenge_opened` | `score_bucket` | `?vs=` 있는 랜딩 진입 |
 | `debug_opened` | — | 디버그 모드 진입 |

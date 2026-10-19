@@ -6,7 +6,7 @@ import { Header } from '../components/Header';
 import { ReceiptImage } from '../components/ReceiptImage';
 import { scoreBucket, track } from '../lib/analytics';
 import { challengeUrl } from '../lib/challenge';
-import { caption, challengeShareText, receiptAlt, RESULT } from '../lib/copy';
+import { challengeShareText, receiptAlt, RESULT } from '../lib/copy';
 import { chromeIntentUrl, detectEnv } from '../lib/env';
 import { badgeBlob, copyImage, copyText, shareFile, stickerBlob, stickerFileName } from '../lib/share';
 import { useBlobUrl } from '../lib/useBlobUrl';
@@ -78,17 +78,7 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
         <Button variant="secondary" onClick={() => save(() => badgeBlob(data), `basakscore-badge-${data.receiptNo}.png`, 'badge', 'badge')}>
           {labels.badge || RESULT.saveBadge}
         </Button>
-        <Button
-          variant="secondary"
-          onClick={async () => {
-            if (!(await copyText(caption(data.grade, scoreText ?? '', data.isGold)))) return;
-            flash('caption', RESULT.copied);
-            track('caption_copied', {});
-          }}
-        >
-          {labels.caption || RESULT.copyCaption}
-        </Button>
-        <Button variant="secondary" className="col-span-2" onClick={sendChallenge}>
+        <Button variant="secondary" onClick={sendChallenge}>
           {labels.challenge || RESULT.challenge}
         </Button>
       </div>
@@ -107,7 +97,7 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
       <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
-      <p className="mt-6 border-t border-ink pt-4 text-sm">{RESULT.howTo}</p>
+      <p className="mt-6 border-t border-ink pt-4 text-center text-sm break-keep">{RESULT.howTo}</p>
       <div className="mt-12">
         <AdSlot slot="result" />
       </div>

@@ -48,14 +48,13 @@ function crunch(sec: number): Float32Array {
 }
 const upload = (page: Page, buffer: Buffer, via = '앨범에서 선택') => page.getByLabel(via).setInputFiles({ name: 'leaf.wav', mimeType: 'audio/wav', buffer });
 
-test('GA4 이벤트: 시작 → 성공 → 캡션 복사 → 도전장, 매개변수 이름이 표와 같다', async ({ page, context, browserName }) => {
+test('GA4 이벤트: 시작 → 성공 → 도전장, 매개변수 이름이 표와 같다', async ({ page, context, browserName }) => {
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   await upload(page, wav(crunch(8)), '앨범에서 선택');
   await page.getByRole('button', { name: '분석 결과 확인하기' }).click({ timeout: 15_000 });
   await expect(page.getByRole('img', { name: /^바삭점수 / })).toBeVisible();
 
-  await page.getByRole('button', { name: '캡션 복사' }).click();
   await page.getByRole('button', { name: '친구에게 도전장 보내기' }).click();
   await page.waitForTimeout(500);
 
@@ -69,7 +68,6 @@ test('GA4 이벤트: 시작 → 성공 → 캡션 복사 → 도전장, 매개�
   );
   expect(ok.score_bucket).toMatch(/^\d{2}-\d{2,3}$/);
   expect(ok.decode_path).toBe('webaudio');
-  expect(by('caption_copied')).toHaveLength(1);
   expect(by('challenge_created')[0]?.params).toEqual({ score_bucket: ok.score_bucket });
   expect(by('analyze_fail')).toHaveLength(0);
 });

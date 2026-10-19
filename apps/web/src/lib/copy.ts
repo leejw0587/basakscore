@@ -100,7 +100,6 @@ export const RESULT = {
   saveSticker: '스티커 저장',
   copyImage: '이미지 복사',
   saveBadge: '미니 배지 저장',
-  copyCaption: '캡션 복사',
   challenge: '친구에게 도전장 보내기',
   again: '다시 밟기 →',
   howTo: '이미지 복사 후 스토리·릴스 편집 화면에서 붙여넣기, 또는 스티커 → 사진 → 저장한 영수증 선택',
@@ -123,15 +122,7 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
 };
 export const ERROR_RETRY = '다시 밟기';
 
-/** §6 캡션·도전 링크 문구. score는 소수 1자리 문자열 */
-export function caption(grade: Grade, score: string, isGold: boolean): string {
-  if (isGold) return '골드 영수증 떴다 #바삭점수';
-  if (grade === 'S') return '측정기 고장냄 #바삭점수';
-  if (grade === 'A+' || grade === 'A') return `내 낙엽 ${score}점 나옴 #바삭점수`;
-  if (grade === 'F') return '내 낙엽 눅눅하대 #바삭점수';
-  if (grade === 'C' || grade === 'D') return 'CRISP가 좀 박하네 #바삭점수';
-  return `${grade} 받은 낙엽 #바삭점수`;
-}
+/** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
 export const challengeShareText = (score: string | null, url: string) =>
   score === null ? `측정기 고장냈는데 너도 해볼래? ${url}` : `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
 
@@ -147,13 +138,27 @@ export const SUPPORT_EMAIL = 'support@basakscore.online';
 export const PAGES = {
   about: {
     title: '소개',
-    body: '바삭점수는 낙엽 밟는 영상을 올리면 분석 AI CRISP가 소리를 채점해 바삭점수(100점 만점)와 등급을 매기고, 인스타그램 스토리·릴스에 붙일 영수증 스티커를 만들어 주는 시즌 한정 서비스입니다.',
+    body: '바삭점수는 낙엽 밟는 영상을 올리면 자체 제작 분석 AI CRISP가 소리를 채점해 바삭점수(100점 만점)와 등급을 매기고, 인스타그램 스토리·릴스에 붙일 영수증 스티커를 만들어 주는 웹 서비스입니다.',
     listenTitle: 'CRISP가 듣는 것',
     listen: [
       { name: '바삭도', text: '고음역 소리의 비율. 높을수록 바삭하게 들립니다.' },
       { name: '타격감', text: '밟는 순간의 세기와 날카로움.' },
       { name: '파열 밀도', text: '초당 터지는 미세한 파열음의 수.' },
       { name: '여운', text: '바삭거림이 이어지는 시간.' },
+    ],
+    tipsTitle: '더 나은 결과를 받는 법',
+    tips: [
+      '바싹 마른 낙엽을 고르세요. 젖은 낙엽은 소리가 둔해 점수가 낮게 나옵니다.',
+      '여러 번 밟아 보세요. 가장 잘 밟은 몇 번의 소리로 채점합니다.',
+      '한 걸음씩 또렷하게 밟으세요. 소리가 겹치면 각각 인식되지 않습니다.',
+      '낙엽이 수북이 쌓인 곳이면 바삭거림이 오래 이어져 여운 점수에 유리합니다.',
+    ],
+    guideTitle: '권장 촬영 가이드',
+    guide: [
+      '길이는 3~15초가 좋습니다. 1초 미만은 분석할 수 없고, 15초를 넘으면 앞 15초만 사용합니다.',
+      '소리를 켜고 찍으세요. 음소거 영상은 분석할 수 없습니다.',
+      '휴대폰을 발 가까이에 두고, 마이크를 손으로 가리지 마세요.',
+      '바람·차 소리·말소리가 적은 곳이 좋습니다. 어느 정도는 걸러내지만 소음이 크면 밟는 소리를 놓칠 수 있습니다.',
     ],
     notice: '바삭점수는 재미를 위한 서비스입니다. 점수는 소리의 특징을 계산한 결과이며, 낙엽의 실제 품질을 보증하지 않습니다.',
   },

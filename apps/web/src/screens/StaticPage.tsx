@@ -6,10 +6,10 @@ import { PAGES, SUPPORT_EMAIL } from '../lib/copy';
 function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mx-auto min-h-screen w-full max-w-[420px] px-4">
-      <Header home />
+      <Header />
       <main className="pt-6">
         <h1 className="font-galmuri11 text-xl font-bold">{title}</h1>
-        <div className="mt-6 flex flex-col gap-4 text-base">{children}</div>
+        <div className="mt-6 flex flex-col gap-4 break-keep text-base">{children}</div>
       </main>
       <Footer />
     </div>
@@ -37,6 +37,18 @@ export function About() {
           </div>
         ))}
       </dl>
+      <h2 className={`${h2} mt-4`}>{p.tipsTitle}</h2>
+      <ul className="flex list-disc flex-col gap-2 pl-4">
+        {p.tips.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <h2 className={`${h2} mt-4`}>{p.guideTitle}</h2>
+      <ul className="flex list-disc flex-col gap-2 pl-4">
+        {p.guide.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
       <p className="border-t border-dashed border-ink pt-4 text-sm text-ink-soft">{p.notice}</p>
     </Page>
   );

@@ -102,17 +102,23 @@ test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) =>
 
   const img = page.getByRole('img', { name: /^바삭점수 / });
   await expect(img).toBeVisible({ timeout: 15_000 });
-  for (const label of ['스티커 저장', '이미지 복사', '미니 배지 저장', '캡션 복사', '친구에게 도전장 보내기', '다시 밟기 →']) {
+  for (const label of ['스티커 저장', '이미지 복사', '미니 배지 저장', '친구에게 도전장 보내기', '다시 밟기 →']) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(page.locator('[data-ad-slot="result"]')).toHaveText('광고');
   await expect(page.getByText('이미 감정한 낙엽입니다')).toHaveCount(0);
+  await expect(page.getByText('캡션 복사')).toHaveCount(0);
+  await expect(page.getByText('이미지 복사 후 스토리·릴스')).toHaveCSS('text-align', 'center');
   await expect(page.locator('p.sr-only')).toContainText('등급');
   await page.waitForTimeout(300);
   await page.screenshot({ path: join(CAPTURES, `${name}-result.png`), fullPage: true });
 
+  // 헤더의 '바삭점수'를 누르면 첫 화면으로 간다
+  await page.getByRole('link', { name: '바삭점수' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
+
   // 같은 영상을 다시 올리면 재감정
-  await page.getByText('다시 밟기 →').click();
+  await page.goto('/');
   await upload(page, CRUNCH);
   await page.getByRole('button', { name: '분석 결과 확인하기' }).click({ timeout: 15_000 });
   await expect(page.getByText('이미 감정한 낙엽입니다. 다시 해도 점수는 같습니다.')).toBeVisible({ timeout: 15_000 });
@@ -139,6 +145,9 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await page.getByRole('link', { name: '소개' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '소개' })).toBeVisible();
   await expect(page.getByText('CRISP가 듣는 것')).toBeVisible();
+  await expect(page.getByText('자체 제작 분석 AI CRISP')).toBeVisible();
+  await expect(page.getByText('더 나은 결과를 받는 법')).toBeVisible();
+  await expect(page.getByText('권장 촬영 가이드')).toBeVisible();
   await expect(page.getByText('낙엽의 실제 품질을 보증하지 않습니다.')).toBeVisible();
   await expect(page.locator('[data-ad-slot]')).toHaveCount(0);
   await page.screenshot({ path: join(CAPTURES, `${info.project.name}-about.png`), fullPage: true });
