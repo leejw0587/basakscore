@@ -104,7 +104,7 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
           )}
         </div>
       )}
-      <button type="button" className="mt-6 block text-base font-bold underline" onClick={onAgain}>
+      <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
       <p className="mt-6 border-t border-ink pt-4 text-sm">{RESULT.howTo}</p>

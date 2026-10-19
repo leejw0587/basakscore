@@ -3,21 +3,21 @@
   font-family: 'Galmuri11';
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/Galmuri11.82d1e3f5.woff2') format('woff2');
+  src: url('/fonts/Galmuri11.0fdea7b8.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Galmuri11';
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/Galmuri11-Bold.c6f32082.woff2') format('woff2');
+  src: url('/fonts/Galmuri11-Bold.b85c3eb7.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Galmuri9';
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/Galmuri9.e80526f2.woff2') format('woff2');
+  src: url('/fonts/Galmuri9.70b05b08.woff2') format('woff2');
 }
 
 @font-face {
@@ -31,12 +31,12 @@
   font-family: 'Pretendard';
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/Pretendard-Regular.2e9e4ac2.woff2') format('woff2');
+  src: url('/fonts/Pretendard-Regular.1db02199.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Pretendard';
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/Pretendard-Bold.a76ed39e.woff2') format('woff2');
+  src: url('/fonts/Pretendard-Bold.422a9134.woff2') format('woff2');
 }

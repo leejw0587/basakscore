@@ -64,7 +64,7 @@ test.describe('랜딩', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
     await expect(page.getByText('바로 찍기')).toBeVisible();
     await expect(page.getByText('앨범에서 선택')).toBeVisible();
-    await expect(page.getByText('영상은 기기 밖으로 나가지 않습니다')).toBeVisible();
+    await expect(page.getByText('업로드한 영상은 서버로 전송되지 않습니다.')).toBeVisible();
     await expect(page.getByRole('link', { name: '개인정보처리방침' })).toBeVisible();
     await expect(page.getByText('친구의')).toHaveCount(0);
     await expect(page.locator('[data-ad-slot]')).toHaveCount(0); // 랜딩에는 광고 없음

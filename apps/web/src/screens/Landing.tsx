@@ -44,8 +44,8 @@ export function Landing({ onFile }: { onFile: (file: File, source: 'camera' | 'g
           <input type="file" accept="video/*" className="sr-only" onChange={pick('gallery')} />
         </label>
       </div>
-      <p className="mt-3 text-xs text-ink-soft">{LANDING.note}</p>
-      <Footer />
+      <p className="mt-3 text-center text-xs text-ink-soft">{LANDING.note}</p>
+      <Footer center />
     </div>
   );
 }

@@ -77,7 +77,7 @@ export const LANDING = {
   headline: ['낙엽 밟고,', '점수 받고,', '자랑하기.'],
   camera: '바로 찍기',
   gallery: '앨범에서 선택',
-  note: '영상은 기기 밖으로 나가지 않습니다',
+  note: '업로드한 영상은 서버로 전송되지 않습니다.',
   challenge: (score: string) => `친구의 ${score}점을 이겨보세요`,
   challengeErr: '친구가 측정기를 고장 냈습니다. 도전하시겠습니까?',
   sampleAlt: '샘플 영수증. 바삭점수 96.4점, A+ 등급, 레전드 바삭',
