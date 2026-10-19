@@ -12,6 +12,7 @@ import { buildReceiptData, type ScoreOk } from './lib/receipt-data';
 import { Analyzing } from './screens/Analyzing';
 import { ErrorReceipt } from './screens/ErrorReceipt';
 import { Landing } from './screens/Landing';
+import { NotFound } from './screens/NotFound';
 import { Result } from './screens/Result';
 import { About, Contact, Privacy } from './screens/StaticPage';
 
@@ -56,6 +57,7 @@ export function App() {
       </Suspense>
     );
   }
+  if (location.pathname !== '/') return <NotFound />;
 
   async function run(file: File, source: 'camera' | 'gallery') {
     const env = detectEnv();

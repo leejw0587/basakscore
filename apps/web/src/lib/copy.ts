@@ -121,6 +121,7 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
   DECODE_FAILED: { title: '판독 불가', detail: '이 영상은 읽을 수 없습니다. 다른 영상으로 시도해 주세요.' },
 };
 export const ERROR_RETRY = '다시 밟기';
+export const NOT_FOUND = { title: '페이지를 찾을 수 없음', detail: '주소를 다시 확인해 주세요.', home: '첫 화면으로' };
 
 /** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
 /** 도전 공유 문구 (링크는 공유 시트의 url 항목으로 따로 보내 미리보기 카드가 뜨게 한다). S 등급이면 측정기 문구 */

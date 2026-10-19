@@ -186,3 +186,11 @@ test('favicon·OG 메타가 있고 파일이 받아진다', async ({ page, reque
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
 });
+
+test('404: 없는 주소는 예외 영수증, 버튼으로 첫 화면', async ({ page }, info) => {
+  await page.goto('/nope/zzz');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('페이지를 찾을 수 없음');
+  await page.screenshot({ path: join(CAPTURES, `${info.project.name}-404.png`) });
+  await page.getByRole('button', { name: '첫 화면으로' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
+});
