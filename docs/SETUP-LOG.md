@@ -42,6 +42,6 @@
 - 코드 상태: `AdSlot` 구현 완료 (2026-10-20). 단위 ID 환경 변수가 비어 있으면 점선 '광고' 자리표시가 나온다.
 - 광고 단위는 분석 중 화면용·결과 화면용 두 개를 **320×100**으로 만든다 (코드의 `AD_W`·`AD_H`와 같아야 한다). 다른 크기로 만들면 `AdSlot.tsx`의 상수도 바꾼다.
 - 승인되면 Cloudflare Pages 환경 변수 `VITE_ADFIT_UNIT_ANALYZING`, `VITE_ADFIT_UNIT_RESULT`에 단위 ID(`DAN-...`)를 넣고 재배포.
-- 애드핏 단위 `analyzing` = `DAN-T3e0lF6hYz7FHBY9` (320×100, 2026-10-20 생성). 스크립트는 애드핏 가이드의 `t1.kakaocdn.net/kas/static/ba.min.js`. `result` 단위는 아직.
+- 애드핏 단위 `analyzing` = `DAN-T3e0lF6hYz7FHBY9` (320×100, 2026-10-20 생성). 스크립트는 애드핏 가이드의 `t1.kakaocdn.net/kas/static/ba.min.js`. `result` = `DAN-J3oPCgkecFzCjXfG` (320×100, 2026-10-20 생성). 남은 것: Pages 환경 변수 입력·재배포.
 - [ ] 카카오 애드핏 가입·매체 등록 (사이트 주소 `https://basakscore.online`)
 - [ ] 애드센스 신청 (소개·개인정보처리방침·문의 페이지 배포 후)
