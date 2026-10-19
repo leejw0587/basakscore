@@ -71,7 +71,7 @@
 - 완료 조건: SCORING.md §10 테스트 전부 통과 (골든 파일은 06에서 추가) · 15초 입력 처리 시간이 Node 기준 1초 이내
 - 권장 모델: **Opus**
 
-## [ ] 06 · 기준값 보정 v0 (10/26~27)
+## [x] 06 · 기준값 보정 v0 (10/19) — ρ 0.607, 평균 66.5
 - 선행 조건 🧑: `samples/`에 길거리 낙엽 영상 30개 이상, 파일명에 귀로 매긴 점수 (`park_dry_85.mp4`)
 - 읽을 문서: SCORING.md §9
 - 범위: `calibration/run.ts` (Node ffmpeg로 디코딩 → 같은 scoring 모듈) · CDF 표 · 가중치 격자 탐색 · `calibration.json` v0 · `calibration/report-v0.md` (Python 그래프 포함) · 골든 파일 5개
