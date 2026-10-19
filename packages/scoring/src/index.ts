@@ -14,6 +14,7 @@ export type ScoreResult =
       ok: true;
       calibVersion: string;
       score: number; // 0~99.9
+      overCap: boolean; // 99.9를 넘어 잘렸다 (점수 자리에 99.9+로 표시)
       grade: Grade;
       subjects: Subjects; // 0~99.9
       raw: Subjects; // 원시 특징 (GA4 전송용)
@@ -79,27 +80,45 @@ export function invNorm(p: number): number {
 }
 
 /**
- * 점수 분포: 총점 분위 p → SCORE_MEAN + SCORE_STD × Φ⁻¹(p). 평균을 올리면 전체 점수가 후해진다.
- * 99.9를 넘는 값은 99.9로 자르고 숨은 등급 S가 된다 (상위 약 0.4%). 점수 자리에는 99.9가 그대로 표시된다.
+ * 점수 분포: 총점 분위 p → SCORE_MEAN + 표준편차 × Φ⁻¹(p). 위쪽(z>0)과 아래쪽(z<0) 표준편차가 다르다.
+ * - 평균을 올리면 전체 점수가 후해진다. 아래쪽 표준편차는 보정 표의 최저 근처(p = 0.05%)가 50점이 되도록 잡았다.
+ * - 99.9를 넘는 값은 99.9로 자르고(점수 자리에 `99.9+`로 표시, overCap) 99.0 이상은 숨은 등급 S다.
+ * - 보정 표의 최저 샘플보다 더 나쁜 영상은 50점 아래로 내려간다 (totalQuantile).
  */
 export const SCORE_MEAN = 80;
-export const SCORE_STD = 7.5;
+export const SCORE_STD_UP = 7.5;
+export const SCORE_STD_DOWN = 9.12;
+export const SCORE_CAP = 99.9;
+export const S_MIN = 99.0;
+const P_MIN = 0.0005;
+const P_MAX = 0.9995;
+/** 총점이 보정 표 최저보다 이만큼 낮아질 때마다 분위가 10배씩 작아진다 (눅눅한 영상의 50점 아래 구간) */
+const LOW_TAIL_T_PER_DECADE = 5;
 
-/** 등급 경계의 분위점(상위 3·10·20·35·50·70·90%)의 z값. 경계 점수 = 평균 + 표준편차 × z (SCORING.md §6) */
+const scoreAtZ = (z: number) => SCORE_MEAN + (z >= 0 ? SCORE_STD_UP : SCORE_STD_DOWN) * z;
+
+/** 등급 경계의 분위점(상위 3·10·20·35·50·70·90%)의 z값. 경계 점수 = scoreAtZ(z) (SCORING.md §6) */
 const GRADE_Z: [number, Grade][] = [
   [1.8808, 'A+'], [1.2816, 'A'], [0.8416, 'B+'], [0.3853, 'B'], [0, 'C+'], [-0.5244, 'C'], [-1.2816, 'D'],
 ];
-export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(SCORE_MEAN + SCORE_STD * z), g]);
+export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(scoreAtZ(z)), g]);
 
-/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. 99.9(상한)는 숨은 등급 S */
+/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. 99.0 이상은 숨은 등급 S */
 export function gradeOf(score: number): Grade {
-  if (score >= 99.9) return 'S';
+  if (score >= S_MIN) return 'S';
   return GRADE_CUTOFFS.find(([min]) => score >= min)?.[1] ?? 'F';
 }
 
-/** 총점 분위 p → 바삭점수. 0~99.9로 자른다 */
-export function scoreFromQuantile(p: number): number {
-  return clamp(round1(SCORE_MEAN + SCORE_STD * invNorm(clamp(p, 0.0005, 0.9995))), 0, 99.9);
+/** 총점 T → 분위 p. 표의 최솟값 아래는 분위를 계속 줄여 점수가 50 아래로 이어지게 한다 (경계에서 연속) */
+export function totalQuantile(table: number[], t: number): number {
+  const lo = table[0]!;
+  return t < lo ? P_MIN * 10 ** (-(lo - t) / LOW_TAIL_T_PER_DECADE) : Math.max(P_MIN, cdf(table, t));
+}
+
+/** 총점 분위 p → 바삭점수. 0~99.9로 자르고, 99.9를 넘었으면 overCap */
+export function scoreFromQuantile(p: number): { score: number; overCap: boolean } {
+  const raw = round1(scoreAtZ(invNorm(clamp(p, 1e-12, P_MAX))));
+  return { score: clamp(raw, 0, SCORE_CAP), overCap: raw > SCORE_CAP };
 }
 
 /** FNV-1a 32bit over 반올림 특징 4개 + 유효 밟기 수 + 길이(0.1초) */
@@ -139,7 +158,7 @@ export function score(input: Float32Array, sampleRate = SAMPLE_RATE, opts: Score
   const subjects = Object.fromEntries(KEYS.map((k) => [k, round1(clamp(100 * cdf(cal.cdf[k], raw[k]), 0, 99.9))])) as Subjects;
   opts.onStage?.('subjects');
   const total = KEYS.reduce((sum, k) => sum + cal.weights[k] * subjects[k], 0);
-  const finalScore = scoreFromQuantile(cdf(cal.cdf.total, total));
+  const { score: finalScore, overCap } = scoreFromQuantile(totalQuantile(cal.cdf.total, total));
 
   // ⑩ 등급·해시·골드
   const hash = analysisHash(raw, valid.length, round1(samples.length / sampleRate));
@@ -147,6 +166,7 @@ export function score(input: Float32Array, sampleRate = SAMPLE_RATE, opts: Score
     ok: true,
     calibVersion: cal.version,
     score: finalScore,
+    overCap,
     grade: gradeOf(finalScore),
     subjects,
     raw,

@@ -76,7 +76,7 @@ test.describe('랜딩', () => {
     await page.goto('/?vs=92.4');
     await expect(page.getByText('친구의 92.4점을 이겨보세요')).toBeVisible();
     await page.screenshot({ path: join(CAPTURES, `${info.project.name}-landing-challenge.png`) });
-    await page.goto('/?vs=99.9'); // S 등급 도전장
+    await page.goto('/?vs=99.0'); // S 등급(99.0 이상) 도전장
     await expect(page.getByText('친구가 측정기를 고장 냈습니다. 도전하시겠습니까?')).toBeVisible();
     await page.goto('/?vs=err'); // 예전 ERR 도전 링크는 무시한다
     await expect(page.getByText('친구')).toHaveCount(0);
@@ -164,4 +164,14 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await expect(page.getByRole('link', { name: 'support@basakscore.online' })).toBeVisible();
   await page.getByRole('link', { name: '바삭점수' }).click(); // 헤더 제목 = 첫 화면 링크
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
+});
+
+test('favicon·OG 메타가 있고 파일이 받아진다', async ({ page, request }) => {
+  await page.goto('/');
+  for (const href of ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/og.png']) {
+    const res = await request.get(href);
+    expect(res.status(), href).toBe(200);
+  }
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
 });

@@ -389,7 +389,7 @@ export function renderReceipt(ctx: Ctx2D, d: ReceiptData, options: RenderOptions
   text(ctx, T.totalLabel, cx, L.label, font(400, 11, G11), { align: 'center', sp: 1.1 });
 
   // 총점 + 등급 도장 (한 줄, 가운데 정렬, 도장이 숫자를 가리지 않음)
-  const big = d.score.toFixed(1);
+  const big = d.score.toFixed(1) + (d.overCap ? '+' : '');
   const bigFont = font(700, 46, G11);
   const bigSp = -0.92;
   const unitFont = font(700, 18, G11);
@@ -444,7 +444,7 @@ export function renderBadge(ctx: Ctx2D, d: ReceiptData, _options: RenderOptions)
   const bigF = font(700, 18, G11);
   const smallF = font(400, 12, G11);
   const parts: [string, string][] = [
-    [`${d.score.toFixed(1)}점`, bigF],
+    [`${d.score.toFixed(1)}${d.overCap ? '+' : ''}점`, bigF],
     [d.grade, bigF],
     [`${d.grade === 'S' ? T.overloadBadge : d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
   ];

@@ -1,3 +1,4 @@
+import { S_MIN } from 'scoring';
 import type { Challenge } from '../lib/challenge';
 import { LANDING } from '../lib/copy';
 
@@ -5,7 +6,7 @@ import { LANDING } from '../lib/copy';
 export function ChallengeBanner({ challenge }: { challenge: Challenge }) {
   return (
     <p className="mt-4 border border-dashed border-ink bg-paper px-4 py-3 text-base font-bold">
-      {challenge.score === '99.9' ? LANDING.challengeS : LANDING.challenge(challenge.score)}
+      {Number(challenge.score) >= S_MIN ? LANDING.challengeS : LANDING.challenge(challenge.score)}
     </p>
   );
 }

@@ -6915,7 +6915,7 @@
    "rho": 0.2583
   }
  ],
- "finalMean": 79.90000000000002,
+ "finalMean": 79.17647058823532,
  "finalRho": 0.6943320747549508,
  "samples": [
   {
@@ -6926,7 +6926,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 75,
+    "score": 73.9,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 82.7,
@@ -6958,7 +6959,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 76.9,
+    "score": 76.3,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 35.9,
@@ -6990,7 +6992,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 67.7,
+    "score": 65,
+    "overCap": false,
     "grade": "F",
     "subjects": {
      "crisp": 27.7,
@@ -7023,6 +7026,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 91.8,
+    "overCap": false,
     "grade": "A",
     "subjects": {
      "crisp": 90.2,
@@ -7055,6 +7059,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 85.2,
+    "overCap": false,
     "grade": "B",
     "subjects": {
      "crisp": 60.5,
@@ -7087,6 +7092,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 86.3,
+    "overCap": false,
     "grade": "B+",
     "subjects": {
      "crisp": 40,
@@ -7118,7 +7124,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 70.4,
+    "score": 68.3,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 16,
@@ -7150,7 +7157,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 79.2,
+    "score": 79,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 24.5,
@@ -7183,6 +7191,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 82,
+    "overCap": false,
     "grade": "C+",
     "subjects": {
      "crisp": 54.7,
@@ -7215,6 +7224,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 88.5,
+    "overCap": false,
     "grade": "B+",
     "subjects": {
      "crisp": 91.2,
@@ -7247,6 +7257,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 83.7,
+    "overCap": false,
     "grade": "B",
     "subjects": {
      "crisp": 69.3,
@@ -7278,7 +7289,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 74.1,
+    "score": 72.8,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 14.3,
@@ -7310,7 +7322,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 67.7,
+    "score": 65,
+    "overCap": false,
     "grade": "F",
     "subjects": {
      "crisp": 30.5,
@@ -7342,7 +7355,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 78.6,
+    "score": 78.3,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 0,
@@ -7375,6 +7389,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 84.4,
+    "overCap": false,
     "grade": "B",
     "subjects": {
      "crisp": 15,
@@ -7406,8 +7421,9 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 80,
-    "grade": "C+",
+    "score": 79.9,
+    "overCap": false,
+    "grade": "C",
     "subjects": {
      "crisp": 21,
      "impact": 43.1,
@@ -7448,7 +7464,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 73.5,
+    "score": 72.1,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 4.7,
@@ -7480,7 +7497,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 72.3,
+    "score": 70.7,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 40.5,
@@ -7512,7 +7530,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 77.9,
+    "score": 77.4,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 78.5,
@@ -7545,6 +7564,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 82.9,
+    "overCap": false,
     "grade": "B",
     "subjects": {
      "crisp": 69.9,
@@ -7577,6 +7597,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 81.7,
+    "overCap": false,
     "grade": "C+",
     "subjects": {
      "crisp": 96.7,
@@ -7608,7 +7629,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 70.4,
+    "score": 68.3,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 54.5,
@@ -7641,6 +7663,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 80.2,
+    "overCap": false,
     "grade": "C+",
     "subjects": {
      "crisp": 31.5,
@@ -7673,6 +7696,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 92.2,
+    "overCap": false,
     "grade": "A",
     "subjects": {
      "crisp": 76,
@@ -7705,6 +7729,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 82.9,
+    "overCap": false,
     "grade": "B",
     "subjects": {
      "crisp": 45.3,
@@ -7736,7 +7761,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 77.2,
+    "score": 76.6,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 5.1,
@@ -7769,6 +7795,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 87.7,
+    "overCap": false,
     "grade": "B+",
     "subjects": {
      "crisp": 9.3,
@@ -7801,6 +7828,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 86.7,
+    "overCap": false,
     "grade": "B+",
     "subjects": {
      "crisp": 89.8,
@@ -7833,6 +7861,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 99.9,
+    "overCap": true,
     "grade": "S",
     "subjects": {
      "crisp": 84.6,
@@ -7865,6 +7894,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 92.4,
+    "overCap": false,
     "grade": "A",
     "subjects": {
      "crisp": 60.1,
@@ -7897,6 +7927,7 @@
     "ok": true,
     "calibVersion": "v0",
     "score": 80.8,
+    "overCap": false,
     "grade": "C+",
     "subjects": {
      "crisp": 99.9,
@@ -7928,7 +7959,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 74.9,
+    "score": 73.8,
+    "overCap": false,
     "grade": "D",
     "subjects": {
      "crisp": 71.7,
@@ -7960,7 +7992,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 55.3,
+    "score": 50,
+    "overCap": false,
     "grade": "F",
     "subjects": {
      "crisp": 49,
@@ -7992,7 +8025,8 @@
    "result": {
     "ok": true,
     "calibVersion": "v0",
-    "score": 76.2,
+    "score": 75.3,
+    "overCap": false,
     "grade": "C",
     "subjects": {
      "crisp": 56.5,

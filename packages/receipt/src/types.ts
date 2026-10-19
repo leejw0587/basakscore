@@ -11,6 +11,8 @@ export type AnniversaryKey = '10.31' | '11.11' | '11.19';
 export interface ReceiptData {
   grade: Grade;
   score: number;
+  /** 99.9를 넘어 잘린 점수. 점수 자리에 `99.9+`로 그린다 */
+  overCap?: boolean;
   subjects: { crisp: number; impact: number; density: number; decay: number };
   /** 분석 해시 (FNV-1a 32bit). 바코드·도장 잉크 번짐의 시드 */
   hash: number;

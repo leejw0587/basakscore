@@ -123,13 +123,13 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
 export const ERROR_RETRY = '다시 밟기';
 
 /** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
-/** S 등급(점수 99.9)이면 측정기 문구 */
+/** 문장 다음 줄에 링크를 둔다. S 등급이면 측정기 문구 */
 export const challengeShareText = (score: string, isS: boolean, url: string) =>
-  isS ? `측정기 고장냈는데 너도 해볼래? ${url}` : `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
+  isS ? `측정기 고장냈는데 너도 해볼래?\n${url}` : `내 낙엽은 ${score}점. 이겨볼 사람?\n${url}`;
 
 /** §8(DESIGN) 접근성: 결과 영수증 alt·숨김 텍스트 */
-export function receiptAlt(d: { score: number; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {
-  const head = `바삭점수 ${d.score.toFixed(1)}점`;
+export function receiptAlt(d: { score: number; overCap?: boolean; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {
+  const head = `바삭점수 ${d.score.toFixed(1)}${d.overCap ? '+' : ''}점`;
   const subjects = SUBJECT_KEYS.map((k) => `${SUBJECT_NAMES[k]} ${d.subjects[k].toFixed(1)}`).join(', ');
   return `${head}, ${d.grade} 등급, ${d.title}. ${subjects}`;
 }

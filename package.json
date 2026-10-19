@@ -11,7 +11,8 @@
     "e2e": "pnpm --filter web e2e",
     "calibrate": "tsx calibration/run.ts",
     "fonts": "python3 scripts/subset-fonts.py",
-    "og": "pnpm --filter receipt og"
+    "og": "pnpm --filter receipt og",
+    "favicon": "pnpm --filter receipt favicon"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

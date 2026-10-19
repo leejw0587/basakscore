@@ -55,6 +55,7 @@ export function buildReceiptData(r: ScoreOk, now: Date, reappraisal: boolean): R
   return {
     grade: r.grade,
     score: r.score,
+    overCap: r.overCap,
     subjects: r.subjects,
     hash: r.hash,
     isGold: r.isGold,

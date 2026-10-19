@@ -8,7 +8,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "og": "tsx scripts/og.ts"
+    "og": "tsx scripts/og.ts",
+    "favicon": "tsx scripts/favicon.ts"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.0.11",

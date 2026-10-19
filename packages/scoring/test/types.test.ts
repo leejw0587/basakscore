@@ -9,6 +9,7 @@ describe('scoring 타입', () => {
       ok: true,
       calibVersion: 'v0',
       score: 92.4,
+      overCap: false,
       grade: 'A+',
       subjects: { crisp: 94.1, impact: 88.7, density: 96.0, decay: 79.3 },
       raw: { crisp: 0, impact: 0, density: 0, decay: 0 },

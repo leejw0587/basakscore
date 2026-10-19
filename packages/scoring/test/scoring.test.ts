@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lcg, synth } from './synth';
-import { analysisHash, analyzeSignal, calibration, gradeOf, SAMPLE_RATE as SR, score, scoreFromQuantile } from '../src/index';
+import { analysisHash, analyzeSignal, calibration, GRADE_CUTOFFS, gradeOf, SAMPLE_RATE as SR, score, scoreFromQuantile, totalQuantile } from '../src/index';
 
 describe('예외', () => {
   it('1초 미만 → TOO_SHORT', () => expect(score(synth('crunch', 0.9))).toEqual({ ok: false, code: 'TOO_SHORT' }));
@@ -74,25 +74,45 @@ describe('결정성', () => {
 
 describe('등급 경계', () => {
   const cases: [number, string, string][] = [
-    [94.1, 'A+', 'A'], [89.6, 'A', 'B+'], [86.3, 'B+', 'B'], [82.9, 'B', 'C+'],
-    [80.0, 'C+', 'C'], [76.1, 'C', 'D'], [70.4, 'D', 'F'],
+    [99.0, 'S', 'A+'], [94.1, 'A+', 'A'], [89.6, 'A', 'B+'], [86.3, 'B+', 'B'], [82.9, 'B', 'C+'],
+    [80.0, 'C+', 'C'], [75.2, 'C', 'D'], [68.3, 'D', 'F'],
   ];
   it.each(cases)('%s → %s, 0.1 아래 → %s', (b, up, down) => {
     expect(gradeOf(b)).toBe(up);
     expect(gradeOf(Math.round((b - 0.1) * 10) / 10)).toBe(down);
   });
-  it('99.9(상한) → S, 99.8 → A+, 0 → F', () => {
+  it('경계 표가 문서와 같다', () => {
+    expect(GRADE_CUTOFFS.map(([v]) => v)).toEqual([94.1, 89.6, 86.3, 82.9, 80, 75.2, 68.3]);
+  });
+  it('99.9 → S, 0 → F', () => {
     expect(gradeOf(99.9)).toBe('S');
-    expect(gradeOf(99.8)).toBe('A+');
     expect(gradeOf(0)).toBe('F');
   });
-  it('분위 → 점수: 중앙 80, 상한은 99.9로 자름, 하한 0 이상', () => {
-    expect(scoreFromQuantile(0.5)).toBe(80);
-    expect(scoreFromQuantile(0.97)).toBe(94.1);
-    expect(scoreFromQuantile(1)).toBe(99.9);
-    expect(scoreFromQuantile(0.997)).toBe(99.9);
-    expect(scoreFromQuantile(0.995)).toBe(99.3);
-    expect(scoreFromQuantile(0)).toBeGreaterThanOrEqual(0);
+});
+
+describe('점수 변환', () => {
+  it('분위 → 점수: 중앙 80, 위쪽 7.5·아래쪽 9.12 표준편차', () => {
+    expect(scoreFromQuantile(0.5).score).toBe(80);
+    expect(scoreFromQuantile(0.97).score).toBe(94.1);
+    expect(scoreFromQuantile(0.1).score).toBe(68.3);
+  });
+  it('보정 표 최저 근처(p=0.05%)는 50점', () => {
+    expect(scoreFromQuantile(0.0005).score).toBe(50);
+  });
+  it('상한: 99.9를 넘으면 99.9로 자르고 overCap', () => {
+    expect(scoreFromQuantile(0.996)).toEqual({ score: 99.9, overCap: false });
+    expect(scoreFromQuantile(0.997)).toEqual({ score: 99.9, overCap: true });
+    expect(scoreFromQuantile(1)).toEqual({ score: 99.9, overCap: true });
+  });
+  it('표 최저보다 나쁜 총점은 50점 아래로 이어지고, 경계에서 연속이며, 0 이상', () => {
+    const t = [20, 30, 40, 50, 60, 70, 80, 85, 90, 92, 94, 95, 96, 97, 98, 99, 99.5, 99.6, 99.7, 99.8, 99.9];
+    const at = (x: number) => scoreFromQuantile(totalQuantile(t, x)).score;
+    expect(at(20)).toBe(50);
+    expect(at(19.9)).toBeGreaterThan(49.5);
+    expect(at(15)).toBeLessThan(50);
+    expect(at(10)).toBeLessThan(at(15));
+    expect(at(0)).toBeGreaterThan(0);
+    expect(at(25)).toBeGreaterThanOrEqual(50);
   });
 });
 

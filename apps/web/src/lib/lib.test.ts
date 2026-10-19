@@ -9,6 +9,7 @@ import {
   GOLD_LINES,
   OVERLOAD_LINES,
   MEASURE_LINE,
+  challengeShareText,
   receiptAlt,
   TITLES,
   WEAKNESS_LINE,
@@ -28,6 +29,7 @@ const ok = (over: Partial<ScoreOk> = {}): ScoreOk => ({
   validSteps: 5,
   hash: 123456,
   isGold: false,
+  overCap: false,
   ...over,
 });
 
@@ -98,6 +100,16 @@ describe('alt (DESIGN.md §8)', () => {
     expect(receiptAlt({ score: 92.4, grade: 'A+', title: '레전드 바삭', subjects: { crisp: 94.1, impact: 88.7, density: 96, decay: 79.3 } })).toBe(
       '바삭점수 92.4점, A+ 등급, 레전드 바삭. 바삭도 94.1, 타격감 88.7, 파열 밀도 96.0, 여운 79.3',
     );
+  });
+});
+
+describe('도전 공유 문구 (COPY.md §6)', () => {
+  it('문장 다음 줄에 링크, S 등급은 측정기 문구', () => {
+    expect(challengeShareText('92.4', false, 'https://basakscore.online/?vs=92.4')).toBe('내 낙엽은 92.4점. 이겨볼 사람?\nhttps://basakscore.online/?vs=92.4');
+    expect(challengeShareText('99.9', true, 'https://basakscore.online/?vs=99.9')).toBe('측정기 고장냈는데 너도 해볼래?\nhttps://basakscore.online/?vs=99.9');
+  });
+  it('99.9를 넘은 점수는 alt에 99.9+', () => {
+    expect(receiptAlt({ score: 99.9, overCap: true, grade: 'S', title: '측정 한계 초과 · 99.9+', subjects: { crisp: 99, impact: 99, density: 99, decay: 99 } })).toContain('바삭점수 99.9+점, S 등급');
   });
 });
 

@@ -3,7 +3,7 @@ import type { AnniversaryKey, ReceiptData } from './types';
 
 /** 개발 미리보기·테스트·랜딩 샘플용 데이터. 문구는 COPY.md §2·§3에서, 점수는 SCORING.md §6 등급 경계(D-26)에 맞췄다. */
 
-type Base = Pick<ReceiptData, 'score' | 'subjects' | 'title' | 'comments' | 'receiptNo' | 'dateTime'>;
+type Base = Pick<ReceiptData, 'score' | 'overCap' | 'subjects' | 'title' | 'comments' | 'receiptNo' | 'dateTime'>;
 
 const s = (crisp: number, impact: number, density: number, decay: number) => ({ crisp, impact, density, decay });
 
@@ -16,7 +16,7 @@ const BY_GRADE: Record<Grade, Base> = {
   C: { score: 77.9, subjects: s(66.0, 58.4, 65.1, 57.7), title: '애매한 바삭', receiptNo: '1019-5128', dateTime: '2026.10.19 18:55', comments: ['초당 파열음 19회 검출.', '타격감 다소 약함.', '양지 쪽 낙엽을 권고합니다.'] },
   D: { score: 73.5, subjects: s(57.4, 49.9, 52.3, 61.0), title: '축축한 낙엽', receiptNo: '1019-6034', dateTime: '2026.10.19 19:02', comments: ['초당 파열음 12회 검출.', '습기 다량 감지.', '햇빛 건조를 권고합니다.'] },
   F: { score: 66.8, subjects: s(38.4, 45.0, 30.2, 52.7), title: '눅눅', receiptNo: '1019-3302', dateTime: '2026.10.19 19:20', comments: ['초당 파열음 8회 검출.', '수분 함량 높음 추정.', '3일 건조 후 재측정 권고.'] },
-  S: { score: 99.9, subjects: s(99.9, 99.2, 99.9, 97.8), title: '측정 한계 초과 · 99.9+', receiptNo: '1019-0001', dateTime: '2026.10.19 18:03', comments: ['계측 범위를 벗어났습니다.', 'CRISP 냉각 중.', '국가 관리가 필요합니다.'] },
+  S: { score: 99.9, overCap: true, subjects: s(99.9, 99.2, 99.9, 97.8), title: '측정 한계 초과 · 99.9+', receiptNo: '1019-0001', dateTime: '2026.10.19 18:03', comments: ['계측 범위를 벗어났습니다.', 'CRISP 냉각 중.', '국가 관리가 필요합니다.'] },
 };
 
 function make(grade: Grade, over: Partial<ReceiptData> = {}): ReceiptData {

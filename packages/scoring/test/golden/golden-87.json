@@ -2,6 +2,7 @@
   "ok": true,
   "calibVersion": "v0",
   "score": 92.2,
+  "overCap": false,
   "grade": "A",
   "subjects": {
     "crisp": 76,
