@@ -44,4 +44,4 @@
 - 승인되면 Cloudflare Pages 환경 변수 `VITE_ADFIT_UNIT_ANALYZING`, `VITE_ADFIT_UNIT_RESULT`에 단위 ID(`DAN-...`)를 넣고 재배포.
 - 애드핏 단위 `analyzing` = `DAN-T3e0lF6hYz7FHBY9` (320×100, 2026-10-20 생성). 스크립트는 애드핏 가이드의 `t1.kakaocdn.net/kas/static/ba.min.js`. `result` = `DAN-J3oPCgkecFzCjXfG` (320×100, 2026-10-20 생성). 남은 것: Pages 환경 변수 입력·재배포.
 - [ ] 카카오 애드핏 가입·매체 등록 (사이트 주소 `https://basakscore.online`)
-- [ ] 애드센스 신청 (소개·개인정보처리방침·문의 페이지 배포 후)
+- [x] 애드센스 신청 (2026-10-20, 소유 확인은 `ads.txt`, 심사 대기). 승인되면 광고 자리 결정(애드핏과의 관계) 필요
