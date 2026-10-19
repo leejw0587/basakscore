@@ -1,11 +1,5 @@
 {
   "permissions": {
-    "deny": [
-      "Read(./samples/**)",
-      "Read(./docs/design/fonts/**)",
-      "Read(./apps/web/public/fonts/**)",
-      "Read(./pnpm-lock.yaml)",
-      "Read(./Claude outputs/**)"
-    ]
+    "deny": []
   }
 }
