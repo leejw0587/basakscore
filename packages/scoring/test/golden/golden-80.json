@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "calibVersion": "v0",
+  "score": 68.2,
+  "isOverload": false,
+  "grade": "C+",
+  "subjects": {
+    "crisp": 67.2,
+    "impact": 89.3,
+    "density": 12.8,
+    "decay": 80
+  },
+  "raw": {
+    "crisp": 0.7116,
+    "impact": 24.46,
+    "density": 27.67,
+    "decay": 566
+  },
+  "measures": {
+    "crunchPerSec": 28,
+    "peakOverFloorDb": 28.1,
+    "decayMs": 566
+  },
+  "validSteps": 2,
+  "hash": 1811635229,
+  "isGold": false
+}

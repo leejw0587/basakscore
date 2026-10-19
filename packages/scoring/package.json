@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "fft.js": "^4.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5"
   }
 }

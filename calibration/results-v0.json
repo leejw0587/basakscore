@@ -1,0 +1,9674 @@
+{
+ "params": {
+  "hpfHz": 150,
+  "hfBandHz": [
+   3000,
+   10000
+  ],
+  "minPeakOverFloorDb": 12,
+  "minHfRatio": 0.25,
+  "minMicroTransients": 5
+ },
+ "exceptions": [
+  {
+   "file": "길거리 말소리 포함_90점.MOV",
+   "human": 90,
+   "code": "NO_CRUNCH"
+  },
+  {
+   "file": "길거리_62점_바삭함 크기 부족.MOV",
+   "human": 62,
+   "code": "NO_CRUNCH"
+  },
+  {
+   "file": "길거리_65점_지속력 바삭함 아쉬움.MOV",
+   "human": 65,
+   "code": "NO_CRUNCH"
+  },
+  {
+   "file": "실내 말소리 포함_69점_바삭함 부족.mov",
+   "human": 69,
+   "code": "NO_CRUNCH"
+  }
+ ],
+ "defaultRho": 0.3560289228833504,
+ "cvRho": 0.5345939445150514,
+ "perFeature": {
+  "crisp": 0.167553817831185,
+  "impact": 0.32795035319203464,
+  "density": 0.4171411039762141,
+  "decay": 0.5832376677122388
+ },
+ "best": {
+  "weights": {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.35
+  },
+  "rho": 0.6065338093450892
+ },
+ "top10": [
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.1,
+    "density": 0.5,
+    "decay": 0.35
+   },
+   "rho": 0.6065338093450892
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.15,
+    "density": 0.45,
+    "decay": 0.35
+   },
+   "rho": 0.5927698045944442
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.1,
+    "density": 0.45,
+    "decay": 0.4
+   },
+   "rho": 0.5900170036443152
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.05,
+    "density": 0.45,
+    "decay": 0.45
+   },
+   "rho": 0.5896499635176313
+  },
+  {
+   "weights": {
+    "crisp": 0.1,
+    "impact": 0.05,
+    "density": 0.5,
+    "decay": 0.35
+   },
+   "rho": 0.587814762884212
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.05,
+    "density": 0.4,
+    "decay": 0.5
+   },
+   "rho": 0.5856125221241089
+  },
+  {
+   "weights": {
+    "crisp": 0.1,
+    "impact": 0.1,
+    "density": 0.4,
+    "decay": 0.4
+   },
+   "rho": 0.5821256409206121
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.05,
+    "density": 0.55,
+    "decay": 0.35
+   },
+   "rho": 0.5780881995270896
+  },
+  {
+   "weights": {
+    "crisp": 0.1,
+    "impact": 0.05,
+    "density": 0.4,
+    "decay": 0.45
+   },
+   "rho": 0.5775376393370638
+  },
+  {
+   "weights": {
+    "crisp": 0.05,
+    "impact": 0.05,
+    "density": 0.35,
+    "decay": 0.55
+   },
+   "rho": 0.5755189186403025
+  }
+ ],
+ "grid": [
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.35,
+   "rho": 0.6065
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.35,
+   "rho": 0.5928
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.4,
+   "rho": 0.59
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.45,
+   "rho": 0.5896
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.35,
+   "rho": 0.5878
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.5,
+   "rho": 0.5856
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.4,
+   "rho": 0.5821
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.35,
+   "rho": 0.5781
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.45,
+   "rho": 0.5775
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.55,
+   "rho": 0.5755
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.65,
+   "rho": 0.5752
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.3,
+   "rho": 0.5731
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.75,
+   "rho": 0.5728
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.35,
+   "rho": 0.5717
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.8,
+   "rho": 0.5709
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.45,
+   "rho": 0.5707
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.4,
+   "rho": 0.5702
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.4,
+   "rho": 0.5698
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.35,
+   "rho": 0.5685
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.35,
+   "rho": 0.5684
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.4,
+   "rho": 0.5678
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.7,
+   "rho": 0.5669
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.45,
+   "rho": 0.5654
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.35,
+   "rho": 0.5652
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.55,
+   "rho": 0.5649
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.6,
+   "rho": 0.5643
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.45,
+   "rho": 0.5643
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.35,
+   "rho": 0.5641
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.5,
+   "rho": 0.5636
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.3,
+   "rho": 0.5636
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.3,
+   "rho": 0.5629
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.3,
+   "rho": 0.5621
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.85,
+   "rho": 0.5619
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.6,
+   "rho": 0.5618
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.55,
+   "rho": 0.561
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.7,
+   "rho": 0.5585
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.6,
+   "rho": 0.5581
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.3,
+   "rho": 0.5577
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.65,
+   "rho": 0.557
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.5,
+   "rho": 0.557
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.4,
+   "rho": 0.557
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.55,
+   "rho": 0.5566
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.5564
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.75,
+   "rho": 0.5562
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.4,
+   "rho": 0.5561
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.3,
+   "rho": 0.5553
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.45,
+   "rho": 0.5548
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.5,
+   "rho": 0.5542
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.3,
+   "rho": 0.5537
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.65,
+   "rho": 0.5528
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.4,
+   "rho": 0.5526
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.45,
+   "rho": 0.5524
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.3,
+   "rho": 0.5513
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.55,
+   "rho": 0.5504
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.5,
+   "rho": 0.5502
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.45,
+   "rho": 0.5474
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.3,
+   "rho": 0.5467
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.55,
+   "rho": 0.5463
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.5,
+   "rho": 0.546
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.4,
+   "rho": 0.5458
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.5,
+   "rho": 0.5454
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.6,
+   "rho": 0.5451
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.7,
+   "rho": 0.5451
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.65,
+   "rho": 0.5447
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.5,
+   "rho": 0.5447
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.8,
+   "rho": 0.5443
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.5,
+   "rho": 0.5441
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.35,
+   "rho": 0.5441
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.4,
+   "rho": 0.544
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.35,
+   "rho": 0.544
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.3,
+   "rho": 0.543
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.45,
+   "rho": 0.5429
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.8,
+   "rho": 0.5427
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.3,
+   "rho": 0.5427
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.7,
+   "rho": 0.5425
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.55,
+   "rho": 0.5421
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.75,
+   "rho": 0.5414
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.65,
+   "rho": 0.5412
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.45,
+   "rho": 0.5408
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.75,
+   "rho": 0.5399
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.4,
+   "rho": 0.5395
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.55,
+   "rho": 0.5394
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.65,
+   "rho": 0.5379
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.65,
+   "rho": 0.5375
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.6,
+   "rho": 0.5372
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.6,
+   "rho": 0.537
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.75,
+   "rho": 0.5357
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.7,
+   "rho": 0.5353
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.6,
+   "rho": 0.5351
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.3,
+   "rho": 0.535
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.35,
+   "rho": 0.535
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.5339
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.5,
+   "decay": 0.25,
+   "rho": 0.5337
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.6,
+   "decay": 0.25,
+   "rho": 0.5328
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.35,
+   "rho": 0.5328
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.4,
+   "rho": 0.532
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.65,
+   "rho": 0.5313
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.4,
+   "rho": 0.5313
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.7,
+   "rho": 0.5311
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.5309
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.75,
+   "rho": 0.5306
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.5,
+   "rho": 0.5298
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.6,
+   "rho": 0.5296
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.55,
+   "rho": 0.5293
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.6,
+   "rho": 0.5291
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.5285
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.45,
+   "rho": 0.5284
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.35,
+   "rho": 0.5282
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.528
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.5276
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.65,
+   "rho": 0.5276
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.5273
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.7,
+   "rho": 0.5269
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.55,
+   "decay": 0.25,
+   "rho": 0.5265
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.4,
+   "rho": 0.5263
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.5258
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.5258
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.55,
+   "rho": 0.5256
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.5256
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.7,
+   "rho": 0.5251
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.5245
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.45,
+   "rho": 0.5234
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.45,
+   "rho": 0.523
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.5225
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.5,
+   "rho": 0.5225
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.25,
+   "rho": 0.5223
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.5,
+   "rho": 0.5217
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.25,
+   "rho": 0.5214
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.45,
+   "decay": 0.25,
+   "rho": 0.521
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.5206
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.7,
+   "rho": 0.5201
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.25,
+   "rho": 0.5201
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.5192
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.45,
+   "rho": 0.5188
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.5184
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.5183
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.65,
+   "rho": 0.5179
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.5173
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.7,
+   "rho": 0.5172
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.6,
+   "rho": 0.517
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.517
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.5,
+   "rho": 0.5164
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.65,
+   "decay": 0.25,
+   "rho": 0.5157
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.5155
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.65,
+   "rho": 0.5151
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.515
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.25,
+   "rho": 0.5148
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.5,
+   "decay": 0.2,
+   "rho": 0.5144
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.55,
+   "rho": 0.5139
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.25,
+   "rho": 0.5133
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.3,
+   "rho": 0.5122
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.55,
+   "rho": 0.512
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.5107
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.6,
+   "rho": 0.5096
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.5096
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.25,
+   "rho": 0.5091
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.55,
+   "rho": 0.5084
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.5082
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.5076
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.6,
+   "rho": 0.5076
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.3,
+   "rho": 0.5071
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.65,
+   "decay": 0.2,
+   "rho": 0.5069
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.5067
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.5056
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.7,
+   "decay": 0.2,
+   "rho": 0.505
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.5,
+   "rho": 0.5039
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.3,
+   "rho": 0.5038
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.25,
+   "rho": 0.5036
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.65,
+   "rho": 0.5034
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.5032
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.5025
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.3,
+   "rho": 0.5016
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.5014
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.5012
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.5008
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.5,
+   "rho": 0.5005
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.5001
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4997
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.4995
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.4994
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.4992
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.35,
+   "rho": 0.4992
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.65,
+   "decay": 0.2,
+   "rho": 0.4989
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.4989
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4988
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4986
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.4979
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.6,
+   "decay": 0.2,
+   "rho": 0.4977
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4975
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.55,
+   "rho": 0.4973
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.6,
+   "rho": 0.4973
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.2,
+   "rho": 0.4966
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4964
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4961
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4961
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.4953
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.4951
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.2,
+   "rho": 0.495
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.4944
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4942
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.494
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.4,
+   "rho": 0.4933
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.55,
+   "decay": 0.2,
+   "rho": 0.4924
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.4924
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.4922
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.2,
+   "rho": 0.4922
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.4918
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.6,
+   "rho": 0.4915
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.75,
+   "decay": 0.15,
+   "rho": 0.4913
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.55,
+   "rho": 0.4909
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.5,
+   "decay": 0.2,
+   "rho": 0.4907
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4904
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4896
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.65,
+   "rho": 0.4889
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4885
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.45,
+   "rho": 0.4885
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.4882
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4878
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.4872
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.486
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4858
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.4,
+   "rho": 0.4858
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.6,
+   "decay": 0.2,
+   "rho": 0.4856
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.4856
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.4845
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.4843
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4839
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4836
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.25,
+   "rho": 0.4825
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.25,
+   "rho": 0.4823
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4823
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.4823
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.55,
+   "decay": 0.2,
+   "rho": 0.4821
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4817
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.481
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4806
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.25,
+   "rho": 0.4797
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.4797
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.7,
+   "decay": 0.15,
+   "rho": 0.479
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.479
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.4786
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.4786
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.35,
+   "rho": 0.4784
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.5,
+   "rho": 0.4784
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.6,
+   "rho": 0.4781
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4779
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.45,
+   "rho": 0.4779
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4777
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.4773
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4764
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.2,
+   "rho": 0.4762
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.4759
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.4753
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4748
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4746
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.4744
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.4737
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.4737
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.65,
+   "decay": 0.15,
+   "rho": 0.4733
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4729
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.65,
+   "rho": 0.4727
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.3,
+   "rho": 0.472
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4716
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4715
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.65,
+   "decay": 0.15,
+   "rho": 0.4711
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.4711
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.4711
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4709
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.6,
+   "decay": 0.15,
+   "rho": 0.4709
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.4709
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.4707
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4705
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.4705
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4704
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.4704
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4702
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4696
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.75,
+   "decay": 0.1,
+   "rho": 0.4696
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4696
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.8,
+   "decay": 0.05,
+   "rho": 0.4691
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4691
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.55,
+   "rho": 0.4691
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.4691
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4687
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.2,
+   "rho": 0.4685
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.6,
+   "decay": 0.15,
+   "rho": 0.468
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4676
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.4671
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4661
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.466
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.466
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.6,
+   "decay": 0.1,
+   "rho": 0.4658
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4647
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.7,
+   "decay": 0.1,
+   "rho": 0.4645
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.4636
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.4634
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4627
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4627
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.4627
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4625
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4619
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4619
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4612
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4612
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.461
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.461
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.461
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.45,
+   "rho": 0.461
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.461
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.65,
+   "decay": 0.1,
+   "rho": 0.4608
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.7,
+   "decay": 0.15,
+   "rho": 0.4606
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.65,
+   "decay": 0.15,
+   "rho": 0.4606
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4605
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.6,
+   "decay": 0.15,
+   "rho": 0.4605
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.4605
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.65,
+   "rho": 0.4605
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.4599
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.6,
+   "rho": 0.4599
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4599
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4597
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4597
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.4595
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.4592
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.459
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.55,
+   "decay": 0.15,
+   "rho": 0.4588
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4586
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4586
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.4579
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4577
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4575
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.55,
+   "decay": 0.15,
+   "rho": 0.4573
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.457
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4566
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.4562
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4562
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4562
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.456
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.1,
+   "density": 0.75,
+   "decay": 0.1,
+   "rho": 0.4559
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.4555
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.4555
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.2,
+   "rho": 0.4549
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4546
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4544
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.25,
+   "rho": 0.4542
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4537
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.15,
+   "rho": 0.4524
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.65,
+   "decay": 0.1,
+   "rho": 0.4522
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.452
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.55,
+   "decay": 0.15,
+   "rho": 0.4515
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4509
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.7,
+   "decay": 0.1,
+   "rho": 0.4507
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.7,
+   "decay": 0.1,
+   "rho": 0.4507
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.4507
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.8,
+   "decay": 0.1,
+   "rho": 0.45
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4498
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.4498
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.4496
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.05,
+   "density": 0.8,
+   "decay": 0.05,
+   "rho": 0.4494
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4493
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.15,
+   "rho": 0.4493
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4493
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4493
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4493
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.449
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.15,
+   "rho": 0.4489
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4489
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4487
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.4487
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.3,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.4485
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.5,
+   "rho": 0.4485
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.4483
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4482
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.55,
+   "rho": 0.448
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4474
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.65,
+   "decay": 0.1,
+   "rho": 0.4472
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.2,
+   "rho": 0.4469
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.15,
+   "density": 0.75,
+   "decay": 0.05,
+   "rho": 0.446
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.1,
+   "density": 0.7,
+   "decay": 0.05,
+   "rho": 0.446
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4454
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.4452
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.6,
+   "decay": 0.1,
+   "rho": 0.445
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4449
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.05,
+   "density": 0.75,
+   "decay": 0.05,
+   "rho": 0.4447
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4445
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.4443
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.4,
+   "rho": 0.4443
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.25,
+   "density": 0.65,
+   "decay": 0.05,
+   "rho": 0.4438
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.4438
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4434
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.3,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.4432
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4427
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.65,
+   "decay": 0.1,
+   "rho": 0.4425
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.6,
+   "decay": 0.1,
+   "rho": 0.4417
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.4408
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.4408
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.25,
+   "rho": 0.4405
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.4399
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.4399
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4399
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4399
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4399
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.35,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.4397
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.4395
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.4393
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.45,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.4392
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4386
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.4386
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4382
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.4379
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4379
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4373
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4373
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4366
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4355
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.4353
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.4351
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.4,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.4346
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4346
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.4344
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4344
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.4342
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.434
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.4333
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.05,
+   "density": 0.85,
+   "decay": 0.05,
+   "rho": 0.4331
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.25,
+   "rho": 0.4331
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.6,
+   "decay": 0.1,
+   "rho": 0.4327
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4327
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4324
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4322
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4316
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.15,
+   "density": 0.7,
+   "decay": 0.05,
+   "rho": 0.4309
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.2,
+   "density": 0.7,
+   "decay": 0.05,
+   "rho": 0.4305
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.4304
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.4304
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.43
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.4298
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.25,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.4298
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.05,
+   "density": 0.7,
+   "decay": 0.05,
+   "rho": 0.4298
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.1,
+   "density": 0.75,
+   "decay": 0.05,
+   "rho": 0.4294
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.4291
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.3,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.4287
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.4278
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.4276
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.4271
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.4271
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4271
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4269
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.4269
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.4263
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.426
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4258
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.4254
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.4252
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4252
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.35,
+   "rho": 0.4252
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.25,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.425
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.4245
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4236
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.35,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.4234
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4234
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.4232
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4232
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.423
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.4228
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.4228
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.4226
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4226
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.4225
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4219
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4217
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4217
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4214
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.4212
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.2,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.421
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.4208
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4206
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.2,
+   "rho": 0.4206
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.5,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.4201
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.4201
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.4201
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.15,
+   "density": 0.65,
+   "decay": 0.05,
+   "rho": 0.4197
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.4195
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.25,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.419
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.419
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.4184
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.4181
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4181
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.2,
+   "density": 0.65,
+   "decay": 0.05,
+   "rho": 0.4179
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.4175
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.4173
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.417
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.4168
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.1,
+   "rho": 0.4168
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.4168
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.4162
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4162
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.416
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.4159
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.4153
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4153
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.4149
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.4149
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4146
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.4146
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.4144
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.3,
+   "rho": 0.4144
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.45,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.4138
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.4138
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.4131
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.4124
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.4118
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.4118
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.4116
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.4115
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.4107
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.4104
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.4096
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4096
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.4,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.4089
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.4085
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.15,
+   "rho": 0.4085
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.4085
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.4,
+   "rho": 0.4083
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.4078
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.4,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.4074
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.4074
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.05,
+   "density": 0.65,
+   "decay": 0.05,
+   "rho": 0.4072
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.4072
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.15,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.4061
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.2,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.4059
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.4052
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.1,
+   "density": 0.65,
+   "decay": 0.05,
+   "rho": 0.4052
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.405
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.4048
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.2,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.4045
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.4041
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.4039
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.403
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.2,
+   "rho": 0.4028
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.4025
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.4021
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.4019
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.4012
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.25,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.4006
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.4003
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.3999
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.15,
+   "rho": 0.3993
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.399
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.399
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3986
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3984
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.3984
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.3982
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.3975
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3973
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3968
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.3968
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.3966
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3964
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3964
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3964
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.1,
+   "rho": 0.396
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.35,
+   "rho": 0.396
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3959
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3955
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3953
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3948
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.15,
+   "rho": 0.3946
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.394
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3938
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.3933
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.45,
+   "rho": 0.3929
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.15,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.3927
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.1,
+   "density": 0.6,
+   "decay": 0.05,
+   "rho": 0.3924
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.3922
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.392
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3916
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3914
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.5,
+   "rho": 0.3913
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3902
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3898
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3894
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.3892
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.3892
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.3887
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.3,
+   "rho": 0.3881
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.2,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.388
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.387
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.3867
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.3867
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3856
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3854
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.3852
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3848
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3847
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.3847
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3841
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.3837
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3834
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.1,
+   "rho": 0.3828
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.3826
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.65,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3825
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3825
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.3819
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3815
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3814
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.1,
+   "density": 0.55,
+   "decay": 0.05,
+   "rho": 0.3814
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3812
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.381
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.381
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3806
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3806
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.65,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3799
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3797
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3795
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.15,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.3788
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3788
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.6,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3777
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.3775
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3773
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.377
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.3768
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.65,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3762
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3762
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3753
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3751
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.3746
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3746
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.374
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3735
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3731
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.25,
+   "rho": 0.3731
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.5,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3729
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.25,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3714
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.3714
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.3714
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.3713
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3713
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3711
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3707
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3696
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3694
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3692
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.3691
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.3691
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.15,
+   "rho": 0.3691
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.368
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.15,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.3667
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.2,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3656
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3654
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3643
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.35,
+   "rho": 0.3641
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3639
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3636
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3634
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.1,
+   "rho": 0.3632
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.3632
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.6,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.363
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3628
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3621
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3617
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.7,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3615
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.1,
+   "rho": 0.3612
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3612
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.7,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.361
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.3,
+   "rho": 0.3604
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3602
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.3595
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3591
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.3591
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3584
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3584
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.1,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.3577
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.3577
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3577
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3575
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3575
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.05,
+   "density": 0.5,
+   "decay": 0.05,
+   "rho": 0.3562
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.356
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.3558
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.2,
+   "rho": 0.3547
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3533
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3533
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.3531
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.55,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3527
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3525
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.2,
+   "rho": 0.3511
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.3509
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3505
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3505
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3503
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3503
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.6,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3502
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3502
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.35
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3491
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.4,
+   "rho": 0.3491
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3485
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3481
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3481
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3474
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3472
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.347
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.25,
+   "rho": 0.3469
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3463
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.45,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3461
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3456
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3456
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3452
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.345
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.345
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3448
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3448
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3448
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3439
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.3439
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.343
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.343
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3428
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.3,
+   "rho": 0.3428
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3423
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.35,
+   "rho": 0.3423
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3421
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3417
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.3412
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.7,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3406
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3406
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.3404
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.35,
+   "rho": 0.3393
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.65,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3391
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.65,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.3388
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3382
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.6,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3379
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.35,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3379
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.3379
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.75,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3368
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.45,
+   "rho": 0.3366
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3355
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3355
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3355
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.3,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3353
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3351
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3347
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.3344
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3342
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.334
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.334
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.334
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3338
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3336
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3336
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3335
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3335
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3325
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3324
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.332
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.332
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3316
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.45,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3309
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.05,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.3309
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.65,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3307
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.5,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3302
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.4,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3302
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.3302
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3298
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.2,
+   "rho": 0.3296
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.65,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3289
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3289
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.3285
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.3283
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.25,
+   "rho": 0.3283
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3274
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.4,
+   "rho": 0.3272
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3272
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.75,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3267
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.5,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3265
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3265
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3252
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.325
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.25,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3245
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.1,
+   "density": 0.45,
+   "decay": 0.05,
+   "rho": 0.3243
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.15,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3243
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.7,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3234
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3232
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.55,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3228
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3228
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.15,
+   "rho": 0.3228
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3226
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.25,
+   "rho": 0.3223
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3219
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3213
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3213
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.321
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.85,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.3208
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3202
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.55,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3197
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.35,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3197
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3193
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.319
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3175
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.45,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3171
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.6,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3166
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.6,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.316
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.55,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.3158
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.55,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.3158
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.8,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.3157
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.75,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.3155
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.5,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3155
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.3151
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.45,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.3147
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.65,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3142
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.3142
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.4,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3133
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.7,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.3131
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.55,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3129
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3129
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.3,
+   "rho": 0.3129
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.6,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.312
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.8,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.3118
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.3116
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.3114
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.3114
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.6,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3113
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.65,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3111
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.3111
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3109
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.1,
+   "density": 0.4,
+   "decay": 0.05,
+   "rho": 0.3103
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3101
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.2,
+   "rho": 0.3101
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.15,
+   "rho": 0.31
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.31
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.309
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.3089
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3081
+  },
+  {
+   "crisp": 0.05,
+   "impact": 0.7,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3074
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.1,
+   "rho": 0.307
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.7,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.3067
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.3063
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.7,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3057
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3057
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.3,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.3052
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.6,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3048
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.6,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.3045
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.3041
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.65,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3039
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.3039
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.3024
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.75,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.3023
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.3023
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3021
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.3008
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.3006
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.2999
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.2997
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.299
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.2984
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.5,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.298
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.2979
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.2975
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.2,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.2969
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.5,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2968
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.35,
+   "decay": 0.05,
+   "rho": 0.2968
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.296
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.295
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.65,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2942
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.294
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.25,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2925
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.2914
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2911
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.65,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2905
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.55,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2905
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.35,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.29
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.6,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2883
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.45,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2883
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.55,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2879
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.2874
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.7,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.287
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.1,
+   "rho": 0.2868
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.75,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2865
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.4,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2854
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.65,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.285
+  },
+  {
+   "crisp": 0.2,
+   "impact": 0.7,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.285
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.285
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.2846
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.2832
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.2832
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.1,
+   "rho": 0.2824
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.2813
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.65,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.281
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.25,
+   "rho": 0.281
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2806
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.2,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2806
+  },
+  {
+   "crisp": 0.1,
+   "impact": 0.8,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2799
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.2795
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.2788
+  },
+  {
+   "crisp": 0.25,
+   "impact": 0.65,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.278
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.15,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.278
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2778
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.55,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2769
+  },
+  {
+   "crisp": 0.3,
+   "impact": 0.6,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2767
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2764
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.05,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.2753
+  },
+  {
+   "crisp": 0.35,
+   "impact": 0.5,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2751
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.274
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.15,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.2738
+  },
+  {
+   "crisp": 0.15,
+   "impact": 0.75,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2736
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2696
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.45,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2689
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2679
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.15,
+   "rho": 0.2674
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.1,
+   "density": 0.25,
+   "decay": 0.05,
+   "rho": 0.2659
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.3,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2657
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.35,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2657
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.1,
+   "density": 0.3,
+   "decay": 0.05,
+   "rho": 0.2657
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2635
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.263
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.2,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2619
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.2619
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.2,
+   "rho": 0.2615
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2608
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.2586
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.25,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2584
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.2564
+  },
+  {
+   "crisp": 0.4,
+   "impact": 0.5,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2555
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.15,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2555
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.2551
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2545
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.2,
+   "rho": 0.2538
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2538
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.1,
+   "rho": 0.2527
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.2525
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.4,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2503
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.25
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.25,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2461
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.15,
+   "rho": 0.2452
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.1,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2452
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2435
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.2428
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.15,
+   "rho": 0.2428
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2417
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2411
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.15,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.241
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.05,
+   "density": 0.2,
+   "decay": 0.05,
+   "rho": 0.2399
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.4,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2388
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.3,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2375
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.1,
+   "rho": 0.2367
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.2,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2356
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2344
+  },
+  {
+   "crisp": 0.5,
+   "impact": 0.35,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2322
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.15,
+   "rho": 0.2322
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2316
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.15,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2296
+  },
+  {
+   "crisp": 0.45,
+   "impact": 0.45,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2294
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2288
+  },
+  {
+   "crisp": 0.55,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2281
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.227
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2257
+  },
+  {
+   "crisp": 0.65,
+   "impact": 0.25,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2237
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.1,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2226
+  },
+  {
+   "crisp": 0.6,
+   "impact": 0.3,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2169
+  },
+  {
+   "crisp": 0.7,
+   "impact": 0.2,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2167
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.1,
+   "rho": 0.2158
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.05,
+   "density": 0.15,
+   "decay": 0.05,
+   "rho": 0.2129
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.15,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.2103
+  },
+  {
+   "crisp": 0.8,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.1,
+   "rho": 0.2074
+  },
+  {
+   "crisp": 0.75,
+   "impact": 0.1,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2028
+  },
+  {
+   "crisp": 0.8,
+   "impact": 0.05,
+   "density": 0.1,
+   "decay": 0.05,
+   "rho": 0.2006
+  },
+  {
+   "crisp": 0.85,
+   "impact": 0.05,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.1923
+  },
+  {
+   "crisp": 0.8,
+   "impact": 0.1,
+   "density": 0.05,
+   "decay": 0.05,
+   "rho": 0.1767
+  }
+ ],
+ "finalMean": 66.54516129032258,
+ "finalRho": 0.6065338093450892,
+ "samples": [
+  {
+   "file": "길거리 말소리 포함_66점_바삭함 두께감 크기 부족.MOV",
+   "human": 66,
+   "durationSec": 7.118,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 64.6,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 84.4,
+     "impact": 15,
+     "density": 58.9,
+     "decay": 10
+    },
+    "raw": {
+     "crisp": 0.7601,
+     "impact": 2.937,
+     "density": 63.06,
+     "decay": 121
+    },
+    "measures": {
+     "crunchPerSec": 63,
+     "peakOverFloorDb": 16.8,
+     "decayMs": 121
+    },
+    "validSteps": 2,
+    "hash": 3585980121,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리 포함_84점_바삭함 부족.MOV",
+   "human": 84,
+   "durationSec": 4.662,
+   "steps": 3,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 51.8,
+    "isOverload": false,
+    "grade": "F",
+    "subjects": {
+     "crisp": 33.2,
+     "impact": 8.7,
+     "density": 19.1,
+     "decay": 34.1
+    },
+    "raw": {
+     "crisp": 0.5212,
+     "impact": -0.1394,
+     "density": 29.84,
+     "decay": 211
+    },
+    "measures": {
+     "crunchPerSec": 30,
+     "peakOverFloorDb": 16.1,
+     "decayMs": 211
+    },
+    "validSteps": 3,
+    "hash": 3633234900,
+    "isGold": true
+   }
+  },
+  {
+   "file": "길거리 말소리 포함_88점_바삭함 아쉬움.MOV",
+   "human": 88,
+   "durationSec": 6.642,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 52.3,
+    "isOverload": false,
+    "grade": "F",
+    "subjects": {
+     "crisp": 24.6,
+     "impact": 23.1,
+     "density": 32,
+     "decay": 14.1
+    },
+    "raw": {
+     "crisp": 0.4764,
+     "impact": 7.001,
+     "density": 40.14,
+     "decay": 122.5
+    },
+    "measures": {
+     "crunchPerSec": 40,
+     "peakOverFloorDb": 15.8,
+     "decayMs": 123
+    },
+    "validSteps": 2,
+    "hash": 3994075141,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리 포함_89점.mov",
+   "human": 89,
+   "durationSec": 5.182,
+   "steps": 10,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 82.1,
+    "isOverload": false,
+    "grade": "B+",
+    "subjects": {
+     "crisp": 96.2,
+     "impact": 95.1,
+     "density": 67,
+     "decay": 84.3
+    },
+    "raw": {
+     "crisp": 0.836,
+     "impact": 25.24,
+     "density": 73.95,
+     "decay": 700.3
+    },
+    "measures": {
+     "crunchPerSec": 74,
+     "peakOverFloorDb": 28.5,
+     "decayMs": 700
+    },
+    "validSteps": 10,
+    "hash": 4100959495,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리 포함_90점.MOV",
+   "human": 90,
+   "durationSec": 2.973,
+   "steps": 0,
+   "result": {
+    "ok": false,
+    "code": "NO_CRUNCH"
+   }
+  },
+  {
+   "file": "길거리 말소리 포함_95점.mov",
+   "human": 95,
+   "durationSec": 15,
+   "steps": 23,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 75.8,
+    "isOverload": false,
+    "grade": "B",
+    "subjects": {
+     "crisp": 39.9,
+     "impact": 90.6,
+     "density": 42.6,
+     "decay": 98.7
+    },
+    "raw": {
+     "crisp": 0.5662,
+     "impact": 24.88,
+     "density": 49.75,
+     "decay": 797.3
+    },
+    "measures": {
+     "crunchPerSec": 50,
+     "peakOverFloorDb": 28.6,
+     "decayMs": 797
+    },
+    "validSteps": 23,
+    "hash": 2622813256,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리포함_79점_지속력부족.mov",
+   "human": 79,
+   "durationSec": 8.57,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 60.1,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 9.7,
+     "impact": 53,
+     "density": 47.1,
+     "decay": 5.6
+    },
+    "raw": {
+     "crisp": 0.3681,
+     "impact": 13.49,
+     "density": 53.64,
+     "decay": 103
+    },
+    "measures": {
+     "crunchPerSec": 54,
+     "peakOverFloorDb": 16.6,
+     "decayMs": 103
+    },
+    "validSteps": 2,
+    "hash": 3475887452,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리포함_81점.MOV",
+   "human": 81,
+   "durationSec": 10.46,
+   "steps": 4,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 64.2,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 14.1,
+     "impact": 48,
+     "density": 16.9,
+     "decay": 70.1
+    },
+    "raw": {
+     "crisp": 0.3908,
+     "impact": 13.37,
+     "density": 29.2,
+     "decay": 485.3
+    },
+    "measures": {
+     "crunchPerSec": 29,
+     "peakOverFloorDb": 17.4,
+     "decayMs": 485
+    },
+    "validSteps": 4,
+    "hash": 35310064,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 말소리포함_91점.MOV",
+   "human": 91,
+   "durationSec": 8.913,
+   "steps": 3,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 67.8,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 50.2,
+     "impact": 15.5,
+     "density": 28.5,
+     "decay": 77.7
+    },
+    "raw": {
+     "crisp": 0.6073,
+     "impact": 3.029,
+     "density": 37.32,
+     "decay": 559
+    },
+    "measures": {
+     "crunchPerSec": 37,
+     "peakOverFloorDb": 20.7,
+     "decayMs": 559
+    },
+    "validSteps": 3,
+    "hash": 2983789781,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 여러번 밟음_99점.MOV",
+   "human": 99,
+   "durationSec": 15,
+   "steps": 26,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 78.7,
+    "isOverload": false,
+    "grade": "B+",
+    "subjects": {
+     "crisp": 58.6,
+     "impact": 34.6,
+     "density": 80.4,
+     "decay": 69.8
+    },
+    "raw": {
+     "crisp": 0.6561,
+     "impact": 12.4,
+     "density": 83.25,
+     "decay": 481.7
+    },
+    "measures": {
+     "crunchPerSec": 83,
+     "peakOverFloorDb": 21.7,
+     "decayMs": 482
+    },
+    "validSteps": 26,
+    "hash": 3103841416,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 자연소리 포함 여러번 밟음_93점.mov",
+   "human": 93,
+   "durationSec": 13.9,
+   "steps": 10,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 71.3,
+    "isOverload": false,
+    "grade": "C+",
+    "subjects": {
+     "crisp": 62.1,
+     "impact": 26,
+     "density": 89.8,
+     "decay": 25.3
+    },
+    "raw": {
+     "crisp": 0.6839,
+     "impact": 9.499,
+     "density": 92.09,
+     "decay": 175.3
+    },
+    "measures": {
+     "crunchPerSec": 92,
+     "peakOverFloorDb": 14.9,
+     "decayMs": 175
+    },
+    "validSteps": 10,
+    "hash": 2133913984,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 차소리 말소리 포함_89점_지속력 부족.mov",
+   "human": 89,
+   "durationSec": 5.71,
+   "steps": 3,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 54.8,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 8.7,
+     "impact": 35.1,
+     "density": 9.9,
+     "decay": 51
+    },
+    "raw": {
+     "crisp": 0.3605,
+     "impact": 12.45,
+     "density": 26.32,
+     "decay": 288
+    },
+    "measures": {
+     "crunchPerSec": 26,
+     "peakOverFloorDb": 18.3,
+     "decayMs": 288
+    },
+    "validSteps": 3,
+    "hash": 1453490149,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 차소리 포함_80점_지속력 부족.MOV",
+   "human": 80,
+   "durationSec": 5.452,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 39.3,
+    "isOverload": false,
+    "grade": "F",
+    "subjects": {
+     "crisp": 28.3,
+     "impact": 9.5,
+     "density": 5.9,
+     "decay": 39.9
+    },
+    "raw": {
+     "crisp": 0.4951,
+     "impact": 0.3266,
+     "density": 21.73,
+     "decay": 267.5
+    },
+    "measures": {
+     "crunchPerSec": 22,
+     "peakOverFloorDb": 15.3,
+     "decayMs": 268
+    },
+    "validSteps": 2,
+    "hash": 1853590534,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 차소리 포함_88점_두께감 부족.MOV",
+   "human": 88,
+   "durationSec": 7.855,
+   "steps": 6,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 65.1,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 0,
+     "impact": 15,
+     "density": 35.5,
+     "decay": 56.5
+    },
+    "raw": {
+     "crisp": 0.2736,
+     "impact": 2.931,
+     "density": 43.63,
+     "decay": 326
+    },
+    "measures": {
+     "crunchPerSec": 44,
+     "peakOverFloorDb": 15.4,
+     "decayMs": 326
+    },
+    "validSteps": 6,
+    "hash": 4044106827,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리 차소리 포함_95점.mov",
+   "human": 95,
+   "durationSec": 9.698,
+   "steps": 13,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 72.3,
+    "isOverload": false,
+    "grade": "C+",
+    "subjects": {
+     "crisp": 15.3,
+     "impact": 29.6,
+     "density": 74.5,
+     "decay": 54.8
+    },
+    "raw": {
+     "crisp": 0.3981,
+     "impact": 11.64,
+     "density": 79.55,
+     "decay": 305.7
+    },
+    "measures": {
+     "crunchPerSec": 80,
+     "peakOverFloorDb": 15.2,
+     "decayMs": 306
+    },
+    "validSteps": 13,
+    "hash": 875050585,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_50점_지속력 바삭함 크기 모두 아쉬움.MOV",
+   "human": 50,
+   "durationSec": 2.278,
+   "steps": 5,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 71,
+    "isOverload": false,
+    "grade": "C+",
+    "subjects": {
+     "crisp": 25.2,
+     "impact": 58.2,
+     "density": 93.5,
+     "decay": 15
+    },
+    "raw": {
+     "crisp": 0.4809,
+     "impact": 13.9,
+     "density": 95.92,
+     "decay": 123
+    },
+    "measures": {
+     "crunchPerSec": 96,
+     "peakOverFloorDb": 17.9,
+     "decayMs": 123
+    },
+    "validSteps": 5,
+    "hash": 1318144036,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_62점_바삭함 크기 부족.MOV",
+   "human": 62,
+   "durationSec": 1,
+   "steps": 0,
+   "result": {
+    "ok": false,
+    "code": "NO_CRUNCH"
+   }
+  },
+  {
+   "file": "길거리_65점_지속력 바삭함 아쉬움.MOV",
+   "human": 65,
+   "durationSec": 1,
+   "steps": 0,
+   "result": {
+    "ok": false,
+    "code": "NO_CRUNCH"
+   }
+  },
+  {
+   "file": "길거리_69점_크기 두께감 아쉬움.MOV",
+   "human": 69,
+   "durationSec": 1.517,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 56.3,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 40.1,
+     "impact": 0,
+     "density": 27.3,
+     "decay": 35.1
+    },
+    "raw": {
+     "crisp": 0.5673,
+     "impact": -9.596,
+     "density": 36.6,
+     "decay": 215
+    },
+    "measures": {
+     "crunchPerSec": 37,
+     "peakOverFloorDb": 12.3,
+     "decayMs": 215
+    },
+    "validSteps": 2,
+    "hash": 3218851551,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_79점_두께감과 지속력 부족.MOV",
+   "human": 79,
+   "durationSec": 2.053,
+   "steps": 4,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 59.1,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 80.3,
+     "impact": 37.3,
+     "density": 0,
+     "decay": 64.2
+    },
+    "raw": {
+     "crisp": 0.7449,
+     "impact": 12.64,
+     "density": 15.1,
+     "decay": 419
+    },
+    "measures": {
+     "crunchPerSec": 15,
+     "peakOverFloorDb": 26.2,
+     "decayMs": 419
+    },
+    "validSteps": 4,
+    "hash": 4091031292,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_80점_두께감 부족.MOV",
+   "human": 80,
+   "durationSec": 3.317,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 68.2,
+    "isOverload": false,
+    "grade": "C+",
+    "subjects": {
+     "crisp": 67.2,
+     "impact": 89.3,
+     "density": 12.8,
+     "decay": 80
+    },
+    "raw": {
+     "crisp": 0.7116,
+     "impact": 24.46,
+     "density": 27.67,
+     "decay": 566
+    },
+    "measures": {
+     "crunchPerSec": 28,
+     "peakOverFloorDb": 28.1,
+     "decayMs": 566
+    },
+    "validSteps": 2,
+    "hash": 1811635229,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_82점_두께감 부족.MOV",
+   "human": 82,
+   "durationSec": 3.162,
+   "steps": 6,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 73.4,
+    "isOverload": false,
+    "grade": "B",
+    "subjects": {
+     "crisp": 91.2,
+     "impact": 78.1,
+     "density": 54.6,
+     "decay": 62.6
+    },
+    "raw": {
+     "crisp": 0.7973,
+     "impact": 18.28,
+     "density": 59.42,
+     "decay": 400
+    },
+    "measures": {
+     "crunchPerSec": 59,
+     "peakOverFloorDb": 25.4,
+     "decayMs": 400
+    },
+    "validSteps": 6,
+    "hash": 4178203455,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_85점_지속력 부족.MOV",
+   "human": 85,
+   "durationSec": 6.455,
+   "steps": 1,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 60.9,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 50,
+     "impact": 64.1,
+     "density": 45.1,
+     "decay": 2.4
+    },
+    "raw": {
+     "crisp": 0.607,
+     "impact": 14.68,
+     "density": 51.55,
+     "decay": 97
+    },
+    "measures": {
+     "crunchPerSec": 52,
+     "peakOverFloorDb": 17.2,
+     "decayMs": 97
+    },
+    "validSteps": 1,
+    "hash": 269997113,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_86점_낙엽 크기가 작음.mov",
+   "human": 86,
+   "durationSec": 7.65,
+   "steps": 4,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 74.5,
+    "isOverload": false,
+    "grade": "B",
+    "subjects": {
+     "crisp": 35.3,
+     "impact": 3.2,
+     "density": 90,
+     "decay": 47.3
+    },
+    "raw": {
+     "crisp": 0.5333,
+     "impact": -4.914,
+     "density": 92.23,
+     "decay": 279
+    },
+    "measures": {
+     "crunchPerSec": 92,
+     "peakOverFloorDb": 16.5,
+     "decayMs": 279
+    },
+    "validSteps": 4,
+    "hash": 3784008430,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_87점_크기가 작고 금방 끝남.MOV",
+   "human": 87,
+   "durationSec": 4.987,
+   "steps": 6,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 83.6,
+    "isOverload": false,
+    "grade": "A",
+    "subjects": {
+     "crisp": 74.3,
+     "impact": 94.4,
+     "density": 64.8,
+     "decay": 99.9
+    },
+    "raw": {
+     "crisp": 0.7347,
+     "impact": 25.15,
+     "density": 71.67,
+     "decay": 800
+    },
+    "measures": {
+     "crunchPerSec": 72,
+     "peakOverFloorDb": 29.1,
+     "decayMs": 800
+    },
+    "validSteps": 6,
+    "hash": 2334001049,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_89점.MOV",
+   "human": 89,
+   "durationSec": 2.027,
+   "steps": 5,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 66.5,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 73.6,
+     "impact": 44.4,
+     "density": 54.7,
+     "decay": 18.5
+    },
+    "raw": {
+     "crisp": 0.7334,
+     "impact": 13.23,
+     "density": 59.5,
+     "decay": 138
+    },
+    "measures": {
+     "crunchPerSec": 60,
+     "peakOverFloorDb": 16,
+     "decayMs": 138
+    },
+    "validSteps": 5,
+    "hash": 3528604325,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_91점.MOV",
+   "human": 91,
+   "durationSec": 1.038,
+   "steps": 2,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 69.3,
+    "isOverload": false,
+    "grade": "C+",
+    "subjects": {
+     "crisp": 2.1,
+     "impact": 45,
+     "density": 60.4,
+     "decay": 42
+    },
+    "raw": {
+     "crisp": 0.2978,
+     "impact": 13.28,
+     "density": 64.7,
+     "decay": 271.5
+    },
+    "measures": {
+     "crunchPerSec": 65,
+     "peakOverFloorDb": 17.4,
+     "decayMs": 272
+    },
+    "validSteps": 2,
+    "hash": 337347530,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_92점.mov",
+   "human": 92,
+   "durationSec": 9.027,
+   "steps": 11,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 78.2,
+    "isOverload": false,
+    "grade": "B+",
+    "subjects": {
+     "crisp": 18.7,
+     "impact": 70.5,
+     "density": 72.1,
+     "decay": 74.8
+    },
+    "raw": {
+     "crisp": 0.4246,
+     "impact": 15.85,
+     "density": 78.1,
+     "decay": 550.3
+    },
+    "measures": {
+     "crunchPerSec": 78,
+     "peakOverFloorDb": 24.3,
+     "decayMs": 550
+    },
+    "validSteps": 11,
+    "hash": 4280497266,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_96점.mov",
+   "human": 96,
+   "durationSec": 9.002,
+   "steps": 20,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 91.4,
+    "isOverload": false,
+    "grade": "A+",
+    "subjects": {
+     "crisp": 90.6,
+     "impact": 99.9,
+     "density": 84,
+     "decay": 93.2
+    },
+    "raw": {
+     "crisp": 0.7945,
+     "impact": 28.52,
+     "density": 88.1,
+     "decay": 782.7
+    },
+    "measures": {
+     "crunchPerSec": 88,
+     "peakOverFloorDb": 31.5,
+     "decayMs": 783
+    },
+    "validSteps": 20,
+    "hash": 286650971,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_98점.mov",
+   "human": 98,
+   "durationSec": 10.43,
+   "steps": 24,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": null,
+    "isOverload": true,
+    "grade": "S",
+    "subjects": {
+     "crisp": 85.7,
+     "impact": 80.4,
+     "density": 99.9,
+     "decay": 90.3
+    },
+    "raw": {
+     "crisp": 0.7662,
+     "impact": 19.33,
+     "density": 118.3,
+     "decay": 772
+    },
+    "measures": {
+     "crunchPerSec": 118,
+     "peakOverFloorDb": 21.9,
+     "decayMs": 772
+    },
+    "validSteps": 24,
+    "hash": 4119210876,
+    "isGold": false
+   }
+  },
+  {
+   "file": "길거리_99점.MOV",
+   "human": 99,
+   "durationSec": 9.228,
+   "steps": 13,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 84,
+    "isOverload": false,
+    "grade": "A",
+    "subjects": {
+     "crisp": 64.6,
+     "impact": 82.9,
+     "density": 76.6,
+     "decay": 89
+    },
+    "raw": {
+     "crisp": 0.6973,
+     "impact": 20.82,
+     "density": 80.78,
+     "decay": 760.7
+    },
+    "measures": {
+     "crunchPerSec": 81,
+     "peakOverFloorDb": 24,
+     "decayMs": 761
+    },
+    "validSteps": 13,
+    "hash": 914065282,
+    "isGold": false
+   }
+  },
+  {
+   "file": "낙엽 길거리 걷는 소리_79점_지속감 및 무게감 부족.MOV",
+   "human": 79,
+   "durationSec": 6.587,
+   "steps": 11,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 77.7,
+    "isOverload": false,
+    "grade": "B",
+    "subjects": {
+     "crisp": 99.9,
+     "impact": 68.5,
+     "density": 95.5,
+     "decay": 28.6
+    },
+    "raw": {
+     "crisp": 0.9037,
+     "impact": 15.45,
+     "density": 99.48,
+     "decay": 189.7
+    },
+    "measures": {
+     "crunchPerSec": 99,
+     "peakOverFloorDb": 18.6,
+     "decayMs": 190
+    },
+    "validSteps": 11,
+    "hash": 3504453444,
+    "isGold": false
+   }
+  },
+  {
+   "file": "낙엽이 깔린 길 걷는 소리_67점_부서지는 소리가 안 남.mov",
+   "human": 67,
+   "durationSec": 7.332,
+   "steps": 10,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 57.4,
+    "isOverload": false,
+    "grade": "D",
+    "subjects": {
+     "crisp": 77.5,
+     "impact": 54,
+     "density": 38.8,
+     "decay": 0
+    },
+    "raw": {
+     "crisp": 0.74,
+     "impact": 13.51,
+     "density": 46.79,
+     "decay": 94
+    },
+    "measures": {
+     "crunchPerSec": 47,
+     "peakOverFloorDb": 16.9,
+     "decayMs": 94
+    },
+    "validSteps": 10,
+    "hash": 2324123732,
+    "isGold": false
+   }
+  },
+  {
+   "file": "많은 낙엽이 깔린 길을 걷는. 소리_75점_너무 양이 많음.mov",
+   "human": 75,
+   "durationSec": 8.982,
+   "steps": 3,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 28.5,
+    "isOverload": false,
+    "grade": "F",
+    "subjects": {
+     "crisp": 45.6,
+     "impact": 61,
+     "density": 3.8,
+     "decay": 24.2
+    },
+    "raw": {
+     "crisp": 0.5966,
+     "impact": 14.25,
+     "density": 19.35,
+     "decay": 169.3
+    },
+    "measures": {
+     "crunchPerSec": 19,
+     "peakOverFloorDb": 17.1,
+     "decayMs": 169
+    },
+    "validSteps": 3,
+    "hash": 1362776472,
+    "isGold": false
+   }
+  },
+  {
+   "file": "실내 말소리 포함_67점_지속력과 두께감 바삭함 부족.MOV",
+   "human": 67,
+   "durationSec": 5.167,
+   "steps": 4,
+   "result": {
+    "ok": true,
+    "calibVersion": "v0",
+    "score": 62.7,
+    "isOverload": false,
+    "grade": "C",
+    "subjects": {
+     "crisp": 52.4,
+     "impact": 73.2,
+     "density": 21,
+     "decay": 45.1
+    },
+    "raw": {
+     "crisp": 0.6092,
+     "impact": 16.52,
+     "density": 31.18,
+     "decay": 275.3
+    },
+    "measures": {
+     "crunchPerSec": 31,
+     "peakOverFloorDb": 20.2,
+     "decayMs": 275
+    },
+    "validSteps": 4,
+    "hash": 4053854423,
+    "isGold": false
+   }
+  },
+  {
+   "file": "실내 말소리 포함_69점_바삭함 부족.mov",
+   "human": 69,
+   "durationSec": 3.675,
+   "steps": 0,
+   "result": {
+    "ok": false,
+    "code": "NO_CRUNCH"
+   }
+  }
+ ],
+ "stepFeatures": [
+  {
+   "file": "길거리 말소리 포함_66점_바삭함 두께감 크기 부족.MOV",
+   "human": 66,
+   "steps": [
+    {
+     "crisp": 0.7913412662065452,
+     "impact": 13.093748953526328,
+     "density": 57.69230769230769,
+     "decay": 52
+    },
+    {
+     "crisp": 0.7287967906223047,
+     "impact": -7.220523677066048,
+     "density": 68.42105263157895,
+     "decay": 190
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리 포함_84점_바삭함 부족.MOV",
+   "human": 84,
+   "steps": [
+    {
+     "crisp": 0.4980116927794736,
+     "impact": -24.278501803565657,
+     "density": 24.13793103448276,
+     "decay": 290
+    },
+    {
+     "crisp": 0.6710474253295935,
+     "impact": 8.825761839303727,
+     "density": 44.53441295546559,
+     "decay": 247
+    },
+    {
+     "crisp": 0.3944541490554783,
+     "impact": 15.034601164634335,
+     "density": 20.833333333333332,
+     "decay": 96
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리 포함_88점_바삭함 아쉬움.MOV",
+   "human": 88,
+   "steps": [
+    {
+     "crisp": 0.4567240514314664,
+     "impact": 0.9542860313998993,
+     "density": 58.064516129032256,
+     "decay": 155
+    },
+    {
+     "crisp": 0.4959928461387816,
+     "impact": 13.04704399044447,
+     "density": 22.22222222222222,
+     "decay": 90
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리 포함_89점.mov",
+   "human": 89,
+   "steps": [
+    {
+     "crisp": 0.4779243329284523,
+     "impact": 15.712839359785045,
+     "density": 65,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6854489409947431,
+     "impact": 19.471777267490868,
+     "density": 65,
+     "decay": 800
+    },
+    {
+     "crisp": 0.749132382584835,
+     "impact": 27.916990191819774,
+     "density": 67.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6842384982309639,
+     "impact": 2.6713890666075066,
+     "density": 65,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7741285378245204,
+     "impact": 31.123503978031984,
+     "density": 61.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8189362979501174,
+     "impact": -22.65460646304645,
+     "density": 66.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8650612527137719,
+     "impact": 23.833430111444553,
+     "density": 72.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8938951293356517,
+     "impact": 23.956502444493115,
+     "density": 81.83632734530939,
+     "decay": 501
+    },
+    {
+     "crisp": 0.8974510955903362,
+     "impact": 23.975588430654426,
+     "density": 85.71428571428571,
+     "decay": 315
+    },
+    {
+     "crisp": 0.42451114363511405,
+     "impact": 20.47132560849299,
+     "density": 29.04564315352697,
+     "decay": 241
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리 포함_95점.mov",
+   "human": 95,
+   "steps": [
+    {
+     "crisp": 0.49773288478965017,
+     "impact": -18.415913551279807,
+     "density": 17.241379310344826,
+     "decay": 464
+    },
+    {
+     "crisp": 0.5921461175283376,
+     "impact": 28.051725647270302,
+     "density": 8.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6719766809346766,
+     "impact": 11.130313100695444,
+     "density": 28.57142857142857,
+     "decay": 140
+    },
+    {
+     "crisp": 0.7421888024279307,
+     "impact": 25.15267084971632,
+     "density": 25.806451612903228,
+     "decay": 155
+    },
+    {
+     "crisp": 0.5130790997197034,
+     "impact": 22.593183482600164,
+     "density": 33.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.4935245236889511,
+     "impact": 18.060022312858685,
+     "density": 27.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.4706880990216481,
+     "impact": 22.83639883573193,
+     "density": 39.80099502487562,
+     "decay": 201
+    },
+    {
+     "crisp": 0.5124021653803241,
+     "impact": 15.047953604004729,
+     "density": 16.483516483516485,
+     "decay": 182
+    },
+    {
+     "crisp": 0.611094056128173,
+     "impact": 22.274235979890776,
+     "density": 50,
+     "decay": 800
+    },
+    {
+     "crisp": 0.501983186210071,
+     "impact": 22.895775372137035,
+     "density": 43.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.40836716372028997,
+     "impact": 23.961664396614704,
+     "density": 37.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.600915218205198,
+     "impact": 24.59944675416496,
+     "density": 25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.49393218186857557,
+     "impact": 21.618182358573105,
+     "density": 21.956087824351297,
+     "decay": 501
+    },
+    {
+     "crisp": 0.49976361642212574,
+     "impact": 14.236197217135224,
+     "density": 37.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5044629533778915,
+     "impact": 26.084629660334397,
+     "density": 48.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.582902811377557,
+     "impact": 26.275611268910453,
+     "density": 50.505050505050505,
+     "decay": 792
+    },
+    {
+     "crisp": 0.6494249974014485,
+     "impact": 24.194579266124148,
+     "density": 54.60218408736349,
+     "decay": 641
+    },
+    {
+     "crisp": 0.7142979400644204,
+     "impact": 14.118052752063747,
+     "density": 27.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6716300661151319,
+     "impact": 25.55782035385786,
+     "density": 19.880715705765407,
+     "decay": 503
+    },
+    {
+     "crisp": 0.6543769856514214,
+     "impact": 19.50134273729047,
+     "density": 15.873015873015873,
+     "decay": 189
+    },
+    {
+     "crisp": 0.5859173955300003,
+     "impact": 0.5476528817833106,
+     "density": 40,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5230492338441332,
+     "impact": 17.687169105674084,
+     "density": 34.63203463203463,
+     "decay": 693
+    },
+    {
+     "crisp": 0.6408827849245793,
+     "impact": 22.702666746482898,
+     "density": 23.04147465437788,
+     "decay": 217
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리포함_79점_지속력부족.mov",
+   "human": 79,
+   "steps": [
+    {
+     "crisp": 0.3883914567095101,
+     "impact": 13.749183494276199,
+     "density": 51.72413793103448,
+     "decay": 116
+    },
+    {
+     "crisp": 0.3478979021847671,
+     "impact": 13.238220170567436,
+     "density": 55.55555555555556,
+     "decay": 90
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리포함_81점.MOV",
+   "human": 81,
+   "steps": [
+    {
+     "crisp": 0.4249852654022871,
+     "impact": 17.398394455593163,
+     "density": 37.46770025839793,
+     "decay": 774
+    },
+    {
+     "crisp": 0.4858105975000092,
+     "impact": 14.741898664186536,
+     "density": 31.250000000000004,
+     "decay": 576
+    },
+    {
+     "crisp": 0.26162212057302525,
+     "impact": 7.971361928106393,
+     "density": 18.867924528301888,
+     "decay": 106
+    },
+    {
+     "crisp": 0.4417129134828347,
+     "impact": 11.805219300855631,
+     "density": 6.024096385542168,
+     "decay": 166
+    }
+   ]
+  },
+  {
+   "file": "길거리 말소리포함_91점.MOV",
+   "human": 91,
+   "steps": [
+    {
+     "crisp": 0.47522217955130835,
+     "impact": 10.036734445074746,
+     "density": 51.94805194805195,
+     "decay": 77
+    },
+    {
+     "crisp": 0.6312494514381563,
+     "impact": -22.896965949666104,
+     "density": 41.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7153283621040826,
+     "impact": 21.948230021184187,
+     "density": 18.75,
+     "decay": 800
+    }
+   ]
+  },
+  {
+   "file": "길거리 여러번 밟음_99점.MOV",
+   "human": 99,
+   "steps": [
+    {
+     "crisp": 0.32205579006525525,
+     "impact": 9.55000182397259,
+     "density": 56.07476635514019,
+     "decay": 107
+    },
+    {
+     "crisp": 0.2619351717959618,
+     "impact": 13.775574829775003,
+     "density": 51.72413793103448,
+     "decay": 58
+    },
+    {
+     "crisp": 0.3933150047048111,
+     "impact": 25.656285243201868,
+     "density": 47.61904761904762,
+     "decay": 420
+    },
+    {
+     "crisp": 0.4075921778675624,
+     "impact": 19.26804145644418,
+     "density": 70.92198581560284,
+     "decay": 141
+    },
+    {
+     "crisp": 0.5450672002383732,
+     "impact": 1.5526559529330761,
+     "density": 40,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6394968154955142,
+     "impact": 24.578644043880868,
+     "density": 45,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6298715224967396,
+     "impact": 19.94028295946004,
+     "density": 60.12658227848101,
+     "decay": 632
+    },
+    {
+     "crisp": 0.6871631656670639,
+     "impact": 14.929470748822741,
+     "density": 53.19148936170213,
+     "decay": 470
+    },
+    {
+     "crisp": 0.6424267606406199,
+     "impact": 14.835984145929618,
+     "density": 45.77464788732395,
+     "decay": 284
+    },
+    {
+     "crisp": 0.7670610009567049,
+     "impact": 17.78116158596314,
+     "density": 65.57377049180327,
+     "decay": 122
+    },
+    {
+     "crisp": 0.5290874825221277,
+     "impact": 15.44189386838369,
+     "density": 111.11111111111111,
+     "decay": 54
+    },
+    {
+     "crisp": 0.7917718902939356,
+     "impact": 22.462127621010477,
+     "density": 53.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6968998455924216,
+     "impact": 19.81952439061804,
+     "density": 63.366336633663366,
+     "decay": 505
+    },
+    {
+     "crisp": 0.6838630656455987,
+     "impact": 7.341139669064818,
+     "density": 76.14213197969544,
+     "decay": 591
+    },
+    {
+     "crisp": 0.7026311589576673,
+     "impact": 18.63157348670903,
+     "density": 49.68944099378882,
+     "decay": 161
+    },
+    {
+     "crisp": 0.6611737426113773,
+     "impact": 22.741928405204824,
+     "density": 29.895366218236173,
+     "decay": 669
+    },
+    {
+     "crisp": 0.6402908676775606,
+     "impact": 19.957627270563478,
+     "density": 38.14713896457766,
+     "decay": 367
+    },
+    {
+     "crisp": 0.6851447492818731,
+     "impact": 15.039848847405267,
+     "density": 55.55555555555556,
+     "decay": 126
+    },
+    {
+     "crisp": 0.7234153465279282,
+     "impact": 18.054877942427375,
+     "density": 40,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8273401766127854,
+     "impact": 18.54331194057784,
+     "density": 37.49999999999999,
+     "decay": 560
+    },
+    {
+     "crisp": 0.8099519944421819,
+     "impact": 12.34833600089364,
+     "density": 39.02439024390244,
+     "decay": 410
+    },
+    {
+     "crisp": 0.7004623070065049,
+     "impact": 2.108206800124062,
+     "density": 42.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7552533224477814,
+     "impact": 14.420693677168863,
+     "density": 62.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8512015824832831,
+     "impact": 12.53442379544218,
+     "density": 66.66666666666667,
+     "decay": 495
+    },
+    {
+     "crisp": 0.6027996430097406,
+     "impact": 5.188181674487401,
+     "density": 36.0655737704918,
+     "decay": 305
+    },
+    {
+     "crisp": 0.2866543986213625,
+     "impact": 26.542130455898743,
+     "density": 42.016806722689076,
+     "decay": 119
+    }
+   ]
+  },
+  {
+   "file": "길거리 자연소리 포함 여러번 밟음_93점.mov",
+   "human": 93,
+   "steps": [
+    {
+     "crisp": 0.5854286177390362,
+     "impact": 2.9760859772643666,
+     "density": 47.945205479452056,
+     "decay": 146
+    },
+    {
+     "crisp": 0.6259391576084464,
+     "impact": 6.4993928162631,
+     "density": 75.67567567567568,
+     "decay": 370
+    },
+    {
+     "crisp": 0.5765984672146035,
+     "impact": 11.789826054856878,
+     "density": 87.37864077669903,
+     "decay": 103
+    },
+    {
+     "crisp": 0.6733881644944024,
+     "impact": 6.663373571457491,
+     "density": 48.54368932038835,
+     "decay": 103
+    },
+    {
+     "crisp": 0.8146642845008092,
+     "impact": 8.107062788042379,
+     "density": 47.24409448818898,
+     "decay": 127
+    },
+    {
+     "crisp": 0.8493098332674112,
+     "impact": 10.2076628818986,
+     "density": 113.20754716981132,
+     "decay": 53
+    },
+    {
+     "crisp": 0.9265464690918584,
+     "impact": 8.524314249778339,
+     "density": 50.420168067226896,
+     "decay": 119
+    },
+    {
+     "crisp": 0.5422959983815924,
+     "impact": 5.203093459286048,
+     "density": 26.315789473684212,
+     "decay": 76
+    },
+    {
+     "crisp": 0.5531525176837474,
+     "impact": 4.466945210479844,
+     "density": 52.63157894736842,
+     "decay": 95
+    },
+    {
+     "crisp": 0.7405078231322177,
+     "impact": 9.14301379195121,
+     "density": 54.54545454545455,
+     "decay": 55
+    }
+   ]
+  },
+  {
+   "file": "길거리 차소리 말소리 포함_89점_지속력 부족.mov",
+   "human": 89,
+   "steps": [
+    {
+     "crisp": 0.3689624803461875,
+     "impact": 12.318316955983384,
+     "density": 21.8978102189781,
+     "decay": 548
+    },
+    {
+     "crisp": 0.41403914697545136,
+     "impact": 16.749868896762727,
+     "density": 18.95734597156398,
+     "decay": 211
+    },
+    {
+     "crisp": 0.2984598901549726,
+     "impact": 8.283826146293185,
+     "density": 38.095238095238095,
+     "decay": 105
+    }
+   ]
+  },
+  {
+   "file": "길거리 차소리 포함_80점_지속력 부족.MOV",
+   "human": 80,
+   "steps": [
+    {
+     "crisp": 0.5997536375145812,
+     "impact": -2.906082242779746,
+     "density": 20.134228187919465,
+     "decay": 149
+    },
+    {
+     "crisp": 0.39046719931905804,
+     "impact": 3.5593214088556167,
+     "density": 23.316062176165804,
+     "decay": 386
+    }
+   ]
+  },
+  {
+   "file": "길거리 차소리 포함_88점_두께감 부족.MOV",
+   "human": 88,
+   "steps": [
+    {
+     "crisp": 0.2611705633372116,
+     "impact": -0.6446741248481018,
+     "density": 41.666666666666664,
+     "decay": 264
+    },
+    {
+     "crisp": 0.298479284910752,
+     "impact": 3.54650693005971,
+     "density": 55.55555555555556,
+     "decay": 90
+    },
+    {
+     "crisp": 0.2610144954041687,
+     "impact": 5.890050101092388,
+     "density": 33.65384615384615,
+     "decay": 624
+    },
+    {
+     "crisp": 0.2740090170816725,
+     "impact": 3.8122318988354458,
+     "density": 27.33485193621868,
+     "decay": 439
+    },
+    {
+     "crisp": 0.4470701993321271,
+     "impact": 11.284221553981382,
+     "density": 28.169014084507044,
+     "decay": 142
+    },
+    {
+     "crisp": 0.3523579796370588,
+     "impact": 16.099305761957854,
+     "density": 16.949152542372882,
+     "decay": 177
+    }
+   ]
+  },
+  {
+   "file": "길거리 차소리 포함_95점.mov",
+   "human": 95,
+   "steps": [
+    {
+     "crisp": 0.35916452633574786,
+     "impact": 13.162135688608048,
+     "density": 51.34788189987163,
+     "decay": 779
+    },
+    {
+     "crisp": 0.3163563034147078,
+     "impact": -8.487526278586461,
+     "density": 53.57142857142857,
+     "decay": 616
+    },
+    {
+     "crisp": 0.32666757508957,
+     "impact": -16.921970628020468,
+     "density": 55.214723926380366,
+     "decay": 326
+    },
+    {
+     "crisp": 0.25421241156687735,
+     "impact": 14.368313518307847,
+     "density": 50.847457627118644,
+     "decay": 59
+    },
+    {
+     "crisp": 0.25882294421162555,
+     "impact": -6.184014370794053,
+     "density": 60.869565217391305,
+     "decay": 230
+    },
+    {
+     "crisp": 0.33520740657329134,
+     "impact": 12.424570307681416,
+     "density": 17.857142857142858,
+     "decay": 56
+    },
+    {
+     "crisp": 0.4433468964411464,
+     "impact": 11.662052079238462,
+     "density": 96.38554216867469,
+     "decay": 83
+    },
+    {
+     "crisp": 0.41345185490657965,
+     "impact": -46.18971627671392,
+     "density": 72.42990654205607,
+     "decay": 428
+    },
+    {
+     "crisp": 0.3919272878670052,
+     "impact": 10.098005118380351,
+     "density": 90.9090909090909,
+     "decay": 55
+    },
+    {
+     "crisp": 0.33864874194584144,
+     "impact": 14.263324696881094,
+     "density": 89.28571428571428,
+     "decay": 56
+    },
+    {
+     "crisp": 0.46756416222466185,
+     "impact": 14.438474981169918,
+     "density": 66.45569620253164,
+     "decay": 316
+    },
+    {
+     "crisp": 0.334103146528688,
+     "impact": 10.72707817629771,
+     "density": 64.93506493506493,
+     "decay": 154
+    },
+    {
+     "crisp": 0.4963575169269631,
+     "impact": 10.282533947591283,
+     "density": 54.54545454545455,
+     "decay": 55
+    }
+   ]
+  },
+  {
+   "file": "길거리_50점_지속력 바삭함 크기 모두 아쉬움.MOV",
+   "human": 50,
+   "steps": [
+    {
+     "crisp": 0.37868288154295093,
+     "impact": -3.892621699516745,
+     "density": 64.35643564356435,
+     "decay": 606
+    },
+    {
+     "crisp": 0.35614611640401084,
+     "impact": 20.23458219851971,
+     "density": 89.68609865470852,
+     "decay": 223
+    },
+    {
+     "crisp": 0.6149189104902311,
+     "impact": 12.465583989991526,
+     "density": 86.95652173913044,
+     "decay": 92
+    },
+    {
+     "crisp": 0.47165116434753485,
+     "impact": 8.997712771167562,
+     "density": 111.11111111111111,
+     "decay": 54
+    },
+    {
+     "crisp": 0.40668360028694067,
+     "impact": 14.388691204676544,
+     "density": 37.03703703703704,
+     "decay": 54
+    }
+   ]
+  },
+  {
+   "file": "길거리_69점_크기 두께감 아쉬움.MOV",
+   "human": 69,
+   "steps": [
+    {
+     "crisp": 0.6045104463207127,
+     "impact": -29.654219126536688,
+     "density": 17.64705882352941,
+     "decay": 340
+    },
+    {
+     "crisp": 0.5301439710543328,
+     "impact": 10.463194519295866,
+     "density": 55.55555555555556,
+     "decay": 90
+    }
+   ]
+  },
+  {
+   "file": "길거리_79점_두께감과 지속력 부족.MOV",
+   "human": 79,
+   "steps": [
+    {
+     "crisp": 0.6802347700810738,
+     "impact": -11.074064662816301,
+     "density": 21.398002853067048,
+     "decay": 701
+    },
+    {
+     "crisp": 0.7467686826114955,
+     "impact": 28.63304537332563,
+     "density": 17.5,
+     "decay": 400
+    },
+    {
+     "crisp": 0.8078138086715668,
+     "impact": 20.374213365168988,
+     "density": 6.410256410256411,
+     "decay": 156
+    },
+    {
+     "crisp": 0.3041210578425581,
+     "impact": 9.643181022585571,
+     "density": 18.867924528301888,
+     "decay": 53
+    }
+   ]
+  },
+  {
+   "file": "길거리_80점_두께감 부족.MOV",
+   "human": 80,
+   "steps": [
+    {
+     "crisp": 0.6112716864155265,
+     "impact": 23.852582523944655,
+     "density": 31.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8119907282429902,
+     "impact": 25.059885462321837,
+     "density": 24.096385542168672,
+     "decay": 332
+    }
+   ]
+  },
+  {
+   "file": "길거리_82점_두께감 부족.MOV",
+   "human": 82,
+   "steps": [
+    {
+     "crisp": 0.7407884923647586,
+     "impact": 25.245016353795727,
+     "density": 63.492063492063494,
+     "decay": 63
+    },
+    {
+     "crisp": 0.8587503165208236,
+     "impact": 25.175523174197757,
+     "density": 46.40718562874251,
+     "decay": 668
+    },
+    {
+     "crisp": 0.7788678666708845,
+     "impact": 7.13068134711769,
+     "density": 51.86721991701245,
+     "decay": 482
+    },
+    {
+     "crisp": 0.8674021391001491,
+     "impact": 20.770147110319414,
+     "density": 50,
+     "decay": 180
+    },
+    {
+     "crisp": 0.7542108970991506,
+     "impact": 22.53745260137318,
+     "density": 80,
+     "decay": 50
+    },
+    {
+     "crisp": 0.2885269886504381,
+     "impact": 11.629922070720255,
+     "density": 66.66666666666667,
+     "decay": 45
+    }
+   ]
+  },
+  {
+   "file": "길거리_85점_지속력 부족.MOV",
+   "human": 85,
+   "steps": [
+    {
+     "crisp": 0.606977291559596,
+     "impact": 14.684177191206611,
+     "density": 51.54639175257732,
+     "decay": 97
+    }
+   ]
+  },
+  {
+   "file": "길거리_86점_낙엽 크기가 작음.mov",
+   "human": 86,
+   "steps": [
+    {
+     "crisp": 0.38549437380983226,
+     "impact": -39.26088766165531,
+     "density": 65.26315789473685,
+     "decay": 475
+    },
+    {
+     "crisp": 0.7019192003504207,
+     "impact": 13.764084847542712,
+     "density": 115.04424778761062,
+     "decay": 113
+    },
+    {
+     "crisp": 0.5975842058516,
+     "impact": 11.795985953369721,
+     "density": 60.6060606060606,
+     "decay": 66
+    },
+    {
+     "crisp": 0.5124676606240629,
+     "impact": 10.755733595407783,
+     "density": 96.3855421686747,
+     "decay": 249
+    }
+   ]
+  },
+  {
+   "file": "길거리_87점_크기가 작고 금방 끝남.MOV",
+   "human": 87,
+   "steps": [
+    {
+     "crisp": 0.6565902181396459,
+     "impact": 25.895510401509124,
+     "density": 63.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7595242081617501,
+     "impact": 24.190789999672933,
+     "density": 75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7879135921023621,
+     "impact": 25.368124043030942,
+     "density": 76.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6814669010526555,
+     "impact": 18.198383191098003,
+     "density": 63.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.3295685637360649,
+     "impact": -63.08755358886458,
+     "density": 63.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.3970534937175925,
+     "impact": 16.89169434331884,
+     "density": 45,
+     "decay": 800
+    }
+   ]
+  },
+  {
+   "file": "길거리_89점.MOV",
+   "human": 89,
+   "steps": [
+    {
+     "crisp": 0.48929218084380943,
+     "impact": 12.680285838524808,
+     "density": 37.03703703703704,
+     "decay": 81
+    },
+    {
+     "crisp": 0.6998015034731135,
+     "impact": 9.37990480603603,
+     "density": 42.55319148936171,
+     "decay": 141
+    },
+    {
+     "crisp": 0.7340299386688862,
+     "impact": 14.024654446757687,
+     "density": 59.52380952380952,
+     "decay": 168
+    },
+    {
+     "crisp": 0.7281278909954355,
+     "impact": 12.81838303150403,
+     "density": 65.78947368421053,
+     "decay": 152
+    },
+    {
+     "crisp": 0.7381438862464703,
+     "impact": 12.835633851097894,
+     "density": 53.191489361702125,
+     "decay": 94
+    }
+   ]
+  },
+  {
+   "file": "길거리_91점.MOV",
+   "human": 91,
+   "steps": [
+    {
+     "crisp": 0.33777810035432726,
+     "impact": 13.49828478141536,
+     "density": 61.833688699360344,
+     "decay": 469
+    },
+    {
+     "crisp": 0.2578223299801658,
+     "impact": 13.055314406730337,
+     "density": 67.56756756756756,
+     "decay": 74
+    }
+   ]
+  },
+  {
+   "file": "길거리_92점.mov",
+   "human": 92,
+   "steps": [
+    {
+     "crisp": 0.34440499665082497,
+     "impact": 25.431834765874804,
+     "density": 71.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.3229595041098391,
+     "impact": 7.552739736249311,
+     "density": 65,
+     "decay": 800
+    },
+    {
+     "crisp": 0.3457435924362066,
+     "impact": 0.9426774120875727,
+     "density": 58.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.38536316129091935,
+     "impact": 4.403412243353646,
+     "density": 55,
+     "decay": 800
+    },
+    {
+     "crisp": 0.4110226990579271,
+     "impact": 7.287578124708336,
+     "density": 46.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5383265599762782,
+     "impact": 23.495630593107887,
+     "density": 41.66666666666667,
+     "decay": 720
+    },
+    {
+     "crisp": 0.4801836728924798,
+     "impact": 11.99789418705284,
+     "density": 60.3448275862069,
+     "decay": 116
+    },
+    {
+     "crisp": 0.6065684814055521,
+     "impact": 14.561125938536865,
+     "density": 98.03921568627452,
+     "decay": 51
+    },
+    {
+     "crisp": 0.5648711815138753,
+     "impact": 10.616367046033538,
+     "density": 63.829787234042556,
+     "decay": 94
+    },
+    {
+     "crisp": 0.46932582743284534,
+     "impact": 17.155098190629033,
+     "density": 35.36977491961415,
+     "decay": 311
+    },
+    {
+     "crisp": 0.3133251758972945,
+     "impact": 10.011985317094465,
+     "density": 40.816326530612244,
+     "decay": 49
+    }
+   ]
+  },
+  {
+   "file": "길거리_96점.mov",
+   "human": 96,
+   "steps": [
+    {
+     "crisp": 0.5360162018638462,
+     "impact": 31.01667423145655,
+     "density": 61.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.41099898901180204,
+     "impact": 31.098228670939143,
+     "density": 66.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6566932079780811,
+     "impact": 28.413978146819694,
+     "density": 73.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.49138172947760583,
+     "impact": 26.58423901411811,
+     "density": 72.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5767976443788928,
+     "impact": 30.8534140349226,
+     "density": 77.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5033969751537724,
+     "impact": 25.51429085421237,
+     "density": 82.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.47532846141428997,
+     "impact": 30.481310399156094,
+     "density": 82.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5388217616344094,
+     "impact": 24.89448904614957,
+     "density": 78.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.34616903531608245,
+     "impact": 29.22146943878656,
+     "density": 67.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6353721920288952,
+     "impact": 24.283093187302356,
+     "density": 77.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5115304775185898,
+     "impact": 29.690494719620524,
+     "density": 76.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7456786674439717,
+     "impact": 31.761419086319748,
+     "density": 90,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7730178835312186,
+     "impact": 29.199954886590476,
+     "density": 88.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8649527534475803,
+     "impact": 24.587359209014522,
+     "density": 85.56149732620321,
+     "decay": 748
+    },
+    {
+     "crisp": 0.8377137175442945,
+     "impact": 21.935644288116936,
+     "density": 83.15565031982943,
+     "decay": 469
+    },
+    {
+     "crisp": 0.9235261222708643,
+     "impact": 25.789485248603278,
+     "density": 84.55882352941175,
+     "decay": 272
+    },
+    {
+     "crisp": 0.7051694981809273,
+     "impact": 14.519370103770422,
+     "density": 81.08108108108108,
+     "decay": 74
+    },
+    {
+     "crisp": 0.532174580550664,
+     "impact": 11.49072875074133,
+     "density": 62.5,
+     "decay": 48
+    },
+    {
+     "crisp": 0.6357036980014233,
+     "impact": 13.160513690431843,
+     "density": 55.94405594405595,
+     "decay": 286
+    },
+    {
+     "crisp": 0.8213825694162988,
+     "impact": 25.732572851099242,
+     "density": 79.54545454545455,
+     "decay": 88
+    }
+   ]
+  },
+  {
+   "file": "길거리_98점.mov",
+   "human": 98,
+   "steps": [
+    {
+     "crisp": 0.29082577893653766,
+     "impact": 19.78083600440752,
+     "density": 76.55502392344498,
+     "decay": 209
+    },
+    {
+     "crisp": 0.4632210599328999,
+     "impact": 23.17733531511223,
+     "density": 77.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.3340245399682102,
+     "impact": 25.97936792679242,
+     "density": 78.75,
+     "decay": 800
+    },
+    {
+     "crisp": 0.4881913232503491,
+     "impact": 18.964986515380176,
+     "density": 83.93632416787266,
+     "decay": 691
+    },
+    {
+     "crisp": 0.558636038776011,
+     "impact": 21.953553740833684,
+     "density": 87.24832214765101,
+     "decay": 447
+    },
+    {
+     "crisp": 0.6700081065100099,
+     "impact": 26.850656641673318,
+     "density": 83.68200836820084,
+     "decay": 239
+    },
+    {
+     "crisp": 0.7663601619818273,
+     "impact": 27.33479178133181,
+     "density": 125,
+     "decay": 56
+    },
+    {
+     "crisp": 0.6291089586352555,
+     "impact": 21.87540422749752,
+     "density": 62.5,
+     "decay": 48
+    },
+    {
+     "crisp": 0.7154768348771002,
+     "impact": 22.83520877309,
+     "density": 72.28915662650601,
+     "decay": 83
+    },
+    {
+     "crisp": 0.5253997725554006,
+     "impact": 24.404052499158592,
+     "density": 105.45454545454544,
+     "decay": 275
+    },
+    {
+     "crisp": 0.6707764247661567,
+     "impact": 24.711561725667167,
+     "density": 112.90322580645162,
+     "decay": 124
+    },
+    {
+     "crisp": 0.598483365358077,
+     "impact": 21.411953260434963,
+     "density": 64.22018348623853,
+     "decay": 109
+    },
+    {
+     "crisp": 0.7300169595788996,
+     "impact": 15.72542264784905,
+     "density": 112.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.691749401394,
+     "impact": 22.121306436908643,
+     "density": 111.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7564823397196694,
+     "impact": 19.365391350223412,
+     "density": 117.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7219863553483667,
+     "impact": 20.39145444837513,
+     "density": 120,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8202017609187497,
+     "impact": 18.230385216514044,
+     "density": 117.31843575418995,
+     "decay": 716
+    },
+    {
+     "crisp": 0.8122676715449219,
+     "impact": 18.267866272814487,
+     "density": 106.06060606060606,
+     "decay": 264
+    },
+    {
+     "crisp": 0.801447576666929,
+     "impact": 11.21914152365297,
+     "density": 89.74358974358974,
+     "decay": 78
+    },
+    {
+     "crisp": 0.7655935202990519,
+     "impact": 7.399187407988995,
+     "density": 93.02325581395348,
+     "decay": 559
+    },
+    {
+     "crisp": 0.7888651719915073,
+     "impact": 15.855784118544397,
+     "density": 82.23684210526316,
+     "decay": 304
+    },
+    {
+     "crisp": 0.7364841826090756,
+     "impact": 14.02888480165158,
+     "density": 83.33333333333333,
+     "decay": 48
+    },
+    {
+     "crisp": 0.7499020646562302,
+     "impact": 14.474557787649966,
+     "density": 101.26582278481013,
+     "decay": 79
+    },
+    {
+     "crisp": 0.42961198639750586,
+     "impact": -17.103352514836487,
+     "density": 45.90163934426229,
+     "decay": 305
+    }
+   ]
+  },
+  {
+   "file": "길거리_99점.MOV",
+   "human": 99,
+   "steps": [
+    {
+     "crisp": 0.27522851078443616,
+     "impact": 10.80231081502,
+     "density": 75.47169811320755,
+     "decay": 53
+    },
+    {
+     "crisp": 0.788047171780978,
+     "impact": 20.771975424840303,
+     "density": 56.60377358490566,
+     "decay": 53
+    },
+    {
+     "crisp": 0.4885866134659573,
+     "impact": 23.48025932159342,
+     "density": 76.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.49391291031624346,
+     "impact": 10.678334456499975,
+     "density": 65,
+     "decay": 800
+    },
+    {
+     "crisp": 0.5765086409110185,
+     "impact": 22.4951950838032,
+     "density": 66.25,
+     "decay": 800
+    },
+    {
+     "crisp": 0.44559640371994097,
+     "impact": 1.1502665603154512,
+     "density": 67.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.6403019952878388,
+     "impact": 20.54769608310899,
+     "density": 72.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.7131345210880807,
+     "impact": 19.875824634026937,
+     "density": 82.5,
+     "decay": 800
+    },
+    {
+     "crisp": 0.8900406351634729,
+     "impact": 19.089706264098844,
+     "density": 83.57771260997067,
+     "decay": 682
+    },
+    {
+     "crisp": 0.8363303547412738,
+     "impact": 20.054131052996993,
+     "density": 83.85093167701864,
+     "decay": 322
+    },
+    {
+     "crisp": 0.4542703595904753,
+     "impact": 15.062047132587338,
+     "density": 66.66666666666667,
+     "decay": 75
+    },
+    {
+     "crisp": 0.49879525210253245,
+     "impact": 10.784691128937643,
+     "density": 73.60406091370558,
+     "decay": 394
+    },
+    {
+     "crisp": 0.4878558596614456,
+     "impact": 25.92235834529409,
+     "density": 60.869565217391305,
+     "decay": 115
+    }
+   ]
+  },
+  {
+   "file": "낙엽 길거리 걷는 소리_79점_지속감 및 무게감 부족.MOV",
+   "human": 79,
+   "steps": [
+    {
+     "crisp": 0.6576605006586335,
+     "impact": 15.985592091454098,
+     "density": 18.34862385321101,
+     "decay": 109
+    },
+    {
+     "crisp": 0.67611060801954,
+     "impact": 5.443193736641119,
+     "density": 32.388663967611336,
+     "decay": 247
+    },
+    {
+     "crisp": 0.9340087359396119,
+     "impact": 13.366230682294502,
+     "density": 72.9483282674772,
+     "decay": 329
+    },
+    {
+     "crisp": 0.937517162378454,
+     "impact": 16.636161748414512,
+     "density": 90.36144578313252,
+     "decay": 166
+    },
+    {
+     "crisp": 0.83957107102036,
+     "impact": 16.346623772030938,
+     "density": 135.13513513513513,
+     "decay": 74
+    },
+    {
+     "crisp": 0.7554282773785209,
+     "impact": 18.3981972104425,
+     "density": 0,
+     "decay": 157
+    },
+    {
+     "crisp": 0.8041309705414006,
+     "impact": 2.7123585417913034,
+     "density": 29.7029702970297,
+     "decay": 101
+    },
+    {
+     "crisp": 0.7401239248044643,
+     "impact": 13.504573127176647,
+     "density": 22.900763358778626,
+     "decay": 131
+    },
+    {
+     "crisp": 0.8642806722106946,
+     "impact": -9.222224090206794,
+     "density": 31.34328358208955,
+     "decay": 670
+    },
+    {
+     "crisp": 0.88357658189544,
+     "impact": 23.112672481131284,
+     "density": 69.3069306930693,
+     "decay": 101
+    },
+    {
+     "crisp": 0.8521712884949209,
+     "impact": 18.699144966639064,
+     "density": 18.656716417910445,
+     "decay": 268
+    }
+   ]
+  },
+  {
+   "file": "낙엽이 깔린 길 걷는 소리_67점_부서지는 소리가 안 남.mov",
+   "human": 67,
+   "steps": [
+    {
+     "crisp": 0.7020222202765881,
+     "impact": 12.890352968008362,
+     "density": 47.61904761904762,
+     "decay": 63
+    },
+    {
+     "crisp": 0.7321574981688933,
+     "impact": 10.628741348397089,
+     "density": 56.60377358490566,
+     "decay": 53
+    },
+    {
+     "crisp": 0.6562927889910636,
+     "impact": 10.107171031708766,
+     "density": 40,
+     "decay": 75
+    },
+    {
+     "crisp": 0.7857819755008172,
+     "impact": 16.99836918060774,
+     "density": 36.14457831325301,
+     "decay": 166
+    },
+    {
+     "crisp": 0.5319867667411202,
+     "impact": 9.525141101984698,
+     "density": 40,
+     "decay": 50
+    },
+    {
+     "crisp": 0.7648278292877555,
+     "impact": 2.383100684487081,
+     "density": 39.682539682539684,
+     "decay": 126
+    },
+    {
+     "crisp": 0.5414318222494082,
+     "impact": 11.560429008490555,
+     "density": 14.925373134328357,
+     "decay": 134
+    },
+    {
+     "crisp": 0.5071146091411581,
+     "impact": -4.210655607481513,
+     "density": 34.88372093023256,
+     "decay": 172
+    },
+    {
+     "crisp": 0.8017789163345966,
+     "impact": 10.412092106572908,
+     "density": 19.867549668874172,
+     "decay": 151
+    },
+    {
+     "crisp": 0.7901477438119519,
+     "impact": 13.251181580933068,
+     "density": 28.469750889679712,
+     "decay": 281
+    }
+   ]
+  },
+  {
+   "file": "많은 낙엽이 깔린 길을 걷는. 소리_75점_너무 양이 많음.mov",
+   "human": 75,
+   "steps": [
+    {
+     "crisp": 0.7018271525469637,
+     "impact": 18.576327499372617,
+     "density": 7.042253521126761,
+     "decay": 284
+    },
+    {
+     "crisp": 0.6305259724527112,
+     "impact": 12.043485965815867,
+     "density": 45.45454545454546,
+     "decay": 44
+    },
+    {
+     "crisp": 0.4574485455969273,
+     "impact": 12.139534269340604,
+     "density": 5.555555555555555,
+     "decay": 180
+    }
+   ]
+  },
+  {
+   "file": "실내 말소리 포함_67점_지속력과 두께감 바삭함 부족.MOV",
+   "human": 67,
+   "steps": [
+    {
+     "crisp": 0.686225219713677,
+     "impact": 16.97480800760151,
+     "density": 22.813688212927755,
+     "decay": 526
+    },
+    {
+     "crisp": 0.7341249068980248,
+     "impact": 23.639615312787626,
+     "density": 31.25,
+     "decay": 224
+    },
+    {
+     "crisp": 0.40720691744859555,
+     "impact": 8.940896435726234,
+     "density": 39.473684210526315,
+     "decay": 76
+    },
+    {
+     "crisp": 0.585558756965431,
+     "impact": 11.793214701384471,
+     "density": 12.820512820512821,
+     "decay": 78
+    }
+   ]
+  }
+ ]
+}
