@@ -97,7 +97,13 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
       <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
-      <p className="mt-6 border-t border-ink pt-4 text-center text-sm break-keep">{RESULT.howTo}</p>
+      <p className="mt-6 border-t border-ink pt-4 text-center text-sm break-keep">
+        {RESULT.howTo.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </p>
       <div className="mt-12">
         <AdSlot slot="result" />
       </div>
