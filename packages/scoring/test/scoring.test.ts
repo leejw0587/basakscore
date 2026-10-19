@@ -74,8 +74,8 @@ describe('결정성', () => {
 
 describe('등급 경계', () => {
   const cases: [number, string, string][] = [
-    [90.6, 'A+', 'A'], [83.4, 'A', 'B+'], [78.1, 'B+', 'B'], [72.6, 'B', 'C+'],
-    [68.0, 'C+', 'C'], [61.7, 'C', 'D'], [52.6, 'D', 'F'],
+    [94.1, 'A+', 'A'], [89.6, 'A', 'B+'], [86.3, 'B+', 'B'], [82.9, 'B', 'C+'],
+    [80.0, 'C+', 'C'], [76.1, 'C', 'D'], [70.4, 'D', 'F'],
   ];
   it.each(cases)('%s → %s, 0.1 아래 → %s', (b, up, down) => {
     expect(gradeOf(b)).toBe(up);
@@ -86,12 +86,12 @@ describe('등급 경계', () => {
     expect(gradeOf(null)).toBe('S');
     expect(gradeOf(0)).toBe('F');
   });
-  it('분위 → 점수: 중앙 68, 상한 클램프 → ERR, 하한 0 이상', () => {
-    expect(scoreFromQuantile(0.5)).toBe(68);
-    expect(scoreFromQuantile(0.97)).toBe(90.6);
+  it('분위 → 점수: 중앙 80, 상한 클램프 → ERR, 하한 0 이상', () => {
+    expect(scoreFromQuantile(0.5)).toBe(80);
+    expect(scoreFromQuantile(0.97)).toBe(94.1);
     expect(scoreFromQuantile(1)).toBeNull();
     expect(scoreFromQuantile(0.997)).toBeNull();
-    expect(scoreFromQuantile(0.995)).toBe(98.9);
+    expect(scoreFromQuantile(0.995)).toBe(99.3);
     expect(scoreFromQuantile(0)).toBeGreaterThanOrEqual(0);
   });
 });

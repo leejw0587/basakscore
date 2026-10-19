@@ -5,7 +5,7 @@ import { ANALYZING, type ErrorCode } from './lib/copy';
 import { decodeVideo } from './lib/decode';
 import { checkAndRemember } from './lib/history';
 import { createPrinter } from './lib/printer';
-import { buildReceiptData } from './lib/receipt-data';
+import { buildReceiptData, type ScoreOk } from './lib/receipt-data';
 import { Analyzing } from './screens/Analyzing';
 import { ErrorReceipt } from './screens/ErrorReceipt';
 import { Landing } from './screens/Landing';
@@ -22,6 +22,7 @@ type View = { name: 'landing' } | { name: 'analyzing' } | { name: 'result'; data
 export function App() {
   const [view, setView] = useState<View>({ name: 'landing' });
   const [lines, setLines] = useState<string[]>([]);
+  const [ready, setReady] = useState<ScoreOk | null>(null); // 감정 끝, 사용자가 결과 확인 버튼을 누르길 기다리는 결과
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [view.name]);
@@ -36,6 +37,7 @@ export function App() {
 
   async function run(file: File) {
     setLines([]);
+    setReady(null);
     setView({ name: 'analyzing' });
     const printer = createPrinter(setLines, matchMedia('(prefers-reduced-motion: reduce)').matches);
     const fail = (code: ErrorCode) => setView({ name: 'error', code });
@@ -58,14 +60,17 @@ export function App() {
     }
     if (!result.ok) return fail(result.code);
 
-    await printer.finish(); // 줄 인쇄 + 최소 표시 3초
-    setView({ name: 'result', data: buildReceiptData(result, new Date(), checkAndRemember(result.hash)) });
+    await printer.finish(); // 줄 인쇄 + 최소 표시 시간 뒤 결과 확인 버튼을 연다
+    setReady(result);
   }
+
+  /** 버튼을 누른 때 영수증을 만든다. 재감정 이력도 결과를 실제로 본 뒤에 남는다 */
+  const showResult = (r: ScoreOk) => setView({ name: 'result', data: buildReceiptData(r, new Date(), checkAndRemember(r.hash)) });
 
   const again = () => setView({ name: 'landing' });
   switch (view.name) {
     case 'analyzing':
-      return <Analyzing lines={lines} />;
+      return <Analyzing lines={lines} onConfirm={ready ? () => showResult(ready) : undefined} />;
     case 'result':
       return <Result data={view.data} onAgain={again} />;
     case 'error':

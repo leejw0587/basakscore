@@ -92,6 +92,7 @@ export const ANALYZING = {
   subjects: '> 4과목 계산',
   done: '> 감정 완료',
   label: '감정 진행 중',
+  confirm: '분석 결과 확인하기',
 } as const;
 
 /** §5.4 결과 */

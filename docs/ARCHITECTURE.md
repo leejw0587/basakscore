@@ -53,7 +53,6 @@ Leaves/                         ← 저장소 루트
 │  ├─ index.html
 │  ├─ public/
 │  │  ├─ fonts/                 ← 서브셋된 폰트 (빌드 산출물)
-│  │  ├─ leaves/                ← 실물 낙엽 스캔 PNG
 │  │  ├─ textures/noise-128.png ← 감열지 노이즈 타일
 │  │  └─ _headers               ← Cloudflare 캐시 헤더
 │  └─ src/
@@ -105,7 +104,7 @@ File
 | 디코딩 경로 기록 | `decode_path`: `webaudio` / `ffmpeg` / `failed` |
 | ffmpeg.wasm | `@ffmpeg/core` **단일 스레드판**만 사용. 멀티 스레드판은 COOP/COEP 헤더가 필요해 GA4·광고 스크립트를 깨뜨린다 |
 | 진행 표시 | Worker가 실제 단계 완료 시 메시지를 보냄 → 분석 화면의 인쇄 줄과 1:1 대응 (가짜 진행률 금지) |
-| 최소 표시 시간 | 3초 (DESIGN.md §5.2) |
+| 최소 표시 시간 | 5초, 끝나면 `분석 결과 확인하기` 버튼으로 결과 이동 (DESIGN.md §5.2, D-27) |
 | 메모리 | 15초 × 22,050Hz = 약 33만 샘플. 원본 ArrayBuffer는 디코딩 직후 참조 해제 |
 
 ## 5. 저장·공유 파이프라인 (`share.ts`)

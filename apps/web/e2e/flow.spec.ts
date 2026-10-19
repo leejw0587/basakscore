@@ -83,8 +83,16 @@ test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) =>
   await page.goto('/');
   await upload(page, CRUNCH);
   await expect(page.getByText('> 오디오 추출')).toBeVisible();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(2500);
   await page.screenshot({ path: join(CAPTURES, `${name}-analyzing.png`) });
+  // 감정이 끝나도 결과로 자동 이동하지 않는다. 버튼을 눌러야 넘어간다
+  const confirm = page.getByRole('button', { name: '분석 결과 확인하기' });
+  await expect(confirm).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('> 감정 완료')).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page.getByRole('img', { name: /^바삭점수 / })).toHaveCount(0);
+  await page.screenshot({ path: join(CAPTURES, `${name}-analyzing-done.png`) });
+  await confirm.click();
 
   const img = page.getByRole('img', { name: /^바삭점수 / });
   await expect(img).toBeVisible({ timeout: 15_000 });
@@ -99,6 +107,7 @@ test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) =>
   // 같은 영상을 다시 올리면 재감정
   await page.getByText('다시 밟기 →').click();
   await upload(page, CRUNCH);
+  await page.getByRole('button', { name: '분석 결과 확인하기' }).click({ timeout: 15_000 });
   await expect(page.getByText('이미 감정한 낙엽입니다. 다시 해도 점수는 같습니다.')).toBeVisible({ timeout: 15_000 });
   await page.screenshot({ path: join(CAPTURES, `${name}-result-reappraisal.png`), fullPage: true });
 });

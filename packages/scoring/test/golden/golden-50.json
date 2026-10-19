@@ -1,9 +1,9 @@
 {
   "ok": true,
   "calibVersion": "v0",
-  "score": 67.9,
+  "score": 80,
   "isOverload": false,
-  "grade": "C",
+  "grade": "C+",
   "subjects": {
     "crisp": 21,
     "impact": 43.1,

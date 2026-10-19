@@ -75,19 +75,28 @@ export function invNorm(p: number): number {
     (((((b[0]! * r + b[1]!) * r + b[2]!) * r + b[3]!) * r + b[4]!) * r + 1);
 }
 
-const GRADES: [number, Grade][] = [
-  [90.6, 'A+'], [83.4, 'A'], [78.1, 'B+'], [72.6, 'B'], [68.0, 'C+'], [61.7, 'C'], [52.6, 'D'],
+/**
+ * 점수 분포: 총점 분위 p → SCORE_MEAN + SCORE_STD × Φ⁻¹(p). 평균을 올리면 전체 점수가 후해진다.
+ * SCORE_STD는 ERR(99.9 초과)가 항상 상위 약 0.4%가 되도록 (99.9 − 평균) / 2.66으로 맞춘다.
+ */
+export const SCORE_MEAN = 80;
+export const SCORE_STD = 7.5;
+
+/** 등급 경계의 분위점(상위 3·10·20·35·50·70·90%)의 z값. 경계 점수 = 평균 + 표준편차 × z (SCORING.md §6) */
+const GRADE_Z: [number, Grade][] = [
+  [1.8808, 'A+'], [1.2816, 'A'], [0.8416, 'B+'], [0.3853, 'B'], [0, 'C+'], [-0.5244, 'C'], [-1.2816, 'D'],
 ];
+export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(SCORE_MEAN + SCORE_STD * z), g]);
 
 /** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. null(ERR) → S */
 export function gradeOf(score: number | null): Grade {
   if (score === null) return 'S';
-  return GRADES.find(([min]) => score >= min)?.[1] ?? 'F';
+  return GRADE_CUTOFFS.find(([min]) => score >= min)?.[1] ?? 'F';
 }
 
 /** 총점 분위 p → 바삭점수. 99.9 초과면 null(ERR) */
 export function scoreFromQuantile(p: number): number | null {
-  const s = round1(68 + 12 * invNorm(clamp(p, 0.0005, 0.9995)));
+  const s = round1(SCORE_MEAN + SCORE_STD * invNorm(clamp(p, 0.0005, 0.9995)));
   return s > 99.9 ? null : Math.max(0, s);
 }
 
