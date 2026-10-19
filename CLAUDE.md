@@ -1,0 +1,79 @@
+# CLAUDE.md — 바삭점수 (basakscore)
+
+낙엽 밟는 영상을 올리면 분석 AI **CRISP**가 소리를 채점해 **바삭점수(100점 만점) + 등급(A+~F)**을 매기고, 인스타 스토리·릴스에 붙일 **감열지 영수증 스티커 PNG**를 만들어 주는 시즌 한정 웹앱. 2026-11-01 출시, 11월 말 종료.
+
+## 문서 (작업 전에 해당 문서를 먼저 읽는다)
+
+| 문서 | 언제 읽나 |
+|---|---|
+| `docs/PRD.md` | 기능 범위·우선순위·일정을 판단할 때 |
+| `docs/DESIGN.md` | **모든 UI·영수증 작업 전에.** 토큰·금지 목록·레이아웃 |
+| `docs/SCORING.md` | `packages/scoring` 작업, 점수·등급·해시 관련 |
+| `docs/ARCHITECTURE.md` | 구조·디코딩·공유·GA4·광고·배포 |
+| `docs/COPY.md` | 화면·영수증의 모든 문구 (문구를 지어내지 말 것) |
+| `docs/DECISIONS.md` | "왜 이렇게 했지?"가 궁금할 때. 결정을 바꾸면 여기에 추가 |
+| `docs/design/*.png` | 시각 기준. 화면 구현 후 비교 |
+
+## 절대 규칙
+
+1. **서버를 만들지 않는다.** 백엔드·DB·Pages Functions·외부 API 호출 금지 (GA4, 애드핏, ffmpeg.wasm CDN만 예외).
+2. **영상과 소리를 기기 밖으로 보내지 않는다.**
+3. **채점 코드는 `packages/scoring`에만 있다.** 앱·보정 스크립트는 이 모듈을 import만 한다. 같은 로직을 다른 곳에 다시 구현하지 않는다.
+4. **결정성**: 채점·렌더링 경로에 `Math.random()`, `Date.now()`, 환경 의존 값 금지. 난수가 필요하면 분석 해시를 시드로 쓴다.
+5. **디자인 빈칸을 기본값으로 채우지 않는다.** DESIGN.md에 없는 색·폰트·간격·그림자·그라디언트를 쓰지 않는다. 금지 목록(DESIGN.md §2) 위반 금지. 정해지지 않은 디자인 결정이 필요하면 멈추고 묻는다.
+6. **문구는 COPY.md에서만.** 새 문구가 필요하면 COPY.md에 먼저 추가하고 `copy.ts`에 반영한다.
+7. **GA4는 `lib/analytics.ts`에서만 호출**하고, 이벤트·매개변수 이름은 ARCHITECTURE.md §6 표와 정확히 같아야 한다.
+8. **비밀 값을 커밋하지 않는다.** `samples/`는 절대 커밋하지 않는다 (.gitignore).
+9. 영수증은 `packages/receipt`의 `renderReceipt()` 하나로 그린다. 미리보기·저장 PNG·랜딩 샘플 모두 같은 함수.
+10. 저장·공유는 3단계 대비책(Web Share 파일 → 길게 눌러 저장 → 외부 브라우저 안내)을 항상 유지한다.
+
+## 스택
+
+pnpm workspaces · Vite · React 18 + TypeScript(strict) · Tailwind(기본 팔레트 비활성, `styles/tokens.css` 변수만) · fft.js · @ffmpeg/ffmpeg(단일 스레드 core, CDN 지연 로드) · Vitest · Playwright · GA4(`G-V454DDVGMH`) · 카카오 애드핏 · Cloudflare Pages
+
+## 구조
+
+```
+apps/web/            Vite 앱 (screens/, components/, lib/, worker/, styles/)
+packages/scoring/    순수 TS 채점 (DOM 의존 금지)
+packages/receipt/    순수 Canvas 영수증·미니 배지 렌더러
+calibration/         run.ts(Node 보정) · explore.ipynb(Python 시각화)
+scripts/             subset-fonts.py
+samples/             보정용 영상 — git 제외
+docs/                기획·설계 문서
+```
+
+## 명령
+
+```bash
+pnpm install
+pnpm dev                          # apps/web 개발 서버
+pnpm test                         # 전체 Vitest
+pnpm --filter scoring test        # 채점 모듈만
+pnpm e2e                          # Playwright (iPhone 13 / Pixel 7)
+pnpm calibrate                    # samples/ → packages/scoring/src/calibration.json
+pnpm fonts                        # COPY 기준 폰트 서브셋 (prebuild에 연결)
+pnpm --filter web build           # 배포 빌드 → apps/web/dist
+```
+
+## 작업 방식
+
+- 작업 단위마다: 관련 문서 읽기 → 구현 → 테스트 → (UI면) Playwright 캡처를 `docs/design/` 시안과 비교 → 커밋.
+- 채점 로직이나 `calibration.json`을 바꾸면 골든 테스트를 **의도적으로** 갱신하고 이유를 커밋 메시지에 쓴다.
+- 문서와 코드가 어긋나면 코드를 문서에 맞춘다. 문서가 틀렸다고 판단되면 고치기 전에 이지원에게 묻는다.
+- 모바일 우선. 기준 화면 390×844. PC는 폭 420px 가운데 정렬.
+- 기본 개발 환경에서 GA4는 `debug_mode`로만 전송. 직접 테스트할 때는 `?internal=1`로 접속.
+
+## 우선순위 (일정이 밀리면 이 순서로 지킨다)
+
+1. 결정적 채점 + 영수증 스티커 저장 (인스타 앱 내 브라우저 포함)
+2. 예외 처리, GA4 이벤트
+3. 미니 배지, 캡션 복사, 도전 링크
+4. 이스터에그 (골드·ERR·기념일·재감정)
+5. 광고, 정적 페이지
+6. (선택) CRISP 디버그 모드
+
+## 현재 상태
+
+- 2026-10-19: 기획·설계 문서 v0.1 작성. 도메인 구매·Cloudflare 연결 진행 중 (`docs/SETUP-LOG.md`). 코드 없음.
+- 다음: 저장소 뼈대 → 영수증 렌더러 + 인앱 브라우저 저장 실기기 검증 → 채점 엔진 → 보정.

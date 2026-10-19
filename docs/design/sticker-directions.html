@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>바삭점수 — 스티커 시안 3방향</title>
+<style>
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Galmuri9";src:url(fonts/Galmuri9.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Plex KR";src:url(fonts/ibm-plex-sans-kr-korean-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Plex KR";src:url(fonts/ibm-plex-sans-kr-korean-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{word-break:keep-all;background:#ECE8E1;font-family:"Pretendard",sans-serif;color:#1C1A17;padding:40px 40px 48px}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;border-bottom:1.5px solid #1C1A17;padding-bottom:12px}
+.board-head h1{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+.board-head p{font-family:"Plex Mono","Pretendard";font-size:12px;color:#5A554D}
+.cols{display:grid;grid-template-columns:repeat(3,400px);gap:36px}
+.col h2{font-size:15px;font-weight:700;margin-bottom:4px}
+.col .sub{font-size:12px;color:#5A554D;margin-bottom:14px;line-height:1.5}
+
+/* simulated story frame: ground with leaves, behind sticker */
+.frame{position:relative;width:400px;height:711px;border-radius:14px;overflow:hidden;
+  background:#3a2a1c}
+.frame svg.ground{position:absolute;inset:0;width:100%;height:100%}
+.frame .ui-hint{position:absolute;left:14px;bottom:14px;font-family:"Pretendard";font-size:12px;color:#fff;opacity:.85;
+  background:rgba(0,0,0,.35);padding:6px 10px;border-radius:20px}
+.frame .usertext{position:absolute;left:0;right:0;top:64px;text-align:center;font-family:"Pretendard";font-weight:700;
+  font-size:22px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.frame .usertext span{background:#fff;color:#111;padding:2px 8px;border-radius:6px;box-decoration-break:clone}
+.sticker-slot{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
+.minis{margin-top:14px;display:flex;gap:12px;align-items:center;font-size:11px;color:#5A554D}
+
+/* ============ A. THERMAL RECEIPT ============ */
+.rcpt{--paper:#F5F2EB;--ink:#1D1B18;width:250px;transform:rotate(-3deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.rcpt .paper{background:var(--paper);color:var(--ink);padding:18px 16px 16px;font-family:"Galmuri11";font-size:11px;line-height:1.55;position:relative}
+.rcpt .paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .47  0 0 0 .35 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+.rcpt .c{text-align:center}
+.rcpt .brand{font-family:"Galmuri11";font-weight:700;font-size:15px;letter-spacing:.06em}
+.rcpt .tiny{font-family:"Galmuri9";font-size:9px;letter-spacing:.04em}
+.rcpt .dash{border-top:1px dashed var(--ink);margin:8px 0;opacity:.8}
+.rcpt .dbl{border-top:3px double var(--ink);margin:9px 0}
+.rcpt .row{display:flex;justify-content:space-between;gap:6px}
+.rcpt .row .lead{flex:1;border-bottom:1px dotted var(--ink);transform:translateY(-4px);opacity:.6}
+.rcpt .num{font-family:"Plex Mono";font-weight:600;font-size:11px}
+.rcpt .bar{font-family:"Galmuri9";font-size:9px;letter-spacing:1px;margin:-1px 0 4px;opacity:.85}
+.rcpt .total-l{font-size:11px;letter-spacing:.1em;margin-top:2px}
+.rcpt .total{font-family:"Galmuri11";font-weight:700;font-size:54px;line-height:1;letter-spacing:-0.02em;margin:4px 0 2px}
+.rcpt .total small{font-size:20px;margin-left:2px}
+.rcpt .tier{font-size:12px;font-weight:700}
+.rcpt .memo{font-size:10.5px;line-height:1.6}
+.rcpt .barcode{height:30px;margin:8px auto 4px;width:190px;display:flex;align-items:stretch;gap:0}
+.rcpt .barcode i{display:block;background:var(--ink)}
+.rcpt .stamp{position:absolute;right:4px;top:262px;transform:rotate(-14deg);border:2.5px solid #C2381F;color:#C2381F;
+  font-family:"Plex Mono";font-weight:600;font-size:13px;letter-spacing:.14em;padding:3px 8px 2px;border-radius:3px;opacity:.82;
+  mix-blend-mode:multiply;background:transparent}
+.rcpt .stamp::before{content:"";position:absolute;inset:2px;border:1px solid #C2381F;border-radius:2px}
+
+/* ============ B. SPECIMEN TAG ============ */
+.tag{width:262px;transform:rotate(4deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));position:relative}
+.tag .string{position:absolute;left:50%;top:-58px;width:2px;height:70px;background:linear-gradient(#e9e2d2,#bfb39b);transform:translateX(-50%) rotate(-8deg);transform-origin:bottom}
+.tag .body{background:#D9BC8F;color:#2A2017;position:relative;padding:40px 18px 16px;
+  clip-path:polygon(22% 0,78% 0,100% 9%,100% 100%,0 100%,0 9%);font-family:"Plex KR";font-size:11px}
+.tag .body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .3 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.tag .hole{position:absolute;left:50%;top:14px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);
+  background:#3a2a1c;box-shadow:0 0 0 4px #EFE6D4}
+.tag .k{font-family:"Plex Mono";font-size:9px;letter-spacing:.12em;opacity:.75}
+.tag .title{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #2A2017;padding-bottom:6px;margin-bottom:8px}
+.tag .title b{font-weight:700;font-size:15px;letter-spacing:-0.01em}
+.tag .title .no{font-family:"Plex Mono";font-weight:600;font-size:12px}
+.tag .fields{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-bottom:10px;font-size:10.5px}
+.tag .fields span:nth-child(odd){opacity:.7}
+.tag .fields span:nth-child(even){font-family:"Plex Mono","Plex KR";border-bottom:1px solid rgba(42,32,23,.45)}
+.tag .meter{margin:6px 0}
+.tag .meter .lbl{display:flex;justify-content:space-between;font-size:10.5px}
+.tag .meter .lbl b{font-family:"Plex Mono";font-weight:600}
+.tag .ruler{position:relative;height:9px;margin-top:2px;
+  background:repeating-linear-gradient(90deg,#2A2017 0 1px,transparent 1px 10%) bottom/100% 5px no-repeat,
+             repeating-linear-gradient(90deg,#2A2017 0 1px,transparent 1px 50%) bottom/100% 9px no-repeat;border-bottom:1px solid #2A2017}
+.tag .ruler i{position:absolute;top:-3px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid #8E2A17;transform:translateX(-4px)}
+.tag .scorebox{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #2A2017;padding:8px 10px;margin:12px 0 8px}
+.tag .scorebox .s{font-family:"Plex Mono";font-weight:600;font-size:40px;line-height:1;letter-spacing:-0.03em}
+.tag .scorebox .s small{font-family:"Plex KR";font-size:15px;font-weight:700;margin-left:2px}
+.tag .stamp2{transform:rotate(-9deg);color:#8E2A17;border:2px solid #8E2A17;padding:4px 6px;text-align:center;font-weight:700;font-size:11px;line-height:1.25;opacity:.85;mix-blend-mode:multiply}
+.tag .stamp2 em{display:block;font-style:normal;font-family:"Plex Mono";font-size:9px;letter-spacing:.1em}
+.tag .note{font-size:10.5px;line-height:1.55}
+.tag .foot{display:flex;justify-content:space-between;margin-top:10px;font-family:"Plex Mono","Plex KR";font-size:9.5px;opacity:.8}
+
+/* ============ C. HANDHELD METER ============ */
+.dev{width:252px;transform:rotate(-2deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.dev .shell{background:#DAD6CE;border-radius:18px;padding:14px 14px 14px;position:relative;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,0,0,.12)}
+.dev .screw{position:absolute;width:7px;height:7px;border-radius:50%;background:#B9B4AA;box-shadow:inset 0 1px 1px rgba(0,0,0,.35)}
+.dev .top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-family:"Plex Mono";font-size:9px;letter-spacing:.14em;color:#4B4740}
+.dev .top b{font-weight:600;color:#1E1C19}
+.dev .led{width:7px;height:7px;border-radius:50%;background:#FF5A1F;box-shadow:0 0 6px #FF5A1F}
+.dev .lcd{background:#B4BFA1;border-radius:6px;padding:10px 12px 8px;color:#1F2A1A;position:relative;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25)}
+.dev .lcd .ghost{position:absolute;right:12px;top:22px;font-family:"Galmuri11";font-weight:700;font-size:58px;color:rgba(31,42,26,.08);letter-spacing:-0.02em}
+.dev .lcd .l1{display:flex;justify-content:space-between;font-family:"Galmuri9";font-size:9px}
+.dev .lcd .big{font-family:"Galmuri11";font-weight:700;font-size:58px;line-height:1;text-align:right;letter-spacing:-0.02em;margin-top:2px;position:relative}
+.dev .lcd .big small{font-size:16px}
+.dev .lcd .ghost2{color:rgba(31,42,26,.09)}
+.dev .lcd .l3{display:flex;justify-content:space-between;font-family:"Galmuri11";font-size:11px;margin-top:4px;border-top:1px solid rgba(31,42,26,.35);padding-top:4px}
+.dev .meters{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:12px 4px 10px}
+.dev .m .n{display:flex;justify-content:space-between;font-family:"Plex KR";font-size:10px;color:#2E2B27}
+.dev .m .n b{font-family:"Plex Mono";font-weight:600}
+.dev .m .track{height:6px;background:#C3BEB4;border-radius:3px;margin-top:3px;box-shadow:inset 0 1px 1px rgba(0,0,0,.25);overflow:hidden}
+.dev .m .track i{display:block;height:100%;background:#1E1C19;border-radius:3px}
+.dev .strip{background:#F2EFE8;border-radius:4px;padding:8px 10px;font-family:"Galmuri11";font-size:10px;line-height:1.55;color:#22201C;
+  box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.dev .bottom{display:flex;justify-content:space-between;align-items:center;margin:10px 4px 0;font-family:"Plex Mono";font-size:9px;color:#4B4740}
+.dev .btn{width:30px;height:30px;border-radius:50%;background:#FF5A1F;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.6)}
+.dev .grille{display:grid;grid-template-columns:repeat(6,4px);gap:3px}
+.dev .grille i{width:4px;height:4px;border-radius:50%;background:#A7A296}
+
+/* mini badges */
+.mini-r{background:#F5F2EB;font-family:"Galmuri11";font-size:12px;padding:6px 10px;border:1px dashed #1D1B18;color:#1D1B18}
+.mini-r b{font-weight:700;font-size:16px}
+.mini-t{background:#D9BC8F;font-family:"Plex KR";font-size:12px;padding:6px 10px;color:#2A2017;border-left:4px solid #8E2A17}
+.mini-t b{font-family:"Plex Mono";font-size:16px}
+.mini-d{background:#B4BFA1;font-family:"Galmuri11";font-size:12px;padding:6px 10px;border-radius:6px;color:#1F2A1A;box-shadow:0 0 0 4px #DAD6CE}
+.mini-d b{font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<div class="board-head">
+  <h1>바삭점수 — 결과 스티커 시안 3방향</h1>
+  <p>sample · 92.4점 · 상위 3% · 레전드 바삭 · 2026.10.19 draft</p>
+</div>
+
+<div class="cols">
+
+<!-- A -->
+<div class="col">
+  <h2>A. 감열지 영수증</h2>
+  <p class="sub">AI가 분석 결과를 "출력"해 준 영수증. 점선, 픽셀 폰트, 바코드, 빨간 도장.<br>스토리 위에 붙여도 종이 조각처럼 보임.</p>
+  <div class="frame">
+    <svg class="ground" viewBox="0 0 400 711" preserveAspectRatio="none"><use href="#groundpat"/></svg>
+    <div class="usertext"><span>오늘 밟은 거 역대급</span></div>
+    <div class="sticker-slot">
+      <div class="rcpt"><div class="paper" id="rpaper">
+        <div class="c brand">CRISP v1.0</div>
+        <div class="c tiny">LEAF CRUNCH ANALYSIS · 낙엽 소리 분석</div>
+        <div class="dash"></div>
+        <div class="row tiny"><span>NO. 1019-0427</span><span>2026.10.19 17:42</span></div>
+        <div class="dash"></div>
+        <div class="row"><span>바삭도</span><span class="lead"></span><span class="num">94.1</span></div>
+        <div class="bar">█████████▒</div>
+        <div class="row"><span>타격감</span><span class="lead"></span><span class="num">88.7</span></div>
+        <div class="bar">████████▒░</div>
+        <div class="row"><span>파열 밀도</span><span class="lead"></span><span class="num">96.0</span></div>
+        <div class="bar">█████████▓</div>
+        <div class="row"><span>여운</span><span class="lead"></span><span class="num">79.3</span></div>
+        <div class="bar">███████▒░░</div>
+        <div class="dbl"></div>
+        <div class="c total-l">바 삭 점 수</div>
+        <div class="c total">92.4<small>점</small></div>
+        <div class="c tier">상위 3% · 레전드 바삭</div>
+        <div class="stamp">LEGEND</div>
+        <div class="dash"></div>
+        <div class="memo">&gt; 초당 파열음 47회 검출.<br>&gt; 수분 함량 극저 추정.<br>&gt; 즉시 보존을 권고합니다.</div>
+        <div class="dash"></div>
+        <div style="margin:8px 0 3px"><svg preserveAspectRatio="none" style="width:100%;height:30px;display:block" viewBox="0 0 334 46" xmlns="http://www.w3.org/2000/svg">
+<path stroke="#1D1B18" stroke-width="4" d="M2 46L2 0M36 46L36 0M46 46L46 0M72 46L72 0M96 46L96 0M134 46L134 0M156 46L156 0M206 46L206 0M258 46L258 0M274 46L274 0M310 46L310 0M332 46L332 0" />
+<path stroke="#1D1B18" stroke-width="2" d="M7 46L7 0M13 46L13 0M23 46L23 0M31 46L31 0M59 46L59 0M67 46L67 0M89 46L89 0M111 46L111 0M141 46L141 0M149 46L149 0M163 46L163 0M177 46L177 0M199 46L199 0M221 46L221 0M243 46L243 0M249 46L249 0M281 46L281 0M299 46L299 0M305 46L305 0M327 46L327 0" />
+<path stroke="#1D1B18" stroke-width="6" d="M53 46L53 0M83 46L83 0M103 46L103 0M117 46L117 0M169 46L169 0M193 46L193 0M213 46L213 0M227 46L227 0M267 46L267 0M321 46L321 0" />
+<path stroke="#1D1B18" stroke-width="8" d="M126 46L126 0M184 46L184 0M236 46L236 0M290 46L290 0" />
+</svg>
+</div>
+        <div class="c tiny" style="letter-spacing:.3em">BSK-1019-0427</div>
+        <div class="dash"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div class="tiny" style="line-height:1.6">#바삭점수<br>basakscore.online<br><span style="opacity:.7">QR 스캔 → 이 점수에 도전</span></div>
+          <svg style="width:46px;height:46px;display:block" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 132L28 132L28 104L0 104ZM32 132L40 132L40 128L32 128ZM52 132L56 132L56 128L60 128L60 132L76 132L76 128L72 128L72 112L68 112L68 124L60 124L60 120L56 120L56 124L52 124ZM84 132L88 132L88 128L84 128ZM92 132L96 132L96 128L92 128ZM112 132L124 132L124 128L120 128L120 124L112 124L112 116L116 116L116 112L120 112L120 116L116 116L116 120L124 120L124 116L128 116L128 120L132 120L132 108L128 108L128 112L124 112L124 108L116 108L116 104L120 104L120 100L116 100L116 92L108 92L108 88L112 88L112 84L104 84L104 92L100 92L100 88L96 88L96 84L92 84L92 88L84 88L84 92L92 92L92 96L88 96L88 104L92 104L92 100L96 100L96 104L92 104L92 108L84 108L84 100L76 100L76 108L80 108L80 112L84 112L84 116L88 116L88 112L92 112L92 120L96 120L96 116L108 116L108 120L104 120L104 124L108 124L108 128L112 128ZM4 128L4 108L24 108L24 128ZM40 128L48 128L48 124L40 124ZM100 128L104 128L104 124L100 124ZM128 128L132 128L132 124L128 124ZM8 124L20 124L20 112L8 112ZM32 124L36 124L36 116L32 116ZM48 124L52 124L52 120L48 120ZM80 124L84 124L84 116L80 116ZM96 124L100 124L100 120L96 120ZM40 120L48 120L48 116L40 116ZM52 120L56 120L56 116L52 116ZM36 116L40 116L40 112L68 112L68 108L72 108L72 100L76 100L76 92L72 92L72 96L68 96L68 100L64 100L64 96L60 96L60 92L56 92L56 88L52 88L52 92L44 92L44 96L36 96L36 100L48 100L48 108L40 108L40 104L36 104L36 100L32 100L32 112L36 112ZM72 112L76 112L76 108L72 108ZM100 112L100 100L112 100L112 112ZM52 108L52 104L56 104L56 100L60 100L60 104L64 104L64 108ZM104 108L108 108L108 104L104 104ZM124 104L128 104L128 100L124 100ZM0 100L4 100L4 96L0 96ZM8 100L20 100L20 96L12 96L12 88L8 88L8 92L4 92L4 96L8 96ZM24 100L32 100L32 96L24 96ZM128 100L132 100L132 96L128 96ZM20 96L24 96L24 92L32 92L32 84L28 84L28 88L24 88L24 84L16 84L16 88L20 88ZM32 96L36 96L36 92L32 92ZM64 96L68 96L68 88L64 88ZM124 96L128 96L128 92L132 92L132 84L128 84L128 88L124 88L124 84L128 84L128 76L124 76L124 80L116 80L116 84L120 84L120 88L116 88L116 92L124 92ZM40 92L44 92L44 88L40 88ZM0 88L4 88L4 84L16 84L16 80L24 80L24 76L28 76L28 72L16 72L16 56L8 56L8 52L16 52L16 48L20 48L20 44L16 44L16 40L12 40L12 48L4 48L4 52L0 52L0 64L4 64L4 68L0 68L0 72L4 72L4 76L0 76ZM36 88L40 88L40 84L60 84L60 80L44 80L44 76L48 76L48 72L32 72L32 76L40 76L40 80L32 80L32 84L36 84ZM60 88L64 88L64 84L60 84ZM76 88L84 88L84 84L88 84L88 80L80 80L80 84L76 84ZM24 84L28 84L28 80L24 80ZM68 84L76 84L76 80L80 80L80 76L68 76L68 72L64 72L64 68L68 68L68 56L72 56L72 48L68 48L68 52L64 52L64 56L60 56L60 60L64 60L64 64L60 64L60 76L64 76L64 80L68 80ZM96 84L100 84L100 80L96 80ZM28 80L32 80L32 76L28 76ZM88 80L92 80L92 76L88 76ZM104 80L108 80L108 76L104 76ZM112 80L116 80L116 72L120 72L120 68L116 68L116 64L112 64L112 72L108 72L108 76L112 76ZM8 76L8 72L12 72L12 76ZM100 76L104 76L104 72L108 72L108 56L104 56L104 60L100 60L100 56L104 56L104 48L96 48L96 60L92 60L92 56L84 56L84 60L80 60L80 64L84 64L84 68L88 68L88 72L100 72ZM120 76L124 76L124 72L120 72ZM28 72L32 72L32 68L36 68L36 64L24 64L24 68L28 68ZM48 72L56 72L56 68L48 68ZM72 72L76 72L76 64L72 64ZM80 72L84 72L84 68L80 68ZM128 72L132 72L132 68L128 68ZM44 68L48 68L48 64L44 64ZM96 68L96 64L100 64L100 68ZM120 68L124 68L124 60L120 60ZM8 64L8 60L12 60L12 64ZM36 64L44 64L44 56L40 56L40 52L44 52L44 48L40 48L40 40L24 40L24 36L32 36L32 32L20 32L20 36L16 36L16 40L20 40L20 44L36 44L36 48L32 48L32 52L28 52L28 56L36 56ZM52 64L60 64L60 60L52 60ZM20 60L28 60L28 56L24 56L24 52L20 52ZM48 60L52 60L52 56L48 56ZM72 60L80 60L80 52L76 52L76 56L72 56ZM116 60L120 60L120 56L128 56L128 52L132 52L132 48L124 48L124 52L120 52L120 40L128 40L128 44L132 44L132 32L124 32L124 36L120 36L120 32L116 32L116 40L112 40L112 36L108 36L108 32L104 32L104 40L96 40L96 32L92 32L92 44L108 44L108 48L112 48L112 44L116 44L116 48L112 48L112 52L116 52ZM44 56L48 56L48 52L44 52ZM52 56L56 56L56 52L52 52ZM108 56L112 56L112 52L108 52ZM24 52L28 52L28 48L24 48ZM48 52L52 52L52 48L60 48L60 52L64 52L64 44L60 44L60 32L56 32L56 44L48 44ZM88 52L92 52L92 44L88 44ZM0 48L4 48L4 44L0 44ZM72 48L80 48L80 44L72 44ZM4 44L8 44L8 40L4 40ZM80 44L88 44L88 32L84 32L84 36L76 36L76 24L80 24L80 32L84 32L84 24L88 24L88 32L92 32L92 16L96 16L96 8L100 8L100 4L96 4L96 0L72 0L72 4L88 4L88 8L92 8L92 12L88 12L88 20L80 20L80 16L76 16L76 20L72 20L72 12L64 12L64 16L68 16L68 24L72 24L72 28L68 28L68 32L64 32L64 36L68 36L68 40L80 40ZM40 40L52 40L52 32L48 32L48 28L44 28L44 24L40 24L40 28L36 28L36 24L32 24L32 32L36 32L36 36L40 36ZM0 36L4 36L4 32L0 32ZM8 36L16 36L16 32L8 32ZM96 32L100 32L100 16L96 16ZM0 28L28 28L28 0L0 0ZM48 28L52 28L52 20L56 20L56 28L60 28L60 12L56 12L56 16L52 16L52 8L48 8L48 12L44 12L44 16L48 16L48 20L44 20L44 24L48 24ZM64 28L68 28L68 24L64 24ZM104 28L132 28L132 0L104 0ZM4 24L4 4L24 4L24 24ZM108 24L108 4L128 4L128 24ZM8 20L20 20L20 8L8 8ZM36 20L40 20L40 4L36 4L36 0L32 0L32 8L36 8L36 12L32 12L32 16L36 16ZM112 20L124 20L124 8L112 8ZM60 12L64 12L64 8L60 8ZM72 12L80 12L80 8L72 8ZM44 8L48 8L48 4L52 4L52 8L56 8L56 4L60 4L60 0L44 0ZM64 8L68 8L68 4L64 4Z" fill-rule="evenodd" />
+</svg>
+
+        </div>
+      </div></div>
+    </div>
+    <div class="ui-hint">스토리 미리보기</div>
+  </div>
+  <div class="minis">미니 배지 <span class="mini-r"><b>92.4점</b> 상위 3% · CRISP</span></div>
+</div>
+
+<!-- B -->
+<div class="col">
+  <h2>B. 표본 감정 라벨</h2>
+  <p class="sub">박물관 표본에 달린 크라프트지 태그. 눈금자 미터, 고무 도장.<br>"이 낙엽은 귀중한 표본" 이라는 과잉 진지함.</p>
+  <div class="frame">
+    <svg class="ground" viewBox="0 0 400 711" preserveAspectRatio="none"><use href="#groundpat"/></svg>
+    <div class="usertext"><span>박물관 보내야 됨</span></div>
+    <div class="sticker-slot" style="top:56%">
+      <div class="tag">
+        <div class="string"></div>
+        <div class="body">
+          <div class="hole"></div>
+          <div class="k">CRISP v1.0 · SPECIMEN LABEL</div>
+          <div class="title"><b>낙엽 감정서</b><span class="no">No.1019-0427</span></div>
+          <div class="fields">
+            <span>채집</span><span>2026.10.19 17:42</span>
+            <span>감정</span><span>CRISP v1.0 (자동)</span>
+          </div>
+          <div class="meter"><div class="lbl"><span>바삭도</span><b>94.1</b></div><div class="ruler"><i style="left:94.1%"></i></div></div>
+          <div class="meter"><div class="lbl"><span>타격감</span><b>88.7</b></div><div class="ruler"><i style="left:88.7%"></i></div></div>
+          <div class="meter"><div class="lbl"><span>파열 밀도</span><b>96.0</b></div><div class="ruler"><i style="left:96%"></i></div></div>
+          <div class="meter"><div class="lbl"><span>여운</span><b>79.3</b></div><div class="ruler"><i style="left:79.3%"></i></div></div>
+          <div class="scorebox">
+            <div><div class="k">바삭점수</div><div class="s">92.4<small>점</small></div></div>
+            <div class="stamp2">레전드 바삭<em>TOP 3%</em></div>
+          </div>
+          <div class="note"><b>감정 소견</b> — 초당 파열음 47회. 수분 함량 극저. 상태 최상급으로, 즉시 보존을 권고함.</div>
+          <div class="foot"><span>#바삭점수</span><span>basakscore.online</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ui-hint">스토리 미리보기</div>
+  </div>
+  <div class="minis">미니 배지 <span class="mini-t"><b>92.4</b>점 · 레전드 바삭</span></div>
+</div>
+
+<!-- C -->
+<div class="col">
+  <h2>C. 휴대용 계측기</h2>
+  <p class="sub">낙엽 전용 측정기 실물이 있다는 설정. 반사형 LCD, 오렌지 버튼.<br>가장 "기계" 같고, 가장 굿즈 같음.</p>
+  <div class="frame">
+    <svg class="ground" viewBox="0 0 400 711" preserveAspectRatio="none"><use href="#groundpat"/></svg>
+    <div class="usertext"><span>측정기 터질 뻔</span></div>
+    <div class="sticker-slot">
+      <div class="dev"><div class="shell">
+        <span class="screw" style="left:8px;top:8px"></span><span class="screw" style="right:8px;top:8px"></span>
+        <span class="screw" style="left:8px;bottom:8px"></span><span class="screw" style="right:8px;bottom:8px"></span>
+        <div class="top"><span><b>CRISP-1</b> LEAF CRUNCH METER</span><span class="led"></span></div>
+        <div class="lcd">
+          <div class="l1"><span>바삭점수</span><span>NO.1019-0427</span></div>
+          <div style="position:relative"><div class="big ghost2">88.8<small>점</small></div><div class="big" style="position:absolute;inset:0">92.4<small>점</small></div></div>
+          <div class="l3"><span>▲ 상위 3%</span><span>레전드 바삭</span></div>
+        </div>
+        <div class="meters">
+          <div class="m"><div class="n"><span>바삭도</span><b>94.1</b></div><div class="track"><i style="width:94.1%"></i></div></div>
+          <div class="m"><div class="n"><span>타격감</span><b>88.7</b></div><div class="track"><i style="width:88.7%"></i></div></div>
+          <div class="m"><div class="n"><span>파열 밀도</span><b>96.0</b></div><div class="track"><i style="width:96%"></i></div></div>
+          <div class="m"><div class="n"><span>여운</span><b>79.3</b></div><div class="track"><i style="width:79.3%"></i></div></div>
+        </div>
+        <div class="strip">초당 파열음 47회 검출. 수분 함량 극저 추정. 즉시 보존을 권고합니다.</div>
+        <div class="bottom"><div class="grille"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>#바삭점수<br>basakscore.online</span><span class="btn"></span></div>
+      </div></div>
+    </div>
+    <div class="ui-hint">스토리 미리보기</div>
+  </div>
+  <div class="minis">미니 배지 <span class="mini-d"><b>92.4</b>점 ▲3%</span></div>
+</div>
+
+</div>
+
+<!-- shared ground texture: dark asphalt with scattered leaf blobs, blurred like a video frame -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="asph"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 .16  0 0 0 0 .14  0 0 0 0 .13  0 0 0 .95 0"/></filter>
+    <filter id="leafy"><feTurbulence type="fractalNoise" baseFrequency=".018 .024" numOctaves="4" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .78  0 0 0 0 .42  0 0 0 0 .14  0 0 0 -9 5.1"/>
+      <feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="leafy2"><feTurbulence type="fractalNoise" baseFrequency=".03 .02" numOctaves="3" seed="27"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .52  0 0 0 0 .2  0 0 0 0 .09  0 0 0 -10 5.6"/></filter>
+    <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <g id="groundpat">
+      <rect width="400" height="711" fill="#2c241d"/>
+      <rect width="400" height="711" filter="url(#asph)"/>
+      <rect width="400" height="711" filter="url(#leafy)"/>
+      <rect width="400" height="711" filter="url(#leafy2)"/>
+      <rect width="400" height="711" fill="url(#vig)"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+// deterministic pseudo-barcode
+(function(){
+  const el=document.getElementById('bc'); let s=1019427;
+  const r=()=> (s=(s*16807)%2147483647)/2147483647;
+  let w=0; const out=[];
+  while(w<186){const b=1+Math.floor(r()*3), g=1+Math.floor(r()*2.4); out.push(`<i style="width:${b}px"></i><span style="width:${g}px"></span>`); w+=b+g;}
+  el.innerHTML=out.join('');
+})();
+// zigzag torn edges for receipt
+(function(){
+  const p=document.getElementById('rpaper'); const W=p.offsetWidth, H=p.offsetHeight, t=7, step=10;
+  const pts=[]; for(let x=0;x<=W;x+=step){pts.push(`${x}px ${(x/step)%2?0:t}px`)}
+  for(let x=W;x>=0;x-=step){pts.push(`${x}px ${H-((x/step)%2?0:t)}px`)}
+  p.style.clipPath=`polygon(${pts.join(',')})`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>바삭점수 — 영수증 변형 시안</title>
+<style>
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Galmuri9";src:url(fonts/Galmuri9.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Pretendard";src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700}
+:root{
+  --bg:#ECE8E1; --paper:#F5F2EB; --ink:#1D1B18; --ink-soft:#6B655C;
+  --stamp:#C2381F; --stamp-blue:#2E4A8C;
+  --gold-paper:#E7CF8A; --gold-ink:#3B2A10;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",sans-serif;padding:36px 36px 44px;word-break:keep-all}
+.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.head h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.head p{font-family:"Plex Mono";font-size:12px;color:var(--ink-soft)}
+.row{display:flex;gap:28px;align-items:flex-start}
+.cell h2{font-size:14px;font-weight:700;margin-bottom:2px}
+.cell .sub{font-size:11.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.45;min-height:34px}
+
+/* receipt */
+.r{--p:var(--paper);--k:var(--ink);width:250px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.r.gold{--p:var(--gold-paper);--k:var(--gold-ink)}
+.r .paper{background:var(--p);color:var(--k);padding:18px 16px 16px;font-family:"Galmuri11";font-size:11px;line-height:1.55;position:relative;overflow:hidden}
+.r.gold .paper{background:
+   linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,250,225,.55) 46%,rgba(255,255,255,0) 60%),
+   linear-gradient(115deg,rgba(255,255,255,0) 62%,rgba(255,250,225,.30) 70%,rgba(255,255,255,0) 78%),
+   var(--p)}
+.r .paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .47  0 0 0 .35 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+.c{text-align:center}
+.brand{font-weight:700;font-size:15px;letter-spacing:.06em}
+.tiny{font-family:"Galmuri9";font-size:9px;letter-spacing:.04em}
+.dash{border-top:1px dashed var(--k);margin:8px 0;opacity:.8}
+.dbl{border-top:3px double var(--k);margin:9px 0}
+.ln{display:flex;justify-content:space-between;gap:6px}
+.ln .lead{flex:1;border-bottom:1px dotted var(--k);transform:translateY(-4px);opacity:.6}
+.num{font-family:"Plex Mono";font-weight:600;font-size:11px}
+.bar{display:flex;gap:1px;margin:1px 0 5px}
+.bar i{width:9px;height:7px;background:var(--k)}
+.bar i.half{background:repeating-linear-gradient(45deg,var(--k) 0 1px,transparent 1px 2.5px)}
+.bar i.off{background:transparent;outline:1px solid color-mix(in srgb,var(--k) 25%,transparent);outline-offset:-1px}
+.tl{font-size:11px;letter-spacing:.1em;margin-top:2px}
+.total{font-weight:700;font-size:54px;line-height:1;letter-spacing:-.02em;margin:4px 0 2px}
+.total small{font-size:20px;margin-left:2px}
+.total.err{font-size:50px;letter-spacing:.04em}
+.tier{font-size:12px;font-weight:700}
+.trow{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 4px}
+.trow .total{font-size:46px;margin:0}
+.trow .total small{font-size:18px}
+.trow .total.err{font-size:44px}
+.gstamp{position:relative;border:2.5px solid var(--stamp);color:var(--stamp);font-family:"Plex Mono";font-weight:600;font-size:28px;line-height:1;
+  width:56px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);opacity:.85;mix-blend-mode:multiply;border-radius:3px}
+.gstamp::before{content:"";position:absolute;inset:2px;border:1px solid var(--stamp);border-radius:2px}
+.gstamp em{font-style:normal;font-size:7px;letter-spacing:.2em;margin-top:3px}
+
+.memo{font-size:10.5px;line-height:1.6}
+.barcode{height:30px;margin:8px auto 4px;width:190px;display:flex}
+.barcode i{display:block;background:var(--k)}
+.fine{font-family:"Galmuri9";font-size:8px;opacity:.7;text-align:center;margin-top:5px;line-height:1.5}
+.stamp{position:absolute;right:4px;top:262px;transform:rotate(-14deg);border:2.5px solid var(--stamp);color:var(--stamp);
+  font-family:"Plex Mono";font-weight:600;font-size:13px;letter-spacing:.14em;padding:3px 8px 2px;border-radius:3px;opacity:.82;mix-blend-mode:multiply}
+.stamp::before{content:"";position:absolute;inset:2px;border:1px solid var(--stamp);border-radius:2px}
+.stamp.tierstamp{top:-2px;right:0;font-size:26px;letter-spacing:0;padding:4px 10px 2px;transform:rotate(-12deg)}
+.stamp.tierstamp em{display:block;font-style:normal;font-size:7px;letter-spacing:.2em;text-align:center;margin-top:-2px}
+.stamp.rare{top:18px;right:8px;transform:rotate(10deg);font-size:11px}
+.dstamp{position:absolute;right:8px;top:8px;width:52px;height:52px;border-radius:50%;border:2px solid var(--stamp-blue);color:var(--stamp-blue);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:.8;mix-blend-mode:multiply;
+  font-family:"Galmuri9";font-size:8px;line-height:1.25;text-align:center}
+.dstamp b{font-family:"Plex Mono";font-size:12px;font-weight:600}
+.dstamp::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid var(--stamp-blue)}
+.note{font-family:"Galmuri9";font-size:9px;border:1px solid var(--k);padding:2px 6px;display:inline-block;margin-top:4px}
+
+/* mini badges */
+.minis{display:flex;gap:16px;align-items:center;margin-top:30px;padding-top:18px;border-top:1px dashed var(--ink)}
+.minis span.lbl{font-size:12px;color:var(--ink-soft)}
+.mini{font-family:"Galmuri11";font-size:12px;padding:7px 12px;background:var(--paper);color:var(--ink);border:1px dashed var(--ink);display:flex;gap:8px;align-items:baseline}
+.mini b{font-weight:700;font-size:18px}
+.mini.gold{background:var(--gold-paper);color:var(--gold-ink);border-color:var(--gold-ink)}
+</style>
+</head>
+<body>
+<div class="head"><h1>바삭점수 — 영수증 변형 시안 (A안 확정)</h1><p>grade A+~F · normal · gold · overload · anniversary · low tier · 2026.10.19</p></div>
+<div class="row" id="row"></div>
+<div class="minis"><span class="lbl">미니 배지</span>
+  <div class="mini"><b>92.4점</b><b>A+</b>레전드 바삭 · CRISP</div>
+  <div class="mini gold"><b>84.2점</b><b>A</b>프리미엄 바삭 · GOLD</div>
+  <div class="mini"><b>ERR</b><b>S</b>측정 한계 초과 · CRISP</div>
+</div>
+<script>
+const SUBJ=['바삭도','타격감','파열 밀도','여운'];
+function bar(v){let h='';const full=Math.floor(v/10),rem=v%10;for(let i=0;i<10;i++){h+= i<full?'<i></i>':(i===full&&rem>=5?'<i class="half"></i>':'<i class="off"></i>')}return `<div class="bar">${h}</div>`}
+function barcode(seed){let s=seed,w=0,o='';const r=()=>(s=(s*16807)%2147483647)/2147483647;while(w<186){const b=1+Math.floor(r()*3),g=1+Math.floor(r()*2.4);o+=`<i style="width:${b}px"></i><span style="width:${g}px"></span>`;w+=b+g}return o}
+function receipt(d){
+  const lines=d.sub.map((v,i)=>`<div class="ln"><span>${SUBJ[i]}</span><span class="lead"></span><span class="num">${v.toFixed(1)}</span></div>${bar(v)}`).join('');
+  const num=d.err?`<div class="total err">ERR</div>`:`<div class="total">${d.score.toFixed(1)}<small>점</small></div>`;
+  const total=`<div class="trow">${num}<div class="gstamp">${d.stamp}<em>GRADE</em></div></div>`;
+  return `<div class="r ${d.gold?'gold':''}"><div class="paper">
+    ${d.date?`<div class="dstamp"><b>${d.date[0]}</b>${d.date[1]}</div>`:''}
+    ${d.gold?`<div class="stamp rare">RARE</div>`:''}
+    <div class="c brand">CRISP v1.0</div>
+    <div class="c tiny">${d.gold?'GOLD EDITION · 낙엽 소리 분석':'LEAF CRUNCH ANALYSIS · 낙엽 소리 분석'}</div>
+    <div class="dash"></div>
+    <div class="ln tiny"><span>NO. ${d.no}</span><span>2026.${d.when}</span></div>
+    ${d.re?`<div class="c"><span class="note">재감정 · 결과 동일</span></div>`:''}
+    <div class="dash"></div>
+    ${lines}
+    <div class="dbl"></div>
+    <div class="c tl">바 삭 점 수</div>
+    ${total}
+    <div class="c tier">${d.title}</div>
+    <div class="dash"></div>
+    <div class="memo-wrap"><div class="memo">${d.memo.map(m=>'&gt; '+m).join('<br>')}</div></div>
+    <div class="dash"></div>
+    <div class="barcode">${barcode(d.seed)}</div>
+    <div class="c tiny">#바삭점수 · basakscore.online</div>
+    <div class="fine">법적 효력 없음 · 낙엽 환불 불가</div>
+  </div></div>`;
+}
+const V=[
+ {t:'① 기본 (A+)',s:'모든 등급 공통 레이아웃. 등급 도장(A+~F).',d:{no:'1019-0427',when:'10.19 17:42',sub:[94.1,88.7,96.0,79.3],score:92.4,title:'레전드 바삭',stamp:'A+',memo:['초당 파열음 47회 검출.','수분 함량 극저 추정.','즉시 보존을 권고합니다.'],seed:1019427}},
+ {t:'② 골드 영수증 (약 1%)',s:'특징값 해시로 결정. 금박지 + RARE 도장. 등급과 무관.',d:{gold:true,no:'1019-7707',when:'10.19 17:58',sub:[86.0,82.3,88.9,71.4],score:84.2,title:'프리미엄 바삭',stamp:'A',memo:['초당 파열음 39회 검출.','희귀 개체 판정.','금고 보관을 권고합니다.'],seed:1019777}},
+ {t:'③ 측정 한계 초과',s:'99.9 초과 시 ERR + 숨은 S등급.',d:{no:'1019-0001',when:'10.19 18:03',sub:[99.9,99.2,99.9,97.8],err:true,score:0,title:'측정 한계 초과 · 99.9+',stamp:'S',memo:['계측 범위를 벗어났습니다.','CRISP 냉각 중.','본 개체는 국가 관리가 필요합니다.'],seed:1019001}},
+ {t:'④ 기념일 도장 (10/31)',s:'날짜 조건. 파란 원형 날짜 도장 추가.',d:{date:['10.31','유령 낙엽'],no:'1031-2210',when:'10.31 21:10',sub:[78.2,74.5,80.1,66.0],score:76.8,title:'준수한 바삭',stamp:'B',memo:['초당 파열음 31회 검출.','미세한 한기 감지.','오늘은 일찍 귀가를 권고합니다.'],seed:1031221}},
+ {t:'⑤ 하위 등급 + 재감정',s:'같은 영상 재업로드 시 표시. 하위 등급도 조롱 없이.',d:{re:true,no:'1019-3302',when:'10.19 19:20',sub:[38.4,45.0,30.2,52.7],score:41.3,title:'눅눅',stamp:'F',memo:['초당 파열음 8회 검출.','수분 함량 높음 추정.','3일 건조 후 재측정을 권고합니다.'],seed:1019330}},
+];
+document.getElementById('row').innerHTML=V.map(v=>`<div class="cell"><h2>${v.t}</h2><p class="sub">${v.s}</p>${receipt(v.d)}</div>`).join('');
+// zigzag edges
+document.querySelectorAll('.paper').forEach(p=>{const W=p.offsetWidth,H=p.offsetHeight,t=7,st=10,pts=[];
+  for(let x=0;x<=W;x+=st)pts.push(`${x}px ${(x/st)%2?0:t}px`);for(let x=W;x>=0;x-=st)pts.push(`${x}px ${H-((x/st)%2?0:t)}px`);
+  p.style.clipPath=`polygon(${pts.join(',')})`});
+</script>
+</body>
+</html>
