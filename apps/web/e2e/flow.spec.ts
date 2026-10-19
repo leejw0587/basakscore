@@ -1,0 +1,119 @@
+import { expect, test, type Page } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const CAPTURES = join(import.meta.dirname, '../../../docs/design/captures');
+mkdirSync(CAPTURES, { recursive: true });
+
+/**
+ * 합성음 (packages/scoring/test/synth.ts와 같은 방식: 배경 잡음 + 1초마다 밟기).
+ * 그 파일은 scoring 소스를 import해서 Playwright(Node ESM)가 calibration.json을 못 읽는다.
+ */
+function synth(kind: 'crunch' | 'sine', sec: number, seed = 1): Float32Array {
+  let st = seed >>> 0;
+  const rnd = () => ((st = (Math.imul(st, 1664525) + 1013904223) >>> 0) / 2 ** 31) - 1;
+  const SR = 22050;
+  const x = new Float32Array(Math.round(sec * SR));
+  for (let i = 0; i < x.length; i++) x[i] = 0.001 * rnd();
+  for (let t0 = 0.5; t0 + 0.4 < sec; t0 += 1) {
+    const o = Math.round(t0 * SR);
+    if (kind === 'sine') {
+      for (let i = 0; i < 0.3 * SR; i++) x[o + i]! += 0.3 * Math.exp(-i / SR / 0.15) * Math.sin((2 * Math.PI * 1000 * i) / SR);
+    } else {
+      for (let c = 0; c < 45; c++) {
+        const at = Math.round(((rnd() + 1) / 2) * 0.3 * SR);
+        const amp = 0.3 * Math.exp(-at / SR / 0.15);
+        for (let i = 0; i < 0.002 * SR; i++) x[o + at + i]! += amp * rnd();
+      }
+    }
+  }
+  return x;
+}
+
+/** Float32 모노 PCM → 16bit WAV. 영상 대신 오디오 파일을 올려도 같은 디코딩 경로를 탄다 */
+function wav(pcm: Float32Array, sr = 22050): Buffer {
+  const b = Buffer.alloc(44 + pcm.length * 2);
+  b.write('RIFF', 0);
+  b.writeUInt32LE(36 + pcm.length * 2, 4);
+  b.write('WAVEfmt ', 8);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(sr, 24);
+  b.writeUInt32LE(sr * 2, 28);
+  b.writeUInt16LE(2, 32);
+  b.writeUInt16LE(16, 34);
+  b.write('data', 36);
+  b.writeUInt32LE(pcm.length * 2, 40);
+  pcm.forEach((v, i) => b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), 44 + i * 2));
+  return b;
+}
+const CRUNCH = wav(synth('crunch', 8, 7));
+const SILENT = wav(new Float32Array(22050 * 3));
+const SINE = wav(synth('sine', 6));
+const upload = (page: Page, buffer: Buffer) =>
+  page.getByLabel('앨범에서 선택').setInputFiles({ name: 'leaf.wav', mimeType: 'audio/wav', buffer });
+
+test.describe('랜딩', () => {
+  test('헤드라인·버튼·푸터, 광고 없음', async ({ page }, info) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
+    await expect(page.getByText('바로 찍기')).toBeVisible();
+    await expect(page.getByText('앨범에서 선택')).toBeVisible();
+    await expect(page.getByText('영상은 기기 밖으로 나가지 않습니다')).toBeVisible();
+    await expect(page.getByRole('link', { name: '개인정보처리방침' })).toBeVisible();
+    await expect(page.getByText('친구의')).toHaveCount(0);
+    await expect(page.getByAltText(/샘플 영수증/)).toBeVisible();
+    await page.screenshot({ path: join(CAPTURES, `${info.project.name}-landing.png`), fullPage: true });
+  });
+
+  test('?vs= 도전장 띠', async ({ page }, info) => {
+    await page.goto('/?vs=92.4');
+    await expect(page.getByText('친구의 92.4점을 이겨보세요')).toBeVisible();
+    await page.screenshot({ path: join(CAPTURES, `${info.project.name}-landing-challenge.png`) });
+    await page.goto('/?vs=err');
+    await expect(page.getByText('친구가 측정기를 고장 냈습니다. 도전하시겠습니까?')).toBeVisible();
+    await page.goto('/?vs=100.0');
+    await expect(page.getByText('친구')).toHaveCount(0);
+  });
+});
+
+test('영상 → 분석 중 → 결과 → 재감정', async ({ page }, info) => {
+  const name = info.project.name;
+  await page.goto('/');
+  await upload(page, CRUNCH);
+  await expect(page.getByText('> 오디오 추출')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: join(CAPTURES, `${name}-analyzing.png`) });
+
+  const img = page.getByRole('img', { name: /^바삭점수 / });
+  await expect(img).toBeVisible({ timeout: 15_000 });
+  for (const label of ['스티커 저장', '이미지 복사', '미니 배지 저장', '캡션 복사', '친구에게 도전장 보내기', '다시 밟기 →']) {
+    await expect(page.getByText(label, { exact: true })).toBeVisible();
+  }
+  await expect(page.getByText('이미 감정한 낙엽입니다')).toHaveCount(0);
+  await expect(page.locator('p.sr-only')).toContainText('등급');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: join(CAPTURES, `${name}-result.png`), fullPage: true });
+
+  // 같은 영상을 다시 올리면 재감정
+  await page.getByText('다시 밟기 →').click();
+  await upload(page, CRUNCH);
+  await expect(page.getByText('이미 감정한 낙엽입니다. 다시 해도 점수는 같습니다.')).toBeVisible({ timeout: 15_000 });
+  await page.screenshot({ path: join(CAPTURES, `${name}-result-reappraisal.png`), fullPage: true });
+});
+
+test('예외 영수증: 소리 없음 · 바삭 신호 미검출', async ({ page }, info) => {
+  const name = info.project.name;
+  await page.goto('/');
+  await upload(page, SILENT);
+  await expect(page.getByText('소리 없음')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('음소거로 찍혔는지 확인해 주세요.')).toBeVisible();
+  await page.screenshot({ path: join(CAPTURES, `${name}-error-silent.png`) });
+  await page.getByRole('button', { name: '다시 밟기' }).click();
+  await expect(page.getByText('바로 찍기')).toBeVisible();
+
+  await upload(page, SINE);
+  await expect(page.getByText('바삭 신호 미검출')).toBeVisible({ timeout: 10_000 });
+  await page.screenshot({ path: join(CAPTURES, `${name}-error-no-crunch.png`) });
+});

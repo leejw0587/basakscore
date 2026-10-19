@@ -49,7 +49,8 @@ function rmsDbfs(x: Float32Array): number {
   return 10 * Math.log10(sum / Math.max(x.length, 1) + 1e-20);
 }
 
-export async function decodeVideo(file: File): Promise<DecodeResult> {
+/** onFallback: 1단계(Web Audio)가 실패해 ffmpeg.wasm으로 넘어가는 순간 호출 (분석 화면의 보조 디코더 줄) */
+export async function decodeVideo(file: File, onFallback?: () => void): Promise<DecodeResult> {
   const t0 = performance.now();
   let buf: ArrayBuffer | null = await file.arrayBuffer();
   let samples: Float32Array | null = null;
@@ -62,6 +63,7 @@ export async function decodeVideo(file: File): Promise<DecodeResult> {
   }
   if (!samples) {
     decodePath = 'ffmpeg';
+    onFallback?.();
     try {
       samples = await viaFfmpeg(buf);
     } catch (e) {

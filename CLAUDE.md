@@ -84,3 +84,4 @@ pnpm --filter web build           # 배포 빌드 → apps/web/dist
 - 2026-10-19: 작업 05 완료 (`packages/scoring` ①~⑩, 임시 `calibration.json` v0-draft, Worker 연결, 테스트 23개, 15초 입력 약 50ms). 다음: 06 기준값 보정 v0 — 🧑 `samples/`에 영상 30개 이상 필요.
 - 2026-10-19: 작업 06 완료 (샘플 36개, ρ 0.607 · 교차검증 0.535, 평균 66.5, 가중치 0.05/0.10/0.50/0.35, 골든 5개, `calibration/report-v0.md`). 다음: 07 화면 완성.
 - 2026-10-19: ③ 바닥 소음을 무음 제외 p10으로 개정하고 다시 보정 (D-24). ρ 0.692 · 교차검증 0.653, 평균 66.9, 가중치 0.05/0.05/0.25/0.65, `NO_CRUNCH` 4→2.
+- 2026-10-19: 작업 07 완료 (랜딩·분석 중·결과·예외 화면, `lib/` copy·receipt-data·history·easter·challenge·printer, 앱 테스트 16개, e2e 10개, 캡션 `docs/design/captures/`). 임시 `/check` 제거. 미룬 것은 D-25. 다음: 08 계측·광고·정적 페이지·성능.

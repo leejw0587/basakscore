@@ -1,0 +1,142 @@
+/** docs/COPY.md의 문구 원본 사본. 문구를 바꾸면 COPY.md와 함께 고친다 (폰트 서브셋도 다시 만든다). */
+import type { Grade } from 'scoring';
+
+/** §2 등급 칭호 */
+export const TITLES: Record<Grade, string> = {
+  S: '측정 한계 초과 · 99.9+',
+  'A+': '레전드 바삭',
+  A: '프리미엄 바삭',
+  'B+': '상급 바삭',
+  B: '준수한 바삭',
+  'C+': '무난한 바삭',
+  C: '애매한 바삭',
+  D: '축축한 낙엽',
+  F: '눅눅',
+};
+
+export type SubjectKey = 'crisp' | 'impact' | 'density' | 'decay';
+export const SUBJECT_KEYS: readonly SubjectKey[] = ['crisp', 'impact', 'density', 'decay'];
+export const SUBJECT_NAMES: Record<SubjectKey, string> = { crisp: '바삭도', impact: '타격감', density: '파열 밀도', decay: '여운' };
+
+/** §3.2 1줄 — 실측 줄 (가장 높은 과목 기준) */
+export const MEASURE_LINE: Record<SubjectKey, (v: { crispPct: number; peakDb: number; crunchPerSec: number; decayMs: number }) => string> = {
+  crisp: (v) => `고역 비율 ${v.crispPct}% 측정.`,
+  impact: (v) => `타격 피크 +${v.peakDb}dB 기록.`,
+  density: (v) => `초당 파열음 ${v.crunchPerSec}회 검출.`,
+  decay: (v) => `바삭 지속 ${v.decayMs}ms 측정.`,
+};
+
+/** §3.3 2줄 — 추정 줄. 키는 등급대 */
+export type Band = 'top' | 'mid' | 'low';
+export const ESTIMATE_LINES: Record<Band, readonly string[]> = {
+  top: ['수분 함량 극저 추정.', '건조 상태 최상급 판정.', '결이 고운 개체로 판단.', '바스락 순도 매우 높음.'],
+  mid: ['수분 함량 적정 추정.', '평균 이상의 건조 상태.', '무난한 바삭 구조 확인.', '양호한 낙엽으로 판단.'],
+  low: ['수분 함량 높음 추정.', '습기 다량 감지.', '바삭 구조 일부 손실.', '낙엽이 다소 지쳐 있음.'],
+};
+export const WEAKNESS_LINE: Record<SubjectKey, string> = {
+  crisp: '고역 성분 부족 확인.',
+  impact: '타격감 다소 약함.',
+  density: '파열음 밀도 낮음.',
+  decay: '여운이 짧은 단타형.',
+};
+
+/** §3.4 3줄 — 권고 줄 */
+export const ADVICE_LINES: Record<Grade, readonly string[]> = {
+  S: [],
+  'A+': ['즉시 보존을 권고합니다.', '액자 보관을 권고합니다.', '국가 등록을 검토 중입니다.'],
+  A: ['자랑을 권고합니다.', '기념 촬영을 권고합니다.', '상위 개체로 등록합니다.'],
+  'B+': ['산책 지속을 권고합니다.', '한 번 더 밟아도 좋습니다.', '양호. 계속 진행하십시오.'],
+  B: ['산책 지속을 권고합니다.', '한 번 더 밟아도 좋습니다.', '양호. 계속 진행하십시오.'],
+  'C+': ['양지 쪽 낙엽을 권고합니다.', '더 마른 낙엽을 찾으십시오.', '다음 낙엽을 기대합니다.'],
+  C: ['양지 쪽 낙엽을 권고합니다.', '더 마른 낙엽을 찾으십시오.', '다음 낙엽을 기대합니다.'],
+  D: ['햇빛 건조를 권고합니다.', '내일 재측정을 권고합니다.'],
+  F: ['3일 건조 후 재측정 권고.', '다음 낙엽은 잘될 겁니다.', '낙엽 잘못이 아닙니다.'],
+};
+
+/** §3.5 이스터에그 덮어쓰기 */
+export const OVERLOAD_LINES = ['계측 범위를 벗어났습니다.', 'CRISP 냉각 중.', '국가 관리가 필요합니다.'] as const;
+export const GOLD_LINES = { estimate: '희귀 개체 판정.', advice: '금고 보관을 권고합니다.' } as const;
+export const ANNIVERSARY_ADVICE = {
+  '10.31': '오늘은 일찍 귀가하십시오.',
+  '11.11': '빼빼로보다 바삭합니다.',
+  '11.19': '수험생 여러분 응원합니다.',
+} as const;
+
+/** §5.1~5.2 공통·랜딩 */
+export const COMMON = {
+  headerTitle: '바삭점수',
+  headerVersion: 'CRISP v1.0',
+  footerLinks: [
+    { label: '소개', href: '/about' },
+    { label: '개인정보처리방침', href: '/privacy' },
+    { label: '문의', href: '/contact' },
+  ],
+} as const;
+
+export const LANDING = {
+  headline: ['낙엽 밟고,', '점수 받고,', '자랑하기.'],
+  camera: '바로 찍기',
+  gallery: '앨범에서 선택',
+  note: '영상은 기기 밖으로 나가지 않습니다',
+  challenge: (score: string) => `친구의 ${score}점을 이겨보세요`,
+  challengeErr: '친구가 측정기를 고장 냈습니다. 도전하시겠습니까?',
+  sampleAlt: '샘플 영수증. 바삭점수 92.4점, A+ 등급, 레전드 바삭',
+} as const;
+
+/** §5.3 분석 중 — 인쇄되는 줄 */
+export const ANALYZING = {
+  extract: '> 오디오 추출',
+  fallback: '> 보조 디코더 가동',
+  floor: '> 바닥 소음 측정',
+  onsets: (n: number) => `> 파열음 검출: ${n}회`,
+  subjects: '> 4과목 계산',
+  done: '> 감정 완료',
+  label: '감정 진행 중',
+} as const;
+
+/** §5.4 결과 */
+export const RESULT = {
+  saveSticker: '스티커 저장',
+  copyImage: '이미지 복사',
+  saveBadge: '미니 배지 저장',
+  copyCaption: '캡션 복사',
+  challenge: '친구에게 도전장 보내기',
+  again: '다시 밟기 →',
+  howTo: '이미지 복사 후 스토리·릴스 편집 화면에서 붙여넣기, 또는 스티커 → 사진 → 저장한 영수증 선택',
+  copyFailed: '복사가 안 되면 스티커 저장을 이용하세요',
+  copied: '복사됨',
+  saved: '저장됨',
+  reappraisal: '이미 감정한 낙엽입니다. 다시 해도 점수는 같습니다.',
+  longPress: '이미지를 길게 눌러 저장하세요',
+  externalIos: '저장이 안 되면: 오른쪽 위 ··· → 외부 브라우저에서 열기',
+  externalAndroid: '저장이 안 되면 Chrome에서 열기',
+} as const;
+
+/** §5.5 예외 영수증 */
+export type ErrorCode = 'NO_CRUNCH' | 'TOO_SHORT' | 'SILENT' | 'DECODE_FAILED';
+export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
+  NO_CRUNCH: { title: '바삭 신호 미검출', detail: '낙엽을 조금 더 세게 밟아 주세요.' },
+  TOO_SHORT: { title: '측정 시간 부족', detail: '1초 이상 밟아 주세요.' },
+  SILENT: { title: '소리 없음', detail: '음소거로 찍혔는지 확인해 주세요.' },
+  DECODE_FAILED: { title: '판독 불가', detail: '이 영상은 읽을 수 없습니다. 다른 영상으로 시도해 주세요.' },
+};
+export const ERROR_RETRY = '다시 밟기';
+
+/** §6 캡션·도전 링크 문구. score는 소수 1자리 문자열 */
+export function caption(grade: Grade, score: string, isGold: boolean): string {
+  if (isGold) return '골드 영수증 떴다 #바삭점수';
+  if (grade === 'S') return '측정기 고장냄 #바삭점수';
+  if (grade === 'A+' || grade === 'A') return `내 낙엽 ${score}점 나옴 #바삭점수`;
+  if (grade === 'F') return '내 낙엽 눅눅하대 #바삭점수';
+  if (grade === 'C' || grade === 'D') return 'CRISP가 좀 박하네 #바삭점수';
+  return `${grade} 받은 낙엽 #바삭점수`;
+}
+export const challengeShareText = (score: string | null, url: string) =>
+  score === null ? `측정기 고장냈는데 너도 해볼래? ${url}` : `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
+
+/** §8(DESIGN) 접근성: 결과 영수증 alt·숨김 텍스트 */
+export function receiptAlt(d: { score: number | null; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {
+  const head = d.score === null ? '바삭점수 측정 한계 초과(ERR)' : `바삭점수 ${d.score.toFixed(1)}점`;
+  const subjects = SUBJECT_KEYS.map((k) => `${SUBJECT_NAMES[k]} ${d.subjects[k].toFixed(1)}`).join(', ');
+  return `${head}, ${d.grade} 등급, ${d.title}. ${subjects}`;
+}
