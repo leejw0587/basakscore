@@ -166,7 +166,9 @@ export function analyzeSignal(samples: Float32Array, sr: number, p: Params, hook
     [prev, mag] = [mag, prev];
   }
 
-  const noiseFloorDb = percentile(frameDb, 0.2);
+  // ③ 10번째 백분위수. 디지털 무음(-100dB 이하, 영상 앞뒤 패딩 등)은 빼고 계산한다 (D-24)
+  const live = frameDb.filter((v) => v > -100);
+  const noiseFloorDb = percentile(live.length ? live : frameDb, 0.1);
   hooks.onFloor?.();
 
   // ④ 적응 임계값: ±0.5초 중앙값 × 1.8 + 고정 오프셋(전체 플럭스 중앙값 기준 상대값)

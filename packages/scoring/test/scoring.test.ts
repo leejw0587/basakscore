@@ -37,6 +37,14 @@ describe('합성 신호', () => {
     for (let i = 0; i < 5; i++) expect(valid.some((ms) => Math.abs(ms - (500 + 1000 * i)) < 40)).toBe(true);
   });
 
+  it('바닥 소음은 디지털 무음 패딩을 무시한다', () => {
+    const x = synth('crunch');
+    const padded = new Float32Array(x.length * 2);
+    padded.set(x, x.length);
+    const floor = (s: Float32Array) => analyzeSignal(s, SR, calibration.params).noiseFloorDb;
+    expect(Math.abs(floor(padded) - floor(x))).toBeLessThan(1);
+  });
+
   it('단계 콜백 순서', () => {
     const seen: string[] = [];
     score(synth('crunch'), SR, { onStage: (s) => seen.push(s) });
