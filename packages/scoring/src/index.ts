@@ -3,7 +3,7 @@ import { analyzeSignal, removeDc, rmsDb, type Params, type Step } from './dsp';
 
 export { analyzeSignal, type Analysis, type Params, type Step } from './dsp';
 
-export type Grade = 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';
+export type Grade = 'S' | 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';
 
 type Subjects = { crisp: number; impact: number; density: number; decay: number };
 const KEYS = ['crisp', 'impact', 'density', 'decay'] as const;
@@ -80,7 +80,7 @@ export function invNorm(p: number): number {
 
 /**
  * 점수 분포: 총점 분위 p → SCORE_MEAN + SCORE_STD × Φ⁻¹(p). 평균을 올리면 전체 점수가 후해진다.
- * 99.9를 넘는 값은 99.9로 자른다 (상위 약 0.4%).
+ * 99.9를 넘는 값은 99.9로 자르고 숨은 등급 S가 된다 (상위 약 0.4%). 점수 자리에는 99.9가 그대로 표시된다.
  */
 export const SCORE_MEAN = 80;
 export const SCORE_STD = 7.5;
@@ -91,8 +91,9 @@ const GRADE_Z: [number, Grade][] = [
 ];
 export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(SCORE_MEAN + SCORE_STD * z), g]);
 
-/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급 */
+/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. 99.9(상한)는 숨은 등급 S */
 export function gradeOf(score: number): Grade {
+  if (score >= 99.9) return 'S';
   return GRADE_CUTOFFS.find(([min]) => score >= min)?.[1] ?? 'F';
 }
 

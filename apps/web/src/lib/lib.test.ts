@@ -7,6 +7,7 @@ import {
   ANNIVERSARY_ADVICE,
   ESTIMATE_LINES,
   GOLD_LINES,
+  OVERLOAD_LINES,
   MEASURE_LINE,
   receiptAlt,
   TITLES,
@@ -34,6 +35,7 @@ describe('코멘트 조합 (COPY.md §3)', () => {
   it('모든 후보 문장은 18자 이하 (영수증 한 줄)', () => {
     const lines = [
       ...Object.values(TITLES),
+      ...OVERLOAD_LINES,
       ...Object.values(ESTIMATE_LINES).flat(),
       ...Object.values(WEAKNESS_LINE),
       ...Object.values(ADVICE_LINES).flat(),
@@ -55,7 +57,8 @@ describe('코멘트 조합 (COPY.md §3)', () => {
     expect(ESTIMATE_LINES.mid).toContain(composeComments(ok({ subjects: { crisp: 80, impact: 80, density: 80, decay: 56 } }), null)[1]);
   });
 
-  it('3줄: 우선순위 골드 > 기념일 > 일반', () => {
+  it('3줄: 우선순위 S > 골드 > 기념일 > 일반', () => {
+    expect(composeComments(ok({ grade: 'S', score: 99.9, isGold: true }), '11.11')).toEqual(OVERLOAD_LINES);
     expect(composeComments(ok({ isGold: true }), '11.11').slice(1)).toEqual([GOLD_LINES.estimate, GOLD_LINES.advice]);
     expect(composeComments(ok(), '11.11')[2]).toBe(ANNIVERSARY_ADVICE['11.11']);
     expect(ADVICE_LINES.B).toContain(composeComments(ok(), null)[2]);

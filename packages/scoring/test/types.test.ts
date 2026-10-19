@@ -3,7 +3,7 @@ import type { Grade, ScoreResult } from '../src/index';
 
 describe('scoring 타입', () => {
   it('Grade와 ScoreResult가 export된다 (typecheck로 검증)', () => {
-    const grades: Grade[] = ['A+', 'A', 'B+', 'B', 'C+', 'C', 'D', 'F'];
+    const grades: Grade[] = ['S', 'A+', 'A', 'B+', 'B', 'C+', 'C', 'D', 'F'];
     const fail: ScoreResult = { ok: false, code: 'SILENT' };
     const ok: ScoreResult = {
       ok: true,
@@ -17,7 +17,7 @@ describe('scoring 타입', () => {
       hash: 0,
       isGold: false,
     };
-    expect(grades).toHaveLength(8);
+    expect(grades).toHaveLength(9);
     expect(fail.ok).toBe(false);
     expect(ok.ok && ok.grade).toBe('A+');
   });

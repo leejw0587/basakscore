@@ -54,7 +54,7 @@ export function DevReceipts() {
         ))}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 32 }}>
-        {SAMPLE_RECEIPTS.filter((s) => ['grade-A+', 'gold'].includes(s.name)).map(({ name, data }) => (
+        {SAMPLE_RECEIPTS.filter((s) => ['grade-A+', 'gold', 'grade-S'].includes(s.name)).map(({ name, data }) => (
           <BadgeCanvas key={name} data={data} />
         ))}
       </div>

@@ -5,7 +5,7 @@ import { LANDING } from '../lib/copy';
 export function ChallengeBanner({ challenge }: { challenge: Challenge }) {
   return (
     <p className="mt-4 border border-dashed border-ink bg-paper px-4 py-3 text-base font-bold">
-      {LANDING.challenge(challenge.score)}
+      {challenge.score === '99.9' ? LANDING.challengeS : LANDING.challenge(challenge.score)}
     </p>
   );
 }

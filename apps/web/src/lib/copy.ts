@@ -3,6 +3,7 @@ import type { Grade } from 'scoring';
 
 /** §2 등급 칭호 */
 export const TITLES: Record<Grade, string> = {
+  S: '측정 한계 초과 · 99.9+',
   'A+': '레전드 바삭',
   A: '프리미엄 바삭',
   'B+': '상급 바삭',
@@ -41,6 +42,7 @@ export const WEAKNESS_LINE: Record<SubjectKey, string> = {
 
 /** §3.4 3줄 — 권고 줄 */
 export const ADVICE_LINES: Record<Grade, readonly string[]> = {
+  S: [],
   'A+': ['즉시 보존을 권고합니다.', '액자 보관을 권고합니다.', '국가 등록을 검토 중입니다.'],
   A: ['자랑을 권고합니다.', '기념 촬영을 권고합니다.', '상위 개체로 등록합니다.'],
   'B+': ['산책 지속을 권고합니다.', '한 번 더 밟아도 좋습니다.', '양호. 계속 진행하십시오.'],
@@ -52,6 +54,7 @@ export const ADVICE_LINES: Record<Grade, readonly string[]> = {
 };
 
 /** §3.5 이스터에그 덮어쓰기 */
+export const OVERLOAD_LINES = ['계측 범위를 벗어났습니다.', 'CRISP 냉각 중.', '국가 관리가 필요합니다.'] as const;
 export const GOLD_LINES = { estimate: '희귀 개체 판정.', advice: '금고 보관을 권고합니다.' } as const;
 export const ANNIVERSARY_ADVICE = {
   '10.31': '오늘은 일찍 귀가하십시오.',
@@ -76,6 +79,7 @@ export const LANDING = {
   gallery: '앨범에서 선택',
   note: '업로드한 영상은 서버로 전송되지 않습니다.',
   challenge: (score: string) => `친구의 ${score}점을 이겨보세요`,
+  challengeS: '친구가 측정기를 고장 냈습니다. 도전하시겠습니까?',
   sampleAlt: '샘플 영수증. 바삭점수 96.4점, A+ 등급, 레전드 바삭',
 } as const;
 
@@ -119,7 +123,9 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
 export const ERROR_RETRY = '다시 밟기';
 
 /** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
-export const challengeShareText = (score: string, url: string) => `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
+/** S 등급(점수 99.9)이면 측정기 문구 */
+export const challengeShareText = (score: string, isS: boolean, url: string) =>
+  isS ? `측정기 고장냈는데 너도 해볼래? ${url}` : `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
 
 /** §8(DESIGN) 접근성: 결과 영수증 alt·숨김 텍스트 */
 export function receiptAlt(d: { score: number; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {

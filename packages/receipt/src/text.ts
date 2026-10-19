@@ -6,6 +6,7 @@ export const RECEIPT_TEXT = {
   subjects: ['바삭도', '타격감', '파열 밀도', '여운'],
   totalLabel: '바 삭 점 수',
   reappraisal: '재감정 · 결과 동일',
+  overloadBadge: '측정 한계 초과',
   hashtag: '#바삭점수 · basakscore.online',
   fine: '법적 효력 없음 · 낙엽 환불 불가',
 } as const;

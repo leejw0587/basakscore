@@ -446,7 +446,7 @@ export function renderBadge(ctx: Ctx2D, d: ReceiptData, _options: RenderOptions)
   const parts: [string, string][] = [
     [`${d.score.toFixed(1)}점`, bigF],
     [d.grade, bigF],
-    [`${d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
+    [`${d.grade === 'S' ? T.overloadBadge : d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
   ];
   const gap = 8;
   const widths = parts.map(([s, f]) => textWidth(ctx, s, f));

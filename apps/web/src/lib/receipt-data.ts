@@ -7,6 +7,7 @@ import {
   ESTIMATE_LINES,
   GOLD_LINES,
   MEASURE_LINE,
+  OVERLOAD_LINES,
   SUBJECT_KEYS,
   TITLES,
   WEAKNESS_LINE,
@@ -18,12 +19,13 @@ import { anniversaryOf, kstParts } from './easter';
 export type ScoreOk = Extract<ScoreResult, { ok: true }>;
 
 const WEAK_GAP = 25; // 가장 낮은 과목이 나머지 평균보다 이만큼 낮으면 약점 문장
-const bandOf = (g: Grade): Band => (g === 'A+' || g === 'A' ? 'top' : g === 'C' || g === 'D' || g === 'F' ? 'low' : 'mid');
+const bandOf = (g: Grade): Band => (g === 'A+' || g === 'A' || g === 'S' ? 'top' : g === 'C' || g === 'D' || g === 'F' ? 'low' : 'mid');
 /** 같은 칸의 후보가 여럿이면 해시로 고른다. 줄마다 다른 비트를 쓴다 */
 const pick = <T>(list: readonly T[], hash: number, shift: number): T => list[(hash >>> shift) % list.length]!;
 
-/** 우선순위: 골드 > 기념일 > 일반 (COPY.md §3.1). 줄당 18자 이하 */
+/** 우선순위: S > 골드 > 기념일 > 일반 (COPY.md §3.1). 줄당 18자 이하 */
 export function composeComments(r: ScoreOk, anniversary: AnniversaryKey | null): ReceiptData['comments'] {
+  if (r.grade === 'S') return OVERLOAD_LINES;
   const s = r.subjects;
   const top = SUBJECT_KEYS.reduce<SubjectKey>((a, k) => (s[k] > s[a] ? k : a), 'crisp');
   const low = SUBJECT_KEYS.reduce<SubjectKey>((a, k) => (s[k] < s[a] ? k : a), 'crisp');

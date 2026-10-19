@@ -39,7 +39,7 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
   }
 
   async function sendChallenge() {
-    const text = challengeShareText(scoreText, challengeUrl(data.score));
+    const text = challengeShareText(scoreText, data.grade === 'S', challengeUrl(data.score));
     const created = () => track('challenge_created', { score_bucket: scoreBucket(data.score) });
     try {
       if (navigator.share) {

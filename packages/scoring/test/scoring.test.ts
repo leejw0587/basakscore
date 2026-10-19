@@ -81,8 +81,9 @@ describe('등급 경계', () => {
     expect(gradeOf(b)).toBe(up);
     expect(gradeOf(Math.round((b - 0.1) * 10) / 10)).toBe(down);
   });
-  it('99.9 → A+, 0 → F', () => {
-    expect(gradeOf(99.9)).toBe('A+');
+  it('99.9(상한) → S, 99.8 → A+, 0 → F', () => {
+    expect(gradeOf(99.9)).toBe('S');
+    expect(gradeOf(99.8)).toBe('A+');
     expect(gradeOf(0)).toBe('F');
   });
   it('분위 → 점수: 중앙 80, 상한은 99.9로 자름, 하한 0 이상', () => {
