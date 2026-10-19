@@ -35,7 +35,7 @@
 - [x] `tier` 보관 완료 (2026-10-19)
 - [x] 맞춤 측정기준 추가: `grade`, `score_bucket`, `is_gold` (2026-10-19) → 측정기준 총 9개
 - [x] 내부 트래픽 필터 활성화 (2026-10-20). `?internal=1` 접속은 `traffic_type=internal` + `debug_mode`로 전송. DebugView 이벤트 수신 확인 완료. 이벤트는 gtag.js가 약 5초씩 모아 보내서 클릭 후 몇 초 뒤에 보인다
-- [ ] BigQuery 링크 (무료 샌드박스, 일일 내보내기) — 출시 전날까지
+- [x] BigQuery 링크 (무료 샌드박스, 일일 내보내기) — 2026-10-20 연결
 - [ ] 시즌 종료 시: BigQuery 테이블 60일 자동 삭제 전에 CSV 내보내기
 
 ## 광고
