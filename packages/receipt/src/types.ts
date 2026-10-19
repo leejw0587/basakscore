@@ -1,0 +1,34 @@
+import type { Grade } from 'scoring';
+
+export type Ctx2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
+export type AnniversaryKey = '10.31' | '11.11' | '11.19';
+
+/**
+ * 영수증에 그릴 모든 값. 렌더러는 시각·저장소·난수를 모르므로
+ * 번호·시각·코멘트·기념일·재감정은 앱 계층이 만들어서 넘긴다.
+ */
+export interface ReceiptData {
+  grade: Grade;
+  /** null이면 ERR (측정 한계 초과) */
+  score: number | null;
+  subjects: { crisp: number; impact: number; density: number; decay: number };
+  /** 분석 해시 (FNV-1a 32bit). 바코드·도장 잉크 번짐의 시드 */
+  hash: number;
+  isGold: boolean;
+  /** `NO.` 뒤의 값. 예: `1019-0427` */
+  receiptNo: string;
+  /** 예: `2026.10.19 17:42` (한국 시간, 앱 계층에서 포맷) */
+  dateTime: string;
+  /** 등급 칭호 (COPY.md §2). 예: `레전드 바삭` */
+  title: string;
+  /** CRISP 코멘트 3줄, 각 18자 이하. `> ` 접두는 렌더러가 붙인다 */
+  comments: readonly [string, string, string];
+  anniversary: AnniversaryKey | null;
+  reappraisal: boolean;
+}
+
+export interface RenderOptions {
+  /** 종이 바깥을 투명으로 둘지 (DESIGN.md §4.4). false면 `--bg`로 채운다 */
+  transparent: boolean;
+}

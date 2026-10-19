@@ -8,5 +8,13 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.11",
+    "@types/node": "^26.6.5",
+    "wawoff2": "^2.0.1"
+  },
+  "dependencies": {
+    "scoring": "workspace:*"
   }
 }

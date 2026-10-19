@@ -33,7 +33,7 @@
 - 완료 조건: 테스트·빌드 통과, `https://basakscore.online`에 헤더 화면 표시
 - 권장 모델: Sonnet
 
-## [ ] 02 · 영수증 렌더러 (10/20~21)
+## [x] 02 · 영수증 렌더러 (10/19)
 - 읽을 문서: DESIGN.md §4·§6, COPY.md §2·§4, SCORING.md §6·§8.2·§11
 - 범위
   - `packages/receipt`: `renderReceipt(ctx, data, options)`, `renderBadge(...)` 구현. 레이아웃·막대·도장(잉크 번짐 포함)·장식 바코드·지그재그 가장자리·노이즈 타일
