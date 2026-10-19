@@ -15,6 +15,7 @@ import {
   cdf as cdfOf,
   SAMPLE_RATE as SR,
   score,
+  TOP_STEPS,
   sig4,
   type Calibration,
   type Step,
@@ -89,6 +90,10 @@ function weightGrid(): Feat[] {
   return out;
 }
 
+// 대표 밟기 개수 실험: --top 1 (기본은 scoring의 TOP_STEPS), --top 99는 모든 유효 밟기의 평균
+const topArg = process.argv.indexOf('--top');
+const TOP = topArg >= 0 ? Number(process.argv[topArg + 1]) : TOP_STEPS;
+
 // 판정 임계값 실험: --set minHfRatio=0.2,minPeakOverFloorDb=9
 const setArg = process.argv[process.argv.indexOf('--set') + 1];
 const params = { ...draft.params };
@@ -106,7 +111,7 @@ const samples: Sample[] = files.map((file) => {
   const human = Number(/_(\d+)점/.exec(file.normalize('NFC'))?.[1]);
   if (!Number.isFinite(human)) throw new Error(`파일명에 점수 없음: ${file}`);
   const pcm = decode(file);
-  const r = score(pcm, SR, { calibration: baseCal });
+  const r = score(pcm, SR, { calibration: baseCal, topSteps: TOP });
   const base = { file, human, durationSec: Math.min(15, pcm.length / SR) };
   if (!r.ok) return { ...base, steps: [], exception: r.code };
   const steps = analyzeSignal(pcm.subarray(0, 15 * SR), SR, params).steps.filter((s) => s.valid).map(featOf);
@@ -132,7 +137,7 @@ const human = usable.map((s) => s.human);
 /** ⑦ 상위 3개 평균 → 원시 특징 (index.ts와 같은 순위 규칙) */
 function rawOf(s: Sample, weights: Feat): Feat {
   const z = (f: Feat) => KEYS.reduce((sum, k) => sum + weights[k] * ((f[k] - zStats[k].mean) / zStats[k].std), 0);
-  const top = s.steps.map((f, i) => ({ f, i, z: z(f) })).sort((a, b) => b.z - a.z || a.i - b.i).slice(0, 3);
+  const top = s.steps.map((f, i) => ({ f, i, z: z(f) })).sort((a, b) => b.z - a.z || a.i - b.i).slice(0, TOP);
   return Object.fromEntries(KEYS.map((k) => [k, sig4(top.reduce((a, t) => a + t.f[k], 0) / top.length)])) as Feat;
 }
 /** ⑧ 과목 점수 → ⑨ 가중 평균 T. 총점 CDF는 단조라 순위 상관은 T로 계산해도 같다 */
@@ -163,7 +168,7 @@ for (let fold = 0; fold < 4; fold++) {
 const cvRho = spearman(cvT, cvH);
 console.log(`교차검증 ρ=${cvRho.toFixed(3)}`);
 const perFeature = Object.fromEntries(KEYS.map((k) => [k, spearman(usable.map((s) => {
-  const top = [...s.steps].sort((a, b) => b[k] - a[k]).slice(0, 3);
+  const top = [...s.steps].sort((a, b) => b[k] - a[k]).slice(0, TOP);
   return top.reduce((a, f) => a + f[k], 0) / top.length;
 }), human)]));
 console.log('과목별 단독 ρ (상위 3개 평균):', perFeature);
@@ -181,7 +186,7 @@ const out = {
 };
 const finalCal = { ...out } as unknown as Calibration;
 const scored = samples.map((s) => {
-  const r = score(decode(s.file), SR, { calibration: finalCal });
+  const r = score(decode(s.file), SR, { calibration: finalCal, topSteps: TOP });
   return { file: s.file, human: s.human, durationSec: sig4(s.durationSec), steps: s.steps.length, result: r };
 });
 const finals = scored.flatMap((s) => (s.result.ok && s.result.score !== null ? [s.result.score] : []));
@@ -190,7 +195,10 @@ const finalRho = spearman(
   scored.filter((s) => s.result.ok).map((s) => (s.result.ok ? (s.result.score ?? 100) : 0)),
   scored.filter((s) => s.result.ok).map((s) => s.human),
 );
-console.log(`최종 점수 평균 ${mean.toFixed(1)} · 최종 ρ ${finalRho.toFixed(3)}`);
+// 밟기 수 편향: 점수와 유효 밟기 수의 순위 상관 (0에 가까울수록 많이 밟는다고 유리·불리하지 않다)
+const okScored = scored.filter((s) => s.result.ok);
+const stepBias = spearman(okScored.map((s) => (s.result.ok ? (s.result.score ?? 100) : 0)), okScored.map((s) => s.steps));
+console.log(`최종 점수 평균 ${mean.toFixed(1)} · 최종 ρ ${finalRho.toFixed(3)} · 밟기 수와 점수의 상관 ${stepBias.toFixed(3)} (TOP=${TOP})`);
 
 if (process.argv.includes('--dry')) process.exit(0);
 writeFileSync(CAL_OUT, JSON.stringify(out, null, 2) + '\n');

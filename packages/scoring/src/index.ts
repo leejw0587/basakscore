@@ -36,10 +36,14 @@ export type Stage = 'floor' | 'onsets' | 'subjects';
 export type ScoreOptions = {
   calibration?: Calibration;
   onStage?: (stage: Stage, info?: { validSteps: number }) => void;
+  /** 보정 실험용. 기본값은 TOP_STEPS */
+  topSteps?: number;
 };
 
 export const calibration = defaultCalibration as unknown as Calibration;
 export const SAMPLE_RATE = 22050;
+/** ⑦ 대표 밟기: 가장 좋은 밟기 몇 개의 평균을 쓸지 (SCORING.md §⑦, D-31) */
+export const TOP_STEPS = 1;
 const MAX_SEC = 15;
 
 /** 유효숫자 4자리 (플랫폼 간 미세 차이 흡수, §8.1) */
@@ -128,7 +132,7 @@ export function score(input: Float32Array, sampleRate = SAMPLE_RATE, opts: Score
   const top = valid
     .map((s, i) => ({ s, i, z: rank(s) }))
     .sort((a, b) => b.z - a.z || a.i - b.i)
-    .slice(0, 3)
+    .slice(0, opts.topSteps ?? TOP_STEPS)
     .map((t) => t.s);
   const mean = (f: (s: Step) => number) => sig4(top.reduce((sum, s) => sum + f(s), 0) / top.length);
   const raw: Subjects = { crisp: mean((s) => s.hfRatio), impact: mean((s) => s.impact), density: mean((s) => s.density), decay: mean((s) => s.decayMs) };

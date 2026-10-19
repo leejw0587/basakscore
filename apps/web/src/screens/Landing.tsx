@@ -45,7 +45,7 @@ export function Landing({ onFile }: { onFile: (file: File, source: 'camera' | 'g
         </label>
       </div>
       <p className="mt-3 text-center text-xs text-ink-soft">{LANDING.note}</p>
-      <Footer center />
+      <Footer />
     </div>
   );
 }

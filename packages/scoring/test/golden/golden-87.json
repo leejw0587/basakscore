@@ -5,23 +5,23 @@
   "isOverload": false,
   "grade": "A",
   "subjects": {
-    "crisp": 76,
-    "impact": 93.6,
-    "density": 79,
+    "crisp": 85,
+    "impact": 91.1,
+    "density": 81.4,
     "decay": 99.9
   },
   "raw": {
-    "crisp": 0.7347,
-    "impact": 27.7,
-    "density": 71.67,
+    "crisp": 0.7879,
+    "impact": 27.92,
+    "density": 76.25,
     "decay": 800
   },
   "measures": {
-    "crunchPerSec": 72,
-    "peakOverFloorDb": 31.6,
+    "crunchPerSec": 76,
+    "peakOverFloorDb": 30.6,
     "decayMs": 800
   },
   "validSteps": 6,
-  "hash": 1439461338,
+  "hash": 2590823043,
   "isGold": false
 }
