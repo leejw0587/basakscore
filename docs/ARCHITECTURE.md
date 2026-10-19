@@ -128,7 +128,7 @@ File
 ### 6.1 구현 규칙
 - `analytics.ts` 한 파일에서만 `gtag`를 호출한다. 이벤트 이름과 매개변수는 아래 표의 **타입 정의로 고정**한다. 다른 파일에서 문자열로 이벤트를 보내지 않는다.
 - gtag.js는 첫 화면 렌더링 후 비동기 로드. 로드 실패·차단돼도 앱 동작에 영향 없음.
-- 개발 환경(`import.meta.env.DEV`)에서는 `debug_mode: true`로만 전송.
+- 개발 환경(`import.meta.env.DEV`)과 `?internal=1`로 접속한 기기는 `debug_mode: true`로 전송 (GA4 DebugView에서 확인용).
 - **내부 트래픽 표시**: `?internal=1`로 접속하면 `localStorage.bsk_internal = '1'` 저장 → 이후 모든 이벤트에 `traffic_type: 'internal'` 설정. GA4의 내부 트래픽 데이터 필터로 제외한다. `?internal=0`으로 해제.
 
 ### 6.2 이벤트 목록

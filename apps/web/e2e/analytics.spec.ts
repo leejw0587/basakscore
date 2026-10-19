@@ -11,6 +11,8 @@ const events = (page: Page): Promise<Ev[]> =>
     (window.dataLayer as ArrayLike<unknown>[]).filter((a) => a[0] === 'event').map((a) => ({ name: a[1] as string, params: a[2] as Record<string, unknown> })),
   );
 
+const config = (page: Page): Promise<unknown[]> => page.evaluate(() => Array.from((window.dataLayer as ArrayLike<unknown>[]).find((a) => a[0] === 'config') ?? []));
+
 function wav(pcm: Float32Array, sr = 22050): Buffer {
   const b = Buffer.alloc(44 + pcm.length * 2);
   b.write('RIFF', 0);
@@ -86,9 +88,11 @@ test('?internal=1 → 모든 이벤트에 traffic_type=internal, ?internal=0 →
   await page.goto('/?internal=1&vs=50.0');
   await page.waitForTimeout(300);
   expect((await events(page))[0]?.params).toMatchObject({ traffic_type: 'internal' });
+  expect((await config(page))[2]).toMatchObject({ traffic_type: 'internal', debug_mode: true }); // DebugView용
   await page.goto('/?internal=0&vs=50.0');
   await page.waitForTimeout(300);
   expect((await events(page))[0]?.params).not.toHaveProperty('traffic_type');
+  expect((await config(page))[2]).toEqual({}); // 일반 방문자는 debug_mode 없음
 });
 
 test('gtag.js는 첫 화면이 그려진 뒤 불러온다', async ({ page }) => {

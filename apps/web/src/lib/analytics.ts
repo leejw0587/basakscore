@@ -87,9 +87,9 @@ export function initAnalytics(search: string = location.search) {
   applyInternalFlag(search);
   window.dataLayer ||= [];
   gtag('js', new Date());
-  // 개발 환경은 debug_mode로만 전송한다
+  // 개발 환경, 그리고 ?internal=1로 접속한 내 기기는 debug_mode로 보내 GA4 DebugView에서 바로 확인한다
   gtag('config', GA_ID, {
-    ...(import.meta.env.DEV ? { debug_mode: true } : {}),
+    ...(import.meta.env.DEV || isInternal() ? { debug_mode: true } : {}),
     ...(isInternal() ? { traffic_type: 'internal' } : {}),
   });
   const s = document.createElement('script');
