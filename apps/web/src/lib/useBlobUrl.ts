@@ -6,9 +6,11 @@ export function useBlobUrl(make: () => Promise<Blob>, deps: unknown[]): string |
   useEffect(() => {
     let alive = true;
     let u: string | undefined;
-    void make().then((b) => {
-      if (alive) setUrl((u = URL.createObjectURL(b)));
-    });
+    make()
+      .then((b) => {
+        if (alive) setUrl((u = URL.createObjectURL(b)));
+      })
+      .catch(() => {}); // 폰트 로드가 페이지 이동으로 끊기면 거부된다. 이미지가 없을 뿐이라 삼킨다
     return () => {
       alive = false;
       if (u) URL.revokeObjectURL(u);
