@@ -6,7 +6,7 @@ import { Header } from '../components/Header';
 import { ReceiptImage } from '../components/ReceiptImage';
 import { scoreBucket, track } from '../lib/analytics';
 import { challengeUrl } from '../lib/challenge';
-import { challengeShareText, receiptAlt, RESULT } from '../lib/copy';
+import { challengeCopyText, challengeMessage, receiptAlt, RESULT } from '../lib/copy';
 import { chromeIntentUrl, detectEnv } from '../lib/env';
 import { badgeBlob, copyImage, copyText, shareFile, stickerBlob, stickerFileName } from '../lib/share';
 import { useBlobUrl } from '../lib/useBlobUrl';
@@ -39,17 +39,18 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
   }
 
   async function sendChallenge() {
-    const text = challengeShareText(scoreText, data.grade === 'S', challengeUrl(data.score));
+    const text = challengeMessage(scoreText, data.grade === 'S');
+    const url = challengeUrl(data.score);
     const created = () => track('challenge_created', { score_bucket: scoreBucket(data.score) });
     try {
       if (navigator.share) {
-        await navigator.share({ text });
+        await navigator.share({ text, url });
         return created();
       }
     } catch (e) {
       if ((e as DOMException).name === 'AbortError') return;
     }
-    if (await copyText(text)) {
+    if (await copyText(challengeCopyText(text, url))) {
       flash('challenge', RESULT.copied);
       created();
     }

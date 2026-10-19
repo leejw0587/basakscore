@@ -123,9 +123,11 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
 export const ERROR_RETRY = '다시 밟기';
 
 /** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
-/** 문장 다음 줄에 링크를 둔다. S 등급이면 측정기 문구 */
-export const challengeShareText = (score: string, isS: boolean, url: string) =>
-  isS ? `측정기 고장냈는데 너도 해볼래?\n${url}` : `내 낙엽은 ${score}점. 이겨볼 사람?\n${url}`;
+/** 도전 공유 문구 (링크는 공유 시트의 url 항목으로 따로 보내 미리보기 카드가 뜨게 한다). S 등급이면 측정기 문구 */
+export const challengeMessage = (score: string, isS: boolean) =>
+  `[바삭점수] ${isS ? '측정기 고장냈는데 너도 해볼래?' : `내 낙엽은 ${score}점. 이겨볼 사람?`}`;
+/** 공유 시트를 못 쓸 때 복사하는 문구: 문장 다음 줄에 링크 */
+export const challengeCopyText = (message: string, url: string) => `${message}\n${url}`;
 
 /** §8(DESIGN) 접근성: 결과 영수증 alt·숨김 텍스트 */
 export function receiptAlt(d: { score: number; overCap?: boolean; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {

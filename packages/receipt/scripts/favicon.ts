@@ -1,5 +1,5 @@
 /**
- * favicon: 감열지 한 장(종이색 바탕 + 잉크 테두리)에 낙엽 한 장. 16×16 픽셀로 그리고 정수배로 키운다.
+ * favicon: 감열지 한 장(종이색 바탕, 테두리 없음)에 낙엽 한 장. 16×16 픽셀로 그리고 정수배로 키운다.
  * 색은 DESIGN.md §3.1 토큰만 쓴다 (종이 --paper, 잉크 --ink, 낙엽 --leaf).
  * 실행: pnpm favicon → apps/web/public/favicon.svg, favicon.ico, apple-touch-icon.png
  */
@@ -12,21 +12,19 @@ const N = 16;
 const COLOR = { paper: '#F5F2EB', ink: '#1D1B18', leaf: '#D9692B' } as const;
 type C = keyof typeof COLOR;
 
-// 16×16 격자: 테두리 → 낙엽(회전한 타원) → 잎맥·줄기
-const grid: C[][] = Array.from({ length: N }, (_, y) =>
-  Array.from({ length: N }, (_, x): C => (x === 0 || y === 0 || x === N - 1 || y === N - 1 ? 'ink' : 'paper')),
-);
+// 16×16 격자: 종이 바탕 → 낙엽(회전한 타원) → 잎맥·줄기
+const grid: C[][] = Array.from({ length: N }, () => Array.from({ length: N }, (): C => 'paper'));
 const R = Math.SQRT1_2;
-for (let y = 1; y < N - 1; y++) {
-  for (let x = 1; x < N - 1; x++) {
-    const dx = x + 0.5 - 8.4;
-    const dy = y + 0.5 - 7.6;
+for (let y = 0; y < N; y++) {
+  for (let x = 0; x < N; x++) {
+    const dx = x + 0.5 - 8.6;
+    const dy = y + 0.5 - 7.4;
     const m = dx * R - dy * R; // 낙엽의 긴 축 (왼쪽 아래 → 오른쪽 위)
     const n = (dx + dy) * R; // 짧은 축
-    if ((m / 6) ** 2 + (n / 3.3) ** 2 <= 1) grid[y]![x] = Math.abs(n) < 0.55 && m > -4.8 ? 'ink' : 'leaf';
+    if ((m / 7.2) ** 2 + (n / 3.9) ** 2 <= 1) grid[y]![x] = Math.abs(n) < 0.55 && m > -5.6 ? 'ink' : 'leaf';
   }
 }
-for (const [x, y] of [[4, 11], [3, 12], [2, 13]] as const) grid[y]![x] = 'ink'; // 줄기
+for (const [x, y] of [[3, 12], [2, 13], [1, 14]] as const) grid[y]![x] = 'ink'; // 줄기
 
 // SVG: 같은 색끼리 가로로 묶은 사각형
 const rects: string[] = [];

@@ -9,7 +9,8 @@ import {
   GOLD_LINES,
   OVERLOAD_LINES,
   MEASURE_LINE,
-  challengeShareText,
+  challengeCopyText,
+  challengeMessage,
   receiptAlt,
   TITLES,
   WEAKNESS_LINE,
@@ -104,9 +105,12 @@ describe('alt (DESIGN.md §8)', () => {
 });
 
 describe('도전 공유 문구 (COPY.md §6)', () => {
-  it('문장 다음 줄에 링크, S 등급은 측정기 문구', () => {
-    expect(challengeShareText('92.4', false, 'https://basakscore.online/?vs=92.4')).toBe('내 낙엽은 92.4점. 이겨볼 사람?\nhttps://basakscore.online/?vs=92.4');
-    expect(challengeShareText('99.9', true, 'https://basakscore.online/?vs=99.9')).toBe('측정기 고장냈는데 너도 해볼래?\nhttps://basakscore.online/?vs=99.9');
+  it('브랜드 접두어가 붙고, 복사본은 문장 다음 줄에 링크', () => {
+    expect(challengeMessage('92.4', false)).toBe('[바삭점수] 내 낙엽은 92.4점. 이겨볼 사람?');
+    expect(challengeMessage('99.9', true)).toBe('[바삭점수] 측정기 고장냈는데 너도 해볼래?');
+    expect(challengeCopyText(challengeMessage('92.4', false), 'https://basakscore.online/?vs=92.4')).toBe(
+      '[바삭점수] 내 낙엽은 92.4점. 이겨볼 사람?\nhttps://basakscore.online/?vs=92.4',
+    );
   });
   it('99.9를 넘은 점수는 alt에 99.9+', () => {
     expect(receiptAlt({ score: 99.9, overCap: true, grade: 'S', title: '측정 한계 초과 · 99.9+', subjects: { crisp: 99, impact: 99, density: 99, decay: 99 } })).toContain('바삭점수 99.9+점, S 등급');
