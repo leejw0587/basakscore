@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* 기본 팔레트·폰트·그림자·둥글기를 비우고 DESIGN.md 토큰만 등록 */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --spacing: 4px;
+
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-stamp: var(--stamp);
+  --color-stamp-blue: var(--stamp-blue);
+  --color-leaf: var(--leaf);
+  --color-gold-paper: var(--gold-paper);
+  --color-gold-ink: var(--gold-ink);
+
+  --font-galmuri11: var(--font-galmuri11);
+  --font-galmuri9: var(--font-galmuri9);
+  --font-plex-mono: var(--font-plex-mono);
+  --font-pretendard: var(--font-pretendard);
+
+  --text-xs: var(--text-xs);
+  --text-xs--line-height: var(--text-xs--line-height);
+  --text-sm: var(--text-sm);
+  --text-sm--line-height: var(--text-sm--line-height);
+  --text-base: var(--text-base);
+  --text-base--line-height: var(--text-base--line-height);
+  --text-lg: var(--text-lg);
+  --text-lg--line-height: var(--text-lg--line-height);
+  --text-xl: var(--text-xl);
+  --text-xl--line-height: var(--text-xl--line-height);
+  --text-2xl: var(--text-2xl);
+  --text-2xl--line-height: var(--text-2xl--line-height);
+
+  --radius-control: var(--radius-control);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-pretendard);
+  color-scheme: light;
+}
