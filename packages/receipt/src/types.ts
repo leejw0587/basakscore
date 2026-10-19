@@ -10,8 +10,7 @@ export type AnniversaryKey = '10.31' | '11.11' | '11.19';
  */
 export interface ReceiptData {
   grade: Grade;
-  /** null이면 ERR (측정 한계 초과) */
-  score: number | null;
+  score: number;
   subjects: { crisp: number; impact: number; density: number; decay: number };
   /** 분석 해시 (FNV-1a 32bit). 바코드·도장 잉크 번짐의 시드 */
   hash: number;

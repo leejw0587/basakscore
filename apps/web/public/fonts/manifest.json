@@ -1,13 +1,13 @@
 {
-  "charsHash": "d97c9973635b",
-  "chars": 429,
+  "charsHash": "b90a7226ac52",
+  "chars": 420,
   "files": [
-    "Galmuri11.bf604734.woff2",
-    "Galmuri11-Bold.c01f74e4.woff2",
-    "Galmuri9.86a46697.woff2",
+    "Galmuri11.358df0c3.woff2",
+    "Galmuri11-Bold.e12461bc.woff2",
+    "Galmuri9.50ff2a13.woff2",
     "IBMPlexMono-SemiBold.ce9a5ca3.woff2",
-    "Pretendard-Regular.8e8b406f.woff2",
-    "Pretendard-Bold.c7718775.woff2"
+    "Pretendard-Regular.53b78014.woff2",
+    "Pretendard-Bold.264bc108.woff2"
   ],
-  "totalBytes": 131720
+  "totalBytes": 130056
 }

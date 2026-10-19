@@ -189,15 +189,15 @@ const scored = samples.map((s) => {
   const r = score(decode(s.file), SR, { calibration: finalCal, topSteps: TOP });
   return { file: s.file, human: s.human, durationSec: sig4(s.durationSec), steps: s.steps.length, result: r };
 });
-const finals = scored.flatMap((s) => (s.result.ok && s.result.score !== null ? [s.result.score] : []));
+const finals = scored.flatMap((s) => (s.result.ok ? [s.result.score] : []));
 const mean = finals.reduce((a, b) => a + b, 0) / finals.length;
 const finalRho = spearman(
-  scored.filter((s) => s.result.ok).map((s) => (s.result.ok ? (s.result.score ?? 100) : 0)),
+  scored.filter((s) => s.result.ok).map((s) => (s.result.ok ? s.result.score : 0)),
   scored.filter((s) => s.result.ok).map((s) => s.human),
 );
 // 밟기 수 편향: 점수와 유효 밟기 수의 순위 상관 (0에 가까울수록 많이 밟는다고 유리·불리하지 않다)
 const okScored = scored.filter((s) => s.result.ok);
-const stepBias = spearman(okScored.map((s) => (s.result.ok ? (s.result.score ?? 100) : 0)), okScored.map((s) => s.steps));
+const stepBias = spearman(okScored.map((s) => (s.result.ok ? s.result.score : 0)), okScored.map((s) => s.steps));
 console.log(`최종 점수 평균 ${mean.toFixed(1)} · 최종 ρ ${finalRho.toFixed(3)} · 밟기 수와 점수의 상관 ${stepBias.toFixed(3)} (TOP=${TOP})`);
 
 if (process.argv.includes('--dry')) process.exit(0);

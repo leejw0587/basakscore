@@ -5,7 +5,7 @@ export type ShareMethod = 'webshare' | 'clipboard' | 'long_press';
 
 /** 파일 이름 규칙 (DESIGN.md §4.4): basakscore-924-1019-0427.png */
 export function stickerFileName(d: ReceiptData): string {
-  const s = d.score === null ? 'err' : String(Math.round(d.score * 10));
+  const s = String(Math.round(d.score * 10));
   return `basakscore-${s}-${d.receiptNo}.png`;
 }
 

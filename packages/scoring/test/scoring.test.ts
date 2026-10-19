@@ -81,16 +81,15 @@ describe('등급 경계', () => {
     expect(gradeOf(b)).toBe(up);
     expect(gradeOf(Math.round((b - 0.1) * 10) / 10)).toBe(down);
   });
-  it('99.9 → A+, ERR(null) → S, 0 → F', () => {
+  it('99.9 → A+, 0 → F', () => {
     expect(gradeOf(99.9)).toBe('A+');
-    expect(gradeOf(null)).toBe('S');
     expect(gradeOf(0)).toBe('F');
   });
-  it('분위 → 점수: 중앙 80, 상한 클램프 → ERR, 하한 0 이상', () => {
+  it('분위 → 점수: 중앙 80, 상한은 99.9로 자름, 하한 0 이상', () => {
     expect(scoreFromQuantile(0.5)).toBe(80);
     expect(scoreFromQuantile(0.97)).toBe(94.1);
-    expect(scoreFromQuantile(1)).toBeNull();
-    expect(scoreFromQuantile(0.997)).toBeNull();
+    expect(scoreFromQuantile(1)).toBe(99.9);
+    expect(scoreFromQuantile(0.997)).toBe(99.9);
     expect(scoreFromQuantile(0.995)).toBe(99.3);
     expect(scoreFromQuantile(0)).toBeGreaterThanOrEqual(0);
   });

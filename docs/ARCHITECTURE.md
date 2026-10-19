@@ -118,7 +118,7 @@ File
 - **이미지 복사** (결과 화면의 별도 버튼): `navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])`. 성공하면 사용자가 인스타 스토리·릴스 편집 화면에서 붙여넣기로 바로 스티커를 붙일 수 있다. `ClipboardItem` 미지원·권한 거부·인앱 브라우저 실패 시 버튼을 숨기지 말고 "복사가 안 되면 스티커 저장을 이용하세요" 안내로 전환. 결과는 `sticker_saved`의 `share_method: 'clipboard'`로 기록.
 - PNG 생성: `canvas.toBlob('image/png')` → `File` (파일명 규칙 DESIGN.md §4.4).
 - 일반 다운로드(`<a download>`)는 인앱 브라우저에서 동작이 불안정하므로 1·2 이후의 보조 수단으로만.
-- **도전 링크**: `https://basakscore.online/?vs=92.4` (ERR이면 `?vs=err`). `navigator.share({ url, text })` → 실패 시 클립보드 복사.
+- **도전 링크**: `https://basakscore.online/?vs=92.4` `navigator.share({ url, text })` → 실패 시 클립보드 복사.
   - `?vs=` 검증: `^(\d{1,2}\.\d|err)$`, 0.0~99.9 범위. 벗어나면 무시.
 - 인앱 브라우저 감지(`env.ts`): UA에 `Instagram`, `FBAN`/`FBAV`, `KAKAOTALK` 포함 여부. 결과는 `in_app` 매개변수로 기록.
 
@@ -199,7 +199,7 @@ File
 | 층위 | 도구 | 내용 |
 |---|---|---|
 | 채점 | Vitest | SCORING.md §10 |
-| 렌더러 | Vitest + `@napi-rs/canvas` | 같은 데이터 → 같은 PNG 해시. 등급 9종·골드·ERR·기념일·재감정 조합 스냅샷 |
+| 렌더러 | Vitest + `@napi-rs/canvas` | 같은 데이터 → 같은 PNG 해시. 등급 8종·골드·기념일·재감정 조합 스냅샷 |
 | 화면 흐름 | Playwright (iPhone 13, Pixel 7 에뮬레이션) | 샘플 영상 업로드 → 결과 → 저장 버튼 표시. `?vs=` 랜딩. 예외 영수증 |
 | 실기기 (수동) | 체크리스트 | iOS Safari, Android Chrome, **인스타 앱 내 브라우저(iOS·Android)**, 카카오톡 인앱. 항목: 촬영·선택, 분석, 스티커 저장, 미니 배지 저장, 캡션 복사, 도전 링크, 인스타 스토리 사진 스티커로 붙이기 |
 

@@ -8,7 +8,6 @@ import {
   ESTIMATE_LINES,
   GOLD_LINES,
   MEASURE_LINE,
-  OVERLOAD_LINES,
   receiptAlt,
   TITLES,
   WEAKNESS_LINE,
@@ -21,7 +20,6 @@ const ok = (over: Partial<ScoreOk> = {}): ScoreOk => ({
   ok: true,
   calibVersion: 'v0',
   score: 70,
-  isOverload: false,
   grade: 'B',
   subjects: { crisp: 70, impact: 70, density: 70, decay: 70 },
   raw: { crisp: 0.6, impact: 20, density: 50, decay: 300 },
@@ -35,11 +33,10 @@ const ok = (over: Partial<ScoreOk> = {}): ScoreOk => ({
 describe('코멘트 조합 (COPY.md §3)', () => {
   it('모든 후보 문장은 18자 이하 (영수증 한 줄)', () => {
     const lines = [
-      ...Object.values(TITLES).filter((t) => t !== TITLES.S).map((t) => t),
+      ...Object.values(TITLES),
       ...Object.values(ESTIMATE_LINES).flat(),
       ...Object.values(WEAKNESS_LINE),
       ...Object.values(ADVICE_LINES).flat(),
-      ...OVERLOAD_LINES,
       ...Object.values(GOLD_LINES),
       ...Object.values(ANNIVERSARY_ADVICE),
       ...Object.values(MEASURE_LINE).map((f) => f({ crispPct: 100, peakDb: 99, crunchPerSec: 999, decayMs: 800 })),
@@ -58,8 +55,7 @@ describe('코멘트 조합 (COPY.md §3)', () => {
     expect(ESTIMATE_LINES.mid).toContain(composeComments(ok({ subjects: { crisp: 80, impact: 80, density: 80, decay: 56 } }), null)[1]);
   });
 
-  it('3줄: 우선순위 S > 골드 > 기념일 > 일반', () => {
-    expect(composeComments(ok({ isOverload: true, score: null, grade: 'S', isGold: true }), '11.11')).toEqual(OVERLOAD_LINES);
+  it('3줄: 우선순위 골드 > 기념일 > 일반', () => {
     expect(composeComments(ok({ isGold: true }), '11.11').slice(1)).toEqual([GOLD_LINES.estimate, GOLD_LINES.advice]);
     expect(composeComments(ok(), '11.11')[2]).toBe(ANNIVERSARY_ADVICE['11.11']);
     expect(ADVICE_LINES.B).toContain(composeComments(ok(), null)[2]);
@@ -104,13 +100,11 @@ describe('alt (DESIGN.md §8)', () => {
 
 describe('도전 링크 (ARCHITECTURE.md §5)', () => {
   it('?vs= 검증', () => {
-    expect(parseChallenge('?vs=92.4')).toEqual({ kind: 'score', score: '92.4' });
-    expect(parseChallenge('?vs=err')).toEqual({ kind: 'err' });
-    for (const bad of ['', '?vs=', '?vs=100.0', '?vs=92', '?vs=92.45', '?vs=-3.0', '?vs=ERR', '?vs=abc', '?vs=1e1.0']) expect(parseChallenge(bad), bad).toBeNull();
+    expect(parseChallenge('?vs=92.4')).toEqual({ score: '92.4' });
+    for (const bad of ['', '?vs=', '?vs=100.0', '?vs=92', '?vs=92.45', '?vs=-3.0', '?vs=err', '?vs=ERR', '?vs=abc', '?vs=1e1.0']) expect(parseChallenge(bad), bad).toBeNull();
   });
   it('링크 만들기', () => {
     expect(challengeUrl(92.4)).toBe('https://basakscore.online/?vs=92.4');
-    expect(challengeUrl(null)).toBe('https://basakscore.online/?vs=err');
   });
 });
 
@@ -146,12 +140,11 @@ describe('재감정 이력 (SCORING.md §8.2)', () => {
 });
 
 describe('score_bucket (ARCHITECTURE.md §6.3)', () => {
-  it('5점 단위 구간 문자열, ERR은 "ERR"', () => {
+  it('5점 단위 구간 문자열', () => {
     expect(scoreBucket(92.4)).toBe('90-95');
     expect(scoreBucket(90)).toBe('90-95');
     expect(scoreBucket(99.9)).toBe('95-100');
     expect(scoreBucket(55.3)).toBe('55-60');
     expect(scoreBucket(0)).toBe('0-5');
-    expect(scoreBucket(null)).toBe('ERR');
   });
 });

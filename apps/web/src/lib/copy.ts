@@ -3,7 +3,6 @@ import type { Grade } from 'scoring';
 
 /** §2 등급 칭호 */
 export const TITLES: Record<Grade, string> = {
-  S: '측정 한계 초과 · 99.9+',
   'A+': '레전드 바삭',
   A: '프리미엄 바삭',
   'B+': '상급 바삭',
@@ -42,7 +41,6 @@ export const WEAKNESS_LINE: Record<SubjectKey, string> = {
 
 /** §3.4 3줄 — 권고 줄 */
 export const ADVICE_LINES: Record<Grade, readonly string[]> = {
-  S: [],
   'A+': ['즉시 보존을 권고합니다.', '액자 보관을 권고합니다.', '국가 등록을 검토 중입니다.'],
   A: ['자랑을 권고합니다.', '기념 촬영을 권고합니다.', '상위 개체로 등록합니다.'],
   'B+': ['산책 지속을 권고합니다.', '한 번 더 밟아도 좋습니다.', '양호. 계속 진행하십시오.'],
@@ -54,7 +52,6 @@ export const ADVICE_LINES: Record<Grade, readonly string[]> = {
 };
 
 /** §3.5 이스터에그 덮어쓰기 */
-export const OVERLOAD_LINES = ['계측 범위를 벗어났습니다.', 'CRISP 냉각 중.', '국가 관리가 필요합니다.'] as const;
 export const GOLD_LINES = { estimate: '희귀 개체 판정.', advice: '금고 보관을 권고합니다.' } as const;
 export const ANNIVERSARY_ADVICE = {
   '10.31': '오늘은 일찍 귀가하십시오.',
@@ -79,7 +76,6 @@ export const LANDING = {
   gallery: '앨범에서 선택',
   note: '업로드한 영상은 서버로 전송되지 않습니다.',
   challenge: (score: string) => `친구의 ${score}점을 이겨보세요`,
-  challengeErr: '친구가 측정기를 고장 냈습니다. 도전하시겠습니까?',
   sampleAlt: '샘플 영수증. 바삭점수 96.4점, A+ 등급, 레전드 바삭',
 } as const;
 
@@ -123,12 +119,11 @@ export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
 export const ERROR_RETRY = '다시 밟기';
 
 /** §6 도전 링크 공유 문구. score는 소수 1자리 문자열 */
-export const challengeShareText = (score: string | null, url: string) =>
-  score === null ? `측정기 고장냈는데 너도 해볼래? ${url}` : `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
+export const challengeShareText = (score: string, url: string) => `내 낙엽은 ${score}점. 이겨볼 사람? ${url}`;
 
 /** §8(DESIGN) 접근성: 결과 영수증 alt·숨김 텍스트 */
-export function receiptAlt(d: { score: number | null; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {
-  const head = d.score === null ? '바삭점수 측정 한계 초과(ERR)' : `바삭점수 ${d.score.toFixed(1)}점`;
+export function receiptAlt(d: { score: number; grade: Grade; title: string; subjects: Record<SubjectKey, number> }): string {
+  const head = `바삭점수 ${d.score.toFixed(1)}점`;
   const subjects = SUBJECT_KEYS.map((k) => `${SUBJECT_NAMES[k]} ${d.subjects[k].toFixed(1)}`).join(', ');
   return `${head}, ${d.grade} 등급, ${d.title}. ${subjects}`;
 }
@@ -148,7 +143,7 @@ export const PAGES = {
     ],
     tipsTitle: '더 나은 결과를 받는 법',
     tips: [
-      '가장 바삭해 보이는 낙엽 하나를 골라 밟으세요. 여러 번 밟아도 가장 좋은 소리 하나로 채점합니다.',
+      '가장 바삭해 보이는 낙엽 하나를 골라 밟으세요. 여러 번 밟아도 가장 잘 밟은 몇 번의 소리로 채점합니다.',
       '바싹 마른 낙엽을 고르세요. 젖은 낙엽은 소리가 둔해 점수가 낮게 나옵니다.',
       '또렷하게 한 번에 밟으세요. 소리가 겹치지 않아야 정확하게 분석됩니다.',
       '과하게 많이 밟으면 소리가 섞여 분석 정확도가 떨어질 수 있습니다.',

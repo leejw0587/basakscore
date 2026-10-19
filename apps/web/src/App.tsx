@@ -41,7 +41,7 @@ export function App() {
       const c = parseChallenge(location.search);
       if (c && location.pathname === '/' && !challengeOpenedSent) {
         challengeOpenedSent = true;
-        track('challenge_opened', { score_bucket: c.kind === 'err' ? 'ERR' : scoreBucket(Number(c.score)) });
+        track('challenge_opened', { score_bucket: scoreBucket(Number(c.score)) });
       }
     }, 0);
     return () => clearTimeout(id);
@@ -91,7 +91,7 @@ export function App() {
     // 분석이 끝난 시점에 보낸다 (결과 확인 버튼을 누르지 않고 떠나는 경우도 포함). proc_ms는 인쇄 연출 대기를 뺀 처리 시간
     track('analyze_success', {
       ...common,
-      ...(result.score === null ? {} : { score: result.score }),
+      score: result.score,
       score_bucket: scoreBucket(result.score),
       grade: result.grade,
       is_gold: result.isGold,

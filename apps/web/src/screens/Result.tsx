@@ -19,7 +19,7 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
   const [longPress, setLongPress] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const alt = receiptAlt(data);
-  const scoreText = data.score === null ? null : data.score.toFixed(1);
+  const scoreText = data.score.toFixed(1);
 
   const flash = (key: string, text: string) => {
     setLabels((l) => ({ ...l, [key]: text }));

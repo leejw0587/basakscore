@@ -3,7 +3,7 @@ import { analyzeSignal, removeDc, rmsDb, type Params, type Step } from './dsp';
 
 export { analyzeSignal, type Analysis, type Params, type Step } from './dsp';
 
-export type Grade = 'S' | 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';
+export type Grade = 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';
 
 type Subjects = { crisp: number; impact: number; density: number; decay: number };
 const KEYS = ['crisp', 'impact', 'density', 'decay'] as const;
@@ -13,8 +13,7 @@ export type ScoreResult =
   | {
       ok: true;
       calibVersion: string;
-      score: number | null; // null이면 ERR 상태
-      isOverload: boolean; // ERR
+      score: number; // 0~99.9
       grade: Grade;
       subjects: Subjects; // 0~99.9
       raw: Subjects; // 원시 특징 (GA4 전송용)
@@ -43,7 +42,7 @@ export type ScoreOptions = {
 export const calibration = defaultCalibration as unknown as Calibration;
 export const SAMPLE_RATE = 22050;
 /** ⑦ 대표 밟기: 가장 좋은 밟기 몇 개의 평균을 쓸지 (SCORING.md §⑦, D-31) */
-export const TOP_STEPS = 1;
+export const TOP_STEPS = 3;
 const MAX_SEC = 15;
 
 /** 유효숫자 4자리 (플랫폼 간 미세 차이 흡수, §8.1) */
@@ -81,7 +80,7 @@ export function invNorm(p: number): number {
 
 /**
  * 점수 분포: 총점 분위 p → SCORE_MEAN + SCORE_STD × Φ⁻¹(p). 평균을 올리면 전체 점수가 후해진다.
- * SCORE_STD는 ERR(99.9 초과)가 항상 상위 약 0.4%가 되도록 (99.9 − 평균) / 2.66으로 맞춘다.
+ * 99.9를 넘는 값은 99.9로 자른다 (상위 약 0.4%).
  */
 export const SCORE_MEAN = 80;
 export const SCORE_STD = 7.5;
@@ -92,16 +91,14 @@ const GRADE_Z: [number, Grade][] = [
 ];
 export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(SCORE_MEAN + SCORE_STD * z), g]);
 
-/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. null(ERR) → S */
-export function gradeOf(score: number | null): Grade {
-  if (score === null) return 'S';
+/** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급 */
+export function gradeOf(score: number): Grade {
   return GRADE_CUTOFFS.find(([min]) => score >= min)?.[1] ?? 'F';
 }
 
-/** 총점 분위 p → 바삭점수. 99.9 초과면 null(ERR) */
-export function scoreFromQuantile(p: number): number | null {
-  const s = round1(SCORE_MEAN + SCORE_STD * invNorm(clamp(p, 0.0005, 0.9995)));
-  return s > 99.9 ? null : Math.max(0, s);
+/** 총점 분위 p → 바삭점수. 0~99.9로 자른다 */
+export function scoreFromQuantile(p: number): number {
+  return clamp(round1(SCORE_MEAN + SCORE_STD * invNorm(clamp(p, 0.0005, 0.9995))), 0, 99.9);
 }
 
 /** FNV-1a 32bit over 반올림 특징 4개 + 유효 밟기 수 + 길이(0.1초) */
@@ -149,7 +146,6 @@ export function score(input: Float32Array, sampleRate = SAMPLE_RATE, opts: Score
     ok: true,
     calibVersion: cal.version,
     score: finalScore,
-    isOverload: finalScore === null,
     grade: gradeOf(finalScore),
     subjects,
     raw,

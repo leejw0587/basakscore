@@ -334,7 +334,6 @@ export function renderReceipt(ctx: Ctx2D, d: ReceiptData, options: RenderOptions
   const L = layout(d);
   const k = d.isGold ? C.goldInk : C.ink;
   const p = d.isGold ? C.goldPaper : C.paper;
-  const err = d.score === null;
 
   ctx.save();
   ctx.setTransform(RECEIPT_SCALE, 0, 0, RECEIPT_SCALE, 0, 0);
@@ -390,16 +389,16 @@ export function renderReceipt(ctx: Ctx2D, d: ReceiptData, options: RenderOptions
   text(ctx, T.totalLabel, cx, L.label, font(400, 11, G11), { align: 'center', sp: 1.1 });
 
   // 총점 + 등급 도장 (한 줄, 가운데 정렬, 도장이 숫자를 가리지 않음)
-  const big = err ? 'ERR' : d.score!.toFixed(1);
-  const bigFont = font(700, err ? 44 : 46, G11);
-  const bigSp = err ? 1.76 : -0.92;
+  const big = d.score.toFixed(1);
+  const bigFont = font(700, 46, G11);
+  const bigSp = -0.92;
   const unitFont = font(700, 18, G11);
   const bw = textWidth(ctx, big, bigFont, bigSp);
-  const uw = err ? 0 : textWidth(ctx, '점', unitFont) + 2;
+  const uw = textWidth(ctx, '점', unitFont) + 2;
   const gw = bw + uw + 10 + 56;
   const gx = cx - gw / 2;
   text(ctx, big, gx, L.total, bigFont, { sp: bigSp });
-  if (!err) text(ctx, '점', gx + bw + 2, L.total + 9.8, unitFont);
+  text(ctx, '점', gx + bw + 2, L.total + 9.8, unitFont);
   const stampX = gx + bw + uw + 10 + 28;
 
   text(ctx, d.title, cx, L.tier, font(700, 12, G11), { align: 'center' });
@@ -442,13 +441,12 @@ export function renderBadge(ctx: Ctx2D, d: ReceiptData, _options: RenderOptions)
   const w = BADGE_SIZE.width / RECEIPT_SCALE;
   const h = BADGE_SIZE.height / RECEIPT_SCALE;
   const k = d.isGold ? C.goldInk : C.ink;
-  const err = d.score === null;
   const bigF = font(700, 18, G11);
   const smallF = font(400, 12, G11);
   const parts: [string, string][] = [
-    [err ? 'ERR' : `${d.score!.toFixed(1)}점`, bigF],
+    [`${d.score.toFixed(1)}점`, bigF],
     [d.grade, bigF],
-    [`${err ? T.overloadBadge : d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
+    [`${d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
   ];
   const gap = 8;
   const widths = parts.map(([s, f]) => textWidth(ctx, s, f));

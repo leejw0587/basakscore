@@ -76,8 +76,8 @@ test.describe('랜딩', () => {
     await page.goto('/?vs=92.4');
     await expect(page.getByText('친구의 92.4점을 이겨보세요')).toBeVisible();
     await page.screenshot({ path: join(CAPTURES, `${info.project.name}-landing-challenge.png`) });
-    await page.goto('/?vs=err');
-    await expect(page.getByText('친구가 측정기를 고장 냈습니다. 도전하시겠습니까?')).toBeVisible();
+    await page.goto('/?vs=err'); // 예전 ERR 도전 링크는 무시한다
+    await expect(page.getByText('친구')).toHaveCount(0);
     await page.goto('/?vs=100.0');
     await expect(page.getByText('친구')).toHaveCount(0);
   });

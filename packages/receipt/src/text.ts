@@ -8,7 +8,6 @@ export const RECEIPT_TEXT = {
   reappraisal: '재감정 · 결과 동일',
   hashtag: '#바삭점수 · basakscore.online',
   fine: '법적 효력 없음 · 낙엽 환불 불가',
-  overloadBadge: '측정 한계 초과',
 } as const;
 
 export const ANNIVERSARY_NAMES = {

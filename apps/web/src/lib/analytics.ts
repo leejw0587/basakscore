@@ -15,8 +15,7 @@ type Common = { platform: Platform; in_app: boolean };
 export type Events = {
   analyze_start: Common & { source: 'camera' | 'gallery' };
   analyze_success: Common & {
-    /** ERR이면 보내지 않는다 (평균을 왜곡하지 않으려고). score_bucket은 'ERR' */
-    score?: number;
+    score: number;
     score_bucket: string;
     grade: Grade;
     is_gold: boolean;
@@ -36,9 +35,8 @@ export type Events = {
   debug_opened: Record<string, never>;
 };
 
-/** 5점 단위 구간 문자열 `"90-95"`. ERR(null)은 `"ERR"` */
-export function scoreBucket(score: number | null): string {
-  if (score === null) return 'ERR';
+/** 5점 단위 구간 문자열 `"90-95"` */
+export function scoreBucket(score: number): string {
   const lo = Math.min(95, Math.floor(score / 5) * 5);
   return `${lo}-${lo + 5}`;
 }
