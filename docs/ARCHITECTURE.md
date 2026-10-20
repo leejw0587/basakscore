@@ -149,7 +149,7 @@ File
 |---|---|---|
 | 측정기준 | `calib_version`, `decode_path`, `sticker_type`, `fail_reason`, `in_app`, `platform` | 등록 완료 |
 | 측정기준 | `grade`, `score_bucket`, `is_gold` | **추가 필요** |
-| 측정기준 | `rating` | **추가 필요** (`score_feedback` 사용 시) |
+| 측정기준 | `rating` | 등록 완료 (2026-10-21) |
 | 측정기준 | `tier` | **보관(archive) 필요** — 등급 체계 변경으로 미사용 |
 | 측정항목 | `score`, `proc_ms`(밀리초) | **측정항목으로 등록 필요** — 현재 측정기준으로 등록됨 |
 

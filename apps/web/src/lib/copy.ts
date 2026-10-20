@@ -118,7 +118,7 @@ export const FEEDBACK = {
   low: '낮아요',
   ok: '적당해요',
   high: '높아요',
-  thanks: '의견 고맙습니다. CRISP 조정에 참고합니다.',
+  thanks: '의견 감사합니다. CRISP 조정에 참고합니다.',
 } as const;
 
 /** §5.5 예외 영수증 */

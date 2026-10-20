@@ -115,7 +115,7 @@ test('점수 피드백: 기본은 숨김, ?feedback=1이면 보이고 영상 1�
   await expect(page.getByText('이 점수, 어떻게 느껴지나요?')).toBeVisible();
   await page.screenshot({ path: `../../docs/design/captures/${info.project.name}-feedback.png`, fullPage: true });
   await page.getByRole('button', { name: '적당해요' }).click();
-  await expect(page.getByText('의견 고맙습니다. CRISP 조정에 참고합니다.')).toBeVisible();
+  await expect(page.getByText('의견 감사합니다. CRISP 조정에 참고합니다.')).toBeVisible();
   const fb = (await events(page)).filter((e) => e.name === 'score_feedback');
   expect(fb).toHaveLength(1);
   expect(Object.keys(fb[0]!.params).sort()).toEqual(
@@ -127,6 +127,6 @@ test('점수 피드백: 기본은 숨김, ?feedback=1이면 보이고 영상 1�
   await page.goto('/?feedback=1');
   await upload(page, wav(crunch(8)));
   await page.getByRole('button', { name: '분석 결과 확인하기' }).click({ timeout: 15_000 });
-  await expect(page.getByText('의견 고맙습니다. CRISP 조정에 참고합니다.')).toBeVisible();
+  await expect(page.getByText('의견 감사합니다. CRISP 조정에 참고합니다.')).toBeVisible();
   await expect(page.getByRole('button', { name: '낮아요' })).toHaveCount(0);
 });
