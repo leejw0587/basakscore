@@ -158,7 +158,7 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await page.getByRole('link', { name: '소개' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '소개' })).toBeVisible();
   await expect(page.getByText('CRISP가 듣는 것')).toBeVisible();
-  await expect(page.getByText('자체 제작 분석 AI CRISP')).toBeVisible();
+  await expect(page.getByText('자체 제작 분석 알고리즘 CRISP')).toBeVisible();
   await expect(page.getByText('더 나은 결과를 받는 법')).toBeVisible();
   await expect(page.getByText('권장 촬영 가이드')).toBeVisible();
   await expect(page.getByText('낙엽의 실제 품질을 보증하지 않습니다.')).toBeVisible();
