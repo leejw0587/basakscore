@@ -114,11 +114,19 @@ export const RESULT = {
 
 /** §5.5 예외 영수증 */
 export type ErrorCode = 'NO_CRUNCH' | 'TOO_SHORT' | 'SILENT' | 'DECODE_FAILED';
-export const ERRORS: Record<ErrorCode, { title: string; detail: string }> = {
-  NO_CRUNCH: { title: '바삭 신호 미검출', detail: '낙엽을 조금 더 세게 밟아 주세요.' },
+export const ERRORS: Record<ErrorCode, { title: string; detail: string; hint?: string }> = {
+  NO_CRUNCH: { title: '바삭 신호 미검출', detail: '낙엽을 조금 더 세게 밟아 주세요.', hint: '바람·차 소리가 적은 곳에서, 폰을 발 가까이에 두고 다시 찍어 보세요.' },
   TOO_SHORT: { title: '측정 시간 부족', detail: '1초 이상 밟아 주세요.' },
-  SILENT: { title: '소리 없음', detail: '음소거로 찍혔는지 확인해 주세요.' },
-  DECODE_FAILED: { title: '판독 불가', detail: '이 영상은 읽을 수 없습니다. 다른 영상으로 시도해 주세요.' },
+  SILENT: {
+    title: '소리 없음',
+    detail: '소리가 녹음되지 않았습니다. 음소거와 마이크 권한을 확인해 주세요.',
+    hint: 'iPhone: 설정 → 사용 중인 브라우저 → 마이크 켜기 · Android: 설정 → 앱 → 브라우저 → 권한 → 마이크 허용',
+  },
+  DECODE_FAILED: {
+    title: '판독 불가',
+    detail: '이 영상은 읽을 수 없습니다. 다른 영상으로 시도해 주세요.',
+    hint: '바로 찍기가 안 되면 기본 카메라 앱으로 찍은 뒤 앨범에서 선택해 보세요.',
+  },
 };
 export const ERROR_RETRY = '다시 밟기';
 export const NOT_FOUND = { title: '페이지를 찾을 수 없음', detail: '주소를 다시 확인해 주세요.', home: '첫 화면으로' };

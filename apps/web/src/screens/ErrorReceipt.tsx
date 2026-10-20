@@ -13,7 +13,8 @@ export function ErrorReceipt({ code, onRetry }: { code: ErrorCode; onRetry: () =
         <Paper>
           <PaperHead brand={COMMON.headerVersion} />
           <h1 className="text-center font-galmuri11 text-lg font-bold">{e.title}</h1>
-          <p className="mt-2 text-center text-sm">{e.detail}</p>
+          <p className="mt-2 break-keep text-center text-sm">{e.detail}</p>
+          {e.hint && <p className="mt-2 break-keep text-center text-sm">{e.hint}</p>}
           <hr className="my-3 border-0 border-t border-dashed border-ink" />
           <Button onClick={onRetry}>{ERROR_RETRY}</Button>
         </Paper>

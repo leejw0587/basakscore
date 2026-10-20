@@ -143,7 +143,8 @@ test('예외 영수증: 소리 없음 · 바삭 신호 미검출', async ({ page
   await page.goto('/');
   await upload(page, SILENT);
   await expect(page.getByText('소리 없음')).toBeVisible({ timeout: 10_000 });
-  await expect(page.getByText('음소거로 찍혔는지 확인해 주세요.')).toBeVisible();
+  await expect(page.getByText('소리가 녹음되지 않았습니다. 음소거와 마이크 권한을 확인해 주세요.')).toBeVisible();
+  await expect(page.getByText(/설정 → 사용 중인 브라우저 → 마이크 켜기/)).toBeVisible();
   await page.screenshot({ path: join(CAPTURES, `${name}-error-silent.png`) });
   await page.getByRole('button', { name: '다시 밟기' }).click();
   await expect(page.getByText('바로 찍기')).toBeVisible();
