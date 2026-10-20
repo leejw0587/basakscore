@@ -236,9 +236,11 @@ function stampSpace(ctx: Ctx2D, cx: number, cy: number, deg: number, alpha: numb
   ctx.restore();
 }
 
-function gradeStamp(ctx: Ctx2D, d: ReceiptData, cx: number, cy: number) {
+/** k: 크기 배율 (영수증 1, 미니 배지 작게) */
+function gradeStamp(ctx: Ctx2D, d: ReceiptData, cx: number, cy: number, k = 1) {
   const rnd = lcg(d.hash + 11);
   stampSpace(ctx, cx, cy, -10, 0.85, C.stamp, () => {
+    ctx.scale(k, k);
     inkRect(ctx, rnd, -28 + 1.25, -28 + 1.25, 53.5, 53.5, 2.5);
     inkRect(ctx, rnd, -28 + 5, -28 + 5, 46, 46, 1);
     text(ctx, d.grade, 0, -5, font(600, 28, MONO), { align: 'center' });
@@ -443,14 +445,16 @@ export function renderBadge(ctx: Ctx2D, d: ReceiptData, _options: RenderOptions)
   const k = d.isGold ? C.goldInk : C.ink;
   const bigF = font(700, 18, G11);
   const smallF = font(400, 12, G11);
+  // 점수 → 등급 도장 → 칭호 순. 도장 칸 폭은 도장(56 × 배율)에 회전 여유를 더한 값
+  const STAMP_K = 0.62;
+  const stampW = 56 * STAMP_K + 4;
   const parts: [string, string][] = [
     [`${d.score.toFixed(1)}${d.overCap ? '+' : ''}점`, bigF],
-    [d.grade, bigF],
     [`${d.grade === 'S' ? T.overloadBadge : d.title} · ${d.isGold ? 'GOLD' : 'CRISP'}`, smallF],
   ];
   const gap = 8;
   const widths = parts.map(([s, f]) => textWidth(ctx, s, f));
-  const tw = widths.reduce((a, b) => a + b, 0) + gap * 2;
+  const tw = widths[0]! + stampW + widths[1]! + gap * 2;
   const fit = Math.min(1, (w - 26) / tw);
 
   ctx.save();
@@ -466,9 +470,10 @@ export function renderBadge(ctx: Ctx2D, d: ReceiptData, _options: RenderOptions)
   ctx.translate(w / 2, h / 2 + 6);
   ctx.scale(fit, fit);
   let x = -tw / 2;
-  parts.forEach(([s, f], i) => {
-    text(ctx, s, x, 0, f, { base: 'alphabetic' });
-    x += widths[i]! + gap;
-  });
+  text(ctx, parts[0]![0], x, 0, parts[0]![1], { base: 'alphabetic' });
+  x += widths[0]! + gap;
+  gradeStamp(ctx, d, x + stampW / 2, -6, STAMP_K); // 글자 중심 높이에 맞춘다
+  x += stampW + gap;
+  text(ctx, parts[1]![0], x, 0, parts[1]![1], { base: 'alphabetic' });
   ctx.restore();
 }
