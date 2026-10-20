@@ -43,5 +43,5 @@
 - 광고 단위는 분석 중 화면용·결과 화면용 두 개를 **320×100**으로 만든다 (코드의 `AD_W`·`AD_H`와 같아야 한다). 다른 크기로 만들면 `AdSlot.tsx`의 상수도 바꾼다.
 - 승인되면 Cloudflare Pages 환경 변수 `VITE_ADFIT_UNIT_ANALYZING`, `VITE_ADFIT_UNIT_RESULT`에 단위 ID(`DAN-...`)를 넣고 재배포.
 - 애드핏 단위 `analyzing` = `DAN-T3e0lF6hYz7FHBY9` (320×100, 2026-10-20 생성). 스크립트는 애드핏 가이드의 `t1.kakaocdn.net/kas/static/ba.min.js`. `result` = `DAN-J3oPCgkecFzCjXfG` (320×100, 2026-10-20 생성). 남은 것: Pages 환경 변수 입력·재배포.
-- [x] 카카오 애드핏 가입·매체 등록 (매체 승인 2026-10-20). 단위 ID는 Pages 환경 변수에 입력·배포 완료. 실제 광고 노출 확인은 대기(승인 직후 headless 확인에서는 `ba.min.js`만 로드되고 광고 iframe 없음) (사이트 주소 `https://basakscore.online`)
+- [x] 카카오 애드핏 가입·매체 등록 (매체 승인 2026-10-20). 단위 ID는 Pages 환경 변수에 입력·배포 완료. Chrome에서 분석·결과 화면 모두 실제 광고 노출 확인 (2026-10-20, 이지원) (사이트 주소 `https://basakscore.online`)
 - [x] 애드센스 신청 (2026-10-20, 소유 확인은 `ads.txt`, 심사 대기). 승인되면 광고 자리 결정(애드핏과의 관계) 필요
