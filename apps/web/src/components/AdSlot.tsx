@@ -29,7 +29,7 @@ export function AdSlot({ slot }: { slot: keyof typeof UNITS }) {
 
   return (
     <div
-      className="mx-auto flex items-center justify-center border border-dashed border-ink-soft text-xs text-ink-soft"
+      className={`mx-auto flex items-center justify-center text-xs text-ink-soft ${unit ? '' : 'border border-dashed border-ink-soft'}`}
       style={{ width: AD_W, maxWidth: '100%', height: AD_H }}
       data-ad-slot={slot}
     >

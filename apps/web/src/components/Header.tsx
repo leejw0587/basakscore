@@ -4,7 +4,7 @@ import { COMMON } from '../lib/copy';
 export function Header() {
   return (
     <header className="flex items-center justify-between border-b border-ink py-3">
-      <a href="/" className="font-galmuri11 text-base font-bold text-ink">
+      <a href="/" className="-my-2 inline-block py-2 font-galmuri11 text-base font-bold text-ink">
         {COMMON.headerTitle}
       </a>
       <span className="font-galmuri11 text-xs text-ink">{COMMON.headerVersion}</span>

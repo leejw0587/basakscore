@@ -116,7 +116,7 @@ export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysi
           )}
         </div>
       )}
-      <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
+      <button type="button" className="mt-4 -mr-1 ml-auto block px-1 py-2 text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
       {feedbackEnabled() && !data.reappraisal && (
