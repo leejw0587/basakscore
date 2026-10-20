@@ -9,7 +9,7 @@ import { scoreBucket, track } from '../lib/analytics';
 import { challengeUrl } from '../lib/challenge';
 import { challengeCopyText, challengeMessage, FEEDBACK, receiptAlt, RESULT } from '../lib/copy';
 import { chromeIntentUrl, detectEnv } from '../lib/env';
-import { feedbackEnabled, hasAnswered, rememberAnswer, type Rating } from '../lib/feedback';
+import { feedbackEnabled, type Rating } from '../lib/feedback';
 import { badgeBlob, copyImage, copyText, shareFile, stickerBlob, stickerFileName } from '../lib/share';
 import { useBlobUrl } from '../lib/useBlobUrl';
 
@@ -20,7 +20,7 @@ export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysi
   const [labels, setLabels] = useState<Record<string, string>>({});
   const [longPress, setLongPress] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const [answered, setAnswered] = useState(() => hasAnswered(data.hash));
+  const [answered, setAnswered] = useState(false);
   const alt = receiptAlt(data);
   const scoreText = data.score.toFixed(1);
 
@@ -42,7 +42,6 @@ export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysi
   }
 
   function sendFeedback(rating: Rating) {
-    rememberAnswer(data.hash);
     setAnswered(true);
     track('score_feedback', {
       rating,
@@ -120,7 +119,7 @@ export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysi
       <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
-      {feedbackEnabled() && (
+      {feedbackEnabled() && !data.reappraisal && (
         <div className="mt-6 border-t border-dashed border-ink pt-4 text-center text-sm" data-feedback>
           {answered ? (
             <p>{FEEDBACK.thanks}</p>
