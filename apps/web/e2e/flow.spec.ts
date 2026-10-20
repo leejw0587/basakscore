@@ -178,6 +178,16 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('낙엽 밟고,점수 받고,자랑하기.');
 });
 
+test('robots.txt와 sitemap.xml이 받아진다', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.ok()).toBe(true);
+  expect(await robots.text()).toContain('Sitemap: https://basakscore.online/sitemap.xml');
+  const map = await request.get('/sitemap.xml');
+  expect(map.ok()).toBe(true);
+  const xml = await map.text();
+  for (const p of ['/', '/about', '/privacy', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
+});
+
 test('favicon·OG 메타가 있고 파일이 받아진다', async ({ page, request }) => {
   await page.goto('/');
   for (const href of ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/og.png']) {
