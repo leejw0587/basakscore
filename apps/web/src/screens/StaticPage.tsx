@@ -23,6 +23,17 @@ const mail = (
   </a>
 );
 
+/** 문장 안의 문의 메일 주소를 링크로 바꾼다 */
+function withMail(text: string): ReactNode {
+  const parts = text.split(SUPPORT_EMAIL);
+  return parts.map((part, i) => (
+    <span key={i}>
+      {i > 0 && mail}
+      {part}
+    </span>
+  ));
+}
+
 export function About() {
   const p = PAGES.about;
   return (
@@ -54,19 +65,22 @@ export function About() {
   );
 }
 
-export function Privacy() {
-  const p = PAGES.privacy;
+function Legal({ page }: { page: { title: string; effective: string; sections: readonly { title: string; text: string }[] } }) {
   return (
-    <Page title={p.title}>
-      {p.sections.map((s) => (
+    <Page title={page.title}>
+      <p className="text-sm text-ink-soft">{page.effective}</p>
+      {page.sections.map((s) => (
         <section key={s.title}>
           <h2 className={h2}>{s.title}</h2>
-          <p className="mt-2">{s.text === SUPPORT_EMAIL ? mail : s.text}</p>
+          <p className="mt-2">{withMail(s.text)}</p>
         </section>
       ))}
     </Page>
   );
 }
+
+export const Privacy = () => <Legal page={PAGES.privacy} />;
+export const Terms = () => <Legal page={PAGES.terms} />;
 
 export function Contact() {
   const p = PAGES.contact;

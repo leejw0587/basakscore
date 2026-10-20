@@ -169,7 +169,17 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await page.goto('/privacy');
   await expect(page.getByRole('heading', { level: 1, name: '개인정보처리방침' })).toBeVisible();
   await expect(page.getByText('보관 기간은 14개월입니다.')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'support@basakscore.online' })).toHaveAttribute('href', 'mailto:support@basakscore.online');
+  await expect(page.getByRole('link', { name: 'support@basakscore.online' }).first()).toHaveAttribute('href', 'mailto:support@basakscore.online');
+
+  await expect(page.getByText('이 방침은 2026년 11월 1일부터 적용됩니다.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '외부 서비스와 국외 이전' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '개인정보 보호책임자' })).toBeVisible();
+
+  await page.getByRole('link', { name: '이용 조건' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '이용 조건' })).toBeVisible();
+  await expect(page.getByText('낙엽이나 소리의 실제 품질을 보증하지 않습니다.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '서비스의 변경과 종료' })).toBeVisible();
+  await page.screenshot({ path: join(CAPTURES, `${info.project.name}-terms.png`), fullPage: true });
 
   await page.goto('/contact');
   await expect(page.getByRole('heading', { level: 1, name: '문의' })).toBeVisible();
@@ -185,7 +195,7 @@ test('robots.txt와 sitemap.xml이 받아진다', async ({ request }) => {
   const map = await request.get('/sitemap.xml');
   expect(map.ok()).toBe(true);
   const xml = await map.text();
-  for (const p of ['/', '/about', '/privacy', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
+  for (const p of ['/', '/about', '/privacy', '/terms', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
 });
 
 test('favicon·OG 메타가 있고 파일이 받아진다', async ({ page, request }) => {
