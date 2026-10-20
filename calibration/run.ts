@@ -110,12 +110,18 @@ const baseCal: Calibration = { ...draft, params };
 const onlyArg = process.argv.indexOf('--only');
 const only = onlyArg >= 0 ? process.argv[onlyArg + 1] : 'all';
 const LOW = 'Low-Score-Samples';
+const DIRECT = 'Direct'; // 직접 촬영 샘플 (아이폰 원본). --only direct 로 따로 평가
+const SCORE_IN_NAME = /[_\s](\d+)점/; // `_92점`, ` 0점`
 const listDir = (dir: string) =>
-  readdirSync(join(SAMPLES, dir)).filter((f) => /\.(mov|mp4)$/i.test(f) && /_\d+점/.test(f.normalize('NFC'))).map((f) => join(dir, f));
-const files = [...(only === 'low' ? [] : listDir('')), ...(only === 'old' ? [] : listDir(LOW))].sort();
+  readdirSync(join(SAMPLES, dir)).filter((f) => /\.(mov|mp4)$/i.test(f) && SCORE_IN_NAME.test(f.normalize('NFC'))).map((f) => join(dir, f));
+const files = [
+  ...(only === 'low' || only === 'direct' ? [] : listDir('')),
+  ...(only === 'old' || only === 'direct' ? [] : listDir(LOW)),
+  ...(only === 'old' || only === 'low' ? [] : listDir(DIRECT)),
+].sort();
 type Sample = { file: string; human: number; steps: Feat[]; durationSec: number; exception?: string };
 const samples: Sample[] = files.map((file) => {
-  const human = Number(/_(\d+)점/.exec(file.normalize('NFC'))?.[1]);
+  const human = Number(SCORE_IN_NAME.exec(file.normalize('NFC'))?.[1]);
   if (!Number.isFinite(human)) throw new Error(`파일명에 점수 없음: ${file}`);
   const pcm = decode(file);
   const r = score(pcm, SR, { calibration: baseCal, topSteps: TOP });
