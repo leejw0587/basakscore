@@ -28,11 +28,11 @@
 - 광고 단위 ID(`VITE_ADFIT_UNIT_*`)도 Preview에는 넣지 않는 편이 안전하다 (자기 광고 클릭 방지).
 - **할 일(이지원)**: Pages → Settings → Environment variables에서 Production과 Preview가 분리돼 있는지 확인.
 
-### 2.2 CI와 브랜치 보호 (설정 필요)
-- 지금은 GitHub Actions가 없다 (`.github/workflows` 없음). 출시 전에 아래를 설정해 두는 것을 권한다.
-  - PR마다 `pnpm test`와 `pnpm e2e`를 자동 실행하는 워크플로.
-  - GitHub 저장소 Settings → Branches에서 main 보호: PR 필수, CI 통과 필수.
-- 설정 전까지는 로컬에서 `pnpm test`와 `pnpm e2e`를 돌린 결과를 PR에 적는다.
+### 2.2 CI와 브랜치 보호
+- `.github/workflows/ci.yml`이 PR과 main 푸시마다 단위 테스트, 타입 검사, 폰트 서브셋 확인, Playwright e2e(chromium·webkit)를 GitHub 서버에서 돌린다. 로컬 노트북 부하를 줄이고 검사를 빠뜨리지 않기 위함이다.
+- **로컬에서는 가볍게**: 평소에는 `pnpm test`와 `pnpm typecheck`(몇 초)만 돌리고, e2e는 화면·흐름을 바꿨을 때만 `pnpm e2e`(약 15초, 동시 실행 3개로 제한) 또는 `pnpm --filter web exec playwright test -g "제목 일부"`로 필요한 것만 돌린다. 전체 e2e는 CI가 한다.
+- **할 일(이지원)**: GitHub 저장소 Settings → Branches에서 main 보호 규칙을 만든다: PR 필수, `CI / test` 통과 필수 (`LIVE` 전환 전에).
+- 성능 측정(`PERF=1 pnpm e2e perf`)은 CI에서 돌리지 않는다. 필요할 때 로컬에서만 한다.
 
 ## 3. 롤백 (가장 중요한 안전장치)
 
