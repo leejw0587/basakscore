@@ -1,27 +1,27 @@
 {
   "ok": true,
-  "calibVersion": "v0",
-  "score": 86.7,
+  "calibVersion": "v0.2",
+  "score": 89.6,
   "overCap": false,
-  "grade": "B+",
+  "grade": "A",
   "subjects": {
-    "crisp": 89.8,
-    "impact": 99.9,
-    "density": 93.7,
-    "decay": 78.5
+    "crisp": 89.7,
+    "impact": 95.1,
+    "density": 94.9,
+    "decay": 85.9
   },
   "raw": {
-    "crisp": 0.7945,
-    "impact": 29.16,
-    "density": 88.07,
-    "decay": 783
+    "crisp": 0.7963,
+    "impact": 30.47,
+    "density": 89.19,
+    "decay": 788.3
   },
   "measures": {
-    "crunchPerSec": 88,
-    "peakOverFloorDb": 32.2,
-    "decayMs": 783
+    "crunchPerSec": 89,
+    "peakOverFloorDb": 33.5,
+    "decayMs": 788
   },
-  "validSteps": 20,
-  "hash": 1124211584,
+  "validSteps": 21,
+  "hash": 862297939,
   "isGold": false
 }

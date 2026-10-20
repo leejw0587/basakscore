@@ -100,12 +100,19 @@ const params = { ...draft.params };
 if (process.argv.includes('--set'))
   for (const kv of setArg!.split(',')) {
     const [k, v] = kv.split('=') as [keyof typeof params, string];
-    (params as Record<string, unknown>)[k] = Number(v);
+    (params as Record<string, unknown>)[k] = k === 'hfBandHz' ? v.split(':').map(Number) : Number(v); // hfBandHz=3000:8000
   }
 const baseCal: Calibration = { ...draft, params };
 
 // ── 1. 특징 추출 ─────────────────────────────────────
-const files = readdirSync(SAMPLES).filter((f) => /\.(mov|mp4)$/i.test(f)).sort();
+// samples/*.mov와 samples/Low-Score-Samples/*.mp4. 파일명에 `_{N}점`이 없는 영상(참고용 긴 영상)은 보정에서 뺀다.
+// --set-only old|low 로 한쪽만 쓴다 (평가 기준이 다른 두 묶음 비교용: old는 영상 전체 인상, low는 낙엽 1개 기준)
+const onlyArg = process.argv.indexOf('--only');
+const only = onlyArg >= 0 ? process.argv[onlyArg + 1] : 'all';
+const LOW = 'Low-Score-Samples';
+const listDir = (dir: string) =>
+  readdirSync(join(SAMPLES, dir)).filter((f) => /\.(mov|mp4)$/i.test(f) && /_\d+점/.test(f.normalize('NFC'))).map((f) => join(dir, f));
+const files = [...(only === 'low' ? [] : listDir('')), ...(only === 'old' ? [] : listDir(LOW))].sort();
 type Sample = { file: string; human: number; steps: Feat[]; durationSec: number; exception?: string };
 const samples: Sample[] = files.map((file) => {
   const human = Number(/_(\d+)점/.exec(file.normalize('NFC'))?.[1]);
@@ -176,8 +183,8 @@ console.log(`기본 가중치 ρ=${defaultRho.toFixed(3)} · 최적 ρ=${best.rh
 
 // ── 4. 저장 ──────────────────────────────────────────
 const out = {
-  version: 'v0',
-  createdAt: '2026-10-19',
+  version: 'v0.2',
+  createdAt: '2026-10-20',
   sampleCount: usable.length,
   params,
   weights: best.weights,
