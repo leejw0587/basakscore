@@ -30,6 +30,8 @@ export type Calibration = {
   weights: Subjects;
   cdf: Record<keyof Subjects | 'total', number[]>; // 21개 분위점 p0, p5, ..., p100
   zStats: Record<keyof Subjects, { mean: number; std: number }>;
+  /** 총점 T가 from보다 낮으면 점수가 from의 점수에서 T 1당 slope점씩 내려간다 (눈에 띄게 눅눅한 영상은 60점 아래로, D-44) */
+  lowTail?: { from: number; slope: number };
 };
 
 export type Stage = 'floor' | 'onsets' | 'subjects';
@@ -98,10 +100,9 @@ const LOW_TAIL_T_PER_DECADE = 5;
 const scoreAtZ = (z: number) => SCORE_MEAN + (z >= 0 ? SCORE_STD_UP : SCORE_STD_DOWN) * z;
 
 /** 등급 경계의 분위점(상위 3·10·20·35·50·70·90%)의 z값. 경계 점수 = scoreAtZ(z) (SCORING.md §6) */
-const GRADE_Z: [number, Grade][] = [
-  [1.8808, 'A+'], [1.2816, 'A'], [0.8416, 'B+'], [0.3853, 'B'], [0, 'C+'], [-0.5244, 'C'], [-1.2816, 'D'],
-];
-export const GRADE_CUTOFFS: [number, Grade][] = GRADE_Z.map(([z, g]) => [round1(scoreAtZ(z)), g]);
+const GRADE_Z: [number, Grade][] = [[1.8808, 'A+'], [1.2816, 'A'], [0.8416, 'B+'], [0.3853, 'B'], [0, 'C+']];
+/** C와 D는 분위가 아니라 고정 점수다: 점수가 68인데 F인 어색함을 없앤다 (F는 60 미만, D-44) */
+export const GRADE_CUTOFFS: [number, Grade][] = [...GRADE_Z.map(([z, g]): [number, Grade] => [round1(scoreAtZ(z)), g]), [72, 'C'], [60, 'D']];
 
 /** 표시 점수(소수 1자리) → 등급. 경계값과 같으면 위 등급. 99.0 이상은 숨은 등급 S */
 export function gradeOf(score: number): Grade {
@@ -158,7 +159,13 @@ export function score(input: Float32Array, sampleRate = SAMPLE_RATE, opts: Score
   const subjects = Object.fromEntries(KEYS.map((k) => [k, round1(clamp(100 * cdf(cal.cdf[k], raw[k]), 0, 99.9))])) as Subjects;
   opts.onStage?.('subjects');
   const total = KEYS.reduce((sum, k) => sum + cal.weights[k] * subjects[k], 0);
-  const { score: finalScore, overCap } = scoreFromQuantile(totalQuantile(cal.cdf.total, total));
+  let { score: finalScore, overCap } = scoreFromQuantile(totalQuantile(cal.cdf.total, total));
+  const tail = cal.lowTail;
+  if (tail && total < tail.from) {
+    const base = scoreFromQuantile(totalQuantile(cal.cdf.total, tail.from)).score;
+    finalScore = Math.max(0, round1(base - tail.slope * (tail.from - total)));
+    overCap = false;
+  }
 
   // ⑩ 등급·해시·골드
   const hash = analysisHash(raw, valid.length, round1(samples.length / sampleRate));

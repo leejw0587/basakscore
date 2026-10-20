@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "calibVersion": "v0.2",
+  "calibVersion": "v0.3",
   "score": 89.6,
   "overCap": false,
   "grade": "A",
   "subjects": {
-    "crisp": 89.7,
+    "crisp": 89.8,
     "impact": 95.1,
     "density": 94.9,
-    "decay": 85.9
+    "decay": 86.2
   },
   "raw": {
     "crisp": 0.7963,

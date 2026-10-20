@@ -75,14 +75,14 @@ describe('결정성', () => {
 describe('등급 경계', () => {
   const cases: [number, string, string][] = [
     [99.0, 'S', 'A+'], [94.1, 'A+', 'A'], [89.6, 'A', 'B+'], [86.3, 'B+', 'B'], [82.9, 'B', 'C+'],
-    [80.0, 'C+', 'C'], [75.2, 'C', 'D'], [68.3, 'D', 'F'],
+    [80.0, 'C+', 'C'], [72.0, 'C', 'D'], [60.0, 'D', 'F'],
   ];
   it.each(cases)('%s → %s, 0.1 아래 → %s', (b, up, down) => {
     expect(gradeOf(b)).toBe(up);
     expect(gradeOf(Math.round((b - 0.1) * 10) / 10)).toBe(down);
   });
   it('경계 표가 문서와 같다', () => {
-    expect(GRADE_CUTOFFS.map(([v]) => v)).toEqual([94.1, 89.6, 86.3, 82.9, 80, 75.2, 68.3]);
+    expect(GRADE_CUTOFFS.map(([v]) => v)).toEqual([94.1, 89.6, 86.3, 82.9, 80, 72, 60]);
   });
   it('99.9 → S, 0 → F', () => {
     expect(gradeOf(99.9)).toBe('S');
@@ -144,5 +144,28 @@ describe('골든 파일', () => {
     const buf = readFileSync(join(dir, `${id}.f32`));
     const pcm = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
     expect(score(pcm)).toEqual(JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')));
+  });
+});
+
+describe('lowTail (D-44): 눈에 띄게 눅눅한 영상은 60점 아래로', () => {
+  const cal = calibration;
+  it('보정 파일에 lowTail이 있고 from이 총점 표 안에 있다', () => {
+    expect(cal.lowTail).toBeDefined();
+    expect(cal.lowTail!.from).toBeGreaterThan(cal.cdf.total[0]!);
+    expect(cal.lowTail!.slope).toBeGreaterThan(0);
+  });
+  it('총점이 from보다 낮으면 from의 점수에서 slope만큼 내려가고, from 이상이면 그대로다', () => {
+    const x = synth('crunch', 6, 3);
+    const total = (r: Extract<ReturnType<typeof score>, { ok: true }>) =>
+      (Object.keys(cal.weights) as (keyof typeof cal.weights)[]).reduce((a, k) => a + cal.weights[k] * r.subjects[k], 0);
+    const none = score(x, SR, { calibration: { ...cal, lowTail: undefined } });
+    if (!none.ok) throw new Error('crunch 합성음이 채점되지 않음');
+    // from을 아주 높게 잡으면 모든 총점이 꼬리 구간: 99.9 - slope × (from - T)
+    const high = score(x, SR, { calibration: { ...cal, lowTail: { from: 200, slope: 0.5 } } });
+    if (!high.ok) throw new Error();
+    expect(high.score).toBeCloseTo(Math.max(0, Math.round((99.9 - 0.5 * (200 - total(high))) * 10) / 10), 5);
+    // from을 0으로 잡으면 꼬리 구간이 없어 기존 점수와 같다
+    const off = score(x, SR, { calibration: { ...cal, lowTail: { from: 0, slope: 9 } } });
+    expect(off.ok && off.score).toBe(none.score);
   });
 });

@@ -189,13 +189,15 @@ console.log(`기본 가중치 ρ=${defaultRho.toFixed(3)} · 최적 ρ=${best.rh
 
 // ── 4. 저장 ──────────────────────────────────────────
 const out = {
-  version: 'v0.2',
-  createdAt: '2026-10-20',
+  version: 'v0.3',
+  createdAt: '2026-10-21',
   sampleCount: usable.length,
   params,
   weights: best.weights,
   cdf: best.cal.cdf,
   zStats,
+  // 총점이 샘플 하위 30% 지점(점수 약 75)보다 낮으면 T 1당 1.6점씩 더 내린다 (D-44)
+  lowTail: { from: best.cal.cdf.total[6]!, slope: 1.6 },
 };
 const finalCal = { ...out } as unknown as Calibration;
 const scored = samples.map((s) => {
