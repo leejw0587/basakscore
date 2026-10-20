@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ScoreOk } from '../lib/receipt-data';
 import type { ReceiptData } from 'receipt';
 import { AdSlot } from '../components/AdSlot';
 import { Button, buttonClass } from '../components/Button';
@@ -6,18 +7,20 @@ import { Header } from '../components/Header';
 import { ReceiptImage } from '../components/ReceiptImage';
 import { scoreBucket, track } from '../lib/analytics';
 import { challengeUrl } from '../lib/challenge';
-import { challengeCopyText, challengeMessage, receiptAlt, RESULT } from '../lib/copy';
+import { challengeCopyText, challengeMessage, FEEDBACK, receiptAlt, RESULT } from '../lib/copy';
 import { chromeIntentUrl, detectEnv } from '../lib/env';
+import { feedbackEnabled, hasAnswered, rememberAnswer, type Rating } from '../lib/feedback';
 import { badgeBlob, copyImage, copyText, shareFile, stickerBlob, stickerFileName } from '../lib/share';
 import { useBlobUrl } from '../lib/useBlobUrl';
 
 const env = detectEnv();
 
-export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => void }) {
+export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysis: ScoreOk; onAgain: () => void }) {
   const url = useBlobUrl(() => stickerBlob(data), [data]);
   const [labels, setLabels] = useState<Record<string, string>>({});
   const [longPress, setLongPress] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
+  const [answered, setAnswered] = useState(() => hasAnswered(data.hash));
   const alt = receiptAlt(data);
   const scoreText = data.score.toFixed(1);
 
@@ -36,6 +39,25 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
       setLongPress(true);
       track('sticker_saved', { sticker_type: type, share_method: 'long_press' }); // 성공 추정: 안내를 띄운 시점
     }
+  }
+
+  function sendFeedback(rating: Rating) {
+    rememberAnswer(data.hash);
+    setAnswered(true);
+    track('score_feedback', {
+      rating,
+      score: analysis.score,
+      score_bucket: scoreBucket(analysis.score),
+      grade: analysis.grade,
+      calib_version: analysis.calibVersion,
+      f_crisp: analysis.raw.crisp,
+      f_impact: analysis.raw.impact,
+      f_density: analysis.raw.density,
+      f_decay: analysis.raw.decay,
+      valid_steps: analysis.validSteps,
+      platform: env.platform,
+      in_app: env.inApp,
+    });
   }
 
   async function sendChallenge() {
@@ -98,6 +120,22 @@ export function Result({ data, onAgain }: { data: ReceiptData; onAgain: () => vo
       <button type="button" className="mt-6 ml-auto block text-base font-bold underline" onClick={onAgain}>
         {RESULT.again}
       </button>
+      {feedbackEnabled() && (
+        <div className="mt-6 border-t border-dashed border-ink pt-4 text-center text-sm" data-feedback>
+          {answered ? (
+            <p>{FEEDBACK.thanks}</p>
+          ) : (
+            <>
+              <p className="mb-2">{FEEDBACK.question}</p>
+              <div className="grid grid-cols-3 gap-2">
+                <Button variant="secondary" onClick={() => sendFeedback('low')}>{FEEDBACK.low}</Button>
+                <Button variant="secondary" onClick={() => sendFeedback('ok')}>{FEEDBACK.ok}</Button>
+                <Button variant="secondary" onClick={() => sendFeedback('high')}>{FEEDBACK.high}</Button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
       <p className="mt-6 border-t border-ink pt-4 text-center text-sm break-keep">
         {RESULT.howTo.map((line) => (
           <span key={line} className="block">

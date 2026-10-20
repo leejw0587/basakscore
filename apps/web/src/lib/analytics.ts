@@ -30,6 +30,18 @@ export type Events = {
   };
   analyze_fail: Common & { fail_reason: ErrorCode; decode_path: DecodePath };
   sticker_saved: { sticker_type: 'receipt' | 'badge'; share_method: 'share_api' | 'clipboard' | 'long_press' | 'download' };
+  score_feedback: Common & {
+    rating: 'low' | 'ok' | 'high';
+    score: number;
+    score_bucket: string;
+    grade: Grade;
+    calib_version: string;
+    f_crisp: number;
+    f_impact: number;
+    f_density: number;
+    f_decay: number;
+    valid_steps: number;
+  };
   challenge_created: { score_bucket: string };
   challenge_opened: { score_bucket: string };
   debug_opened: Record<string, never>;

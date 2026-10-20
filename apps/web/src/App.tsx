@@ -26,7 +26,7 @@ let challengeOpenedSent = false; // StrictMode 이중 실행·재마운트에도
 const STATIC_PAGES: Record<string, () => JSX.Element> = { '/about': About, '/privacy': Privacy, '/contact': Contact };
 
 /** landing → analyzing → result | error (ARCHITECTURE.md §3) */
-type View = { name: 'landing' } | { name: 'analyzing' } | { name: 'result'; data: ReceiptData } | { name: 'error'; code: ErrorCode };
+type View = { name: 'landing' } | { name: 'analyzing' } | { name: 'result'; data: ReceiptData; analysis: ScoreOk } | { name: 'error'; code: ErrorCode };
 
 export function App() {
   const [view, setView] = useState<View>({ name: 'landing' });
@@ -112,14 +112,14 @@ export function App() {
   }
 
   /** 버튼을 누른 때 영수증을 만든다. 재감정 이력도 결과를 실제로 본 뒤에 남는다 */
-  const showResult = (r: ScoreOk) => setView({ name: 'result', data: buildReceiptData(r, new Date(), checkAndRemember(r.hash)) });
+  const showResult = (r: ScoreOk) => setView({ name: 'result', data: buildReceiptData(r, new Date(), checkAndRemember(r.hash)), analysis: r });
 
   const again = () => setView({ name: 'landing' });
   switch (view.name) {
     case 'analyzing':
       return <Analyzing lines={lines} onConfirm={ready ? () => showResult(ready) : undefined} />;
     case 'result':
-      return <Result data={view.data} onAgain={again} />;
+      return <Result data={view.data} analysis={view.analysis} onAgain={again} />;
     case 'error':
       return <ErrorReceipt code={view.code} onRetry={again} />;
     default:

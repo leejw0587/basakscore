@@ -112,6 +112,15 @@ export const RESULT = {
   externalAndroid: '저장이 안 되면 Chrome에서 열기',
 } as const;
 
+/** §5.4 점수 피드백 (프로토타입) */
+export const FEEDBACK = {
+  question: '이 점수, 어떻게 느껴지나요?',
+  low: '낮아요',
+  ok: '적당해요',
+  high: '높아요',
+  thanks: '의견 고맙습니다. CRISP 조정에 참고합니다.',
+} as const;
+
 /** §5.5 예외 영수증 */
 export type ErrorCode = 'NO_CRUNCH' | 'TOO_SHORT' | 'SILENT' | 'DECODE_FAILED';
 export const ERRORS: Record<ErrorCode, { title: string; detail: string; hint?: string }> = {

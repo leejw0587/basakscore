@@ -138,6 +138,7 @@ File
 | `analyze_success` | `score`, `score_bucket`, `grade`, `is_gold`, `calib_version`, `decode_path`, `proc_ms`, `platform`, `in_app`, `f_crisp`, `f_impact`, `f_density`, `f_decay`, `valid_steps` | 결과 표시 직전 |
 | `analyze_fail` | `fail_reason`(`DECODE_FAILED`/`TOO_SHORT`/`NO_CRUNCH`/`SILENT`), `decode_path`, `platform`, `in_app` | 예외 화면 표시 |
 | `sticker_saved` | `sticker_type`(`receipt`/`badge`), `share_method`(`share_api`/`clipboard`/`long_press`/`download`) | 저장·공유 성공 추정 시 |
+| `score_feedback` | `rating`(`low`/`ok`/`high`), `score`, `score_bucket`, `grade`, `calib_version`, `f_crisp`, `f_impact`, `f_density`, `f_decay`, `valid_steps`, `platform`, `in_app` | 결과 화면에서 점수 피드백 버튼을 누를 때 (영상 1건당 1회, 프로토타입) |
 | `challenge_created` | `score_bucket` | 도전 링크 공유 |
 | `challenge_opened` | `score_bucket` | `?vs=` 있는 랜딩 진입 |
 | `debug_opened` | — | 디버그 모드 진입 |
@@ -148,6 +149,7 @@ File
 |---|---|---|
 | 측정기준 | `calib_version`, `decode_path`, `sticker_type`, `fail_reason`, `in_app`, `platform` | 등록 완료 |
 | 측정기준 | `grade`, `score_bucket`, `is_gold` | **추가 필요** |
+| 측정기준 | `rating` | **추가 필요** (`score_feedback` 사용 시) |
 | 측정기준 | `tier` | **보관(archive) 필요** — 등급 체계 변경으로 미사용 |
 | 측정항목 | `score`, `proc_ms`(밀리초) | **측정항목으로 등록 필요** — 현재 측정기준으로 등록됨 |
 
