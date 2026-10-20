@@ -12,6 +12,7 @@
 | `docs/SCORING.md` | `packages/scoring` 작업, 점수·등급·해시 관련 |
 | `docs/ARCHITECTURE.md` | 구조·디코딩·공유·GA4·광고·배포 |
 | `docs/COPY.md` | 화면·영수증의 모든 문구 (문구를 지어내지 말 것) |
+| **`docs/RELEASE.md`** | **2026-11-01 출시 이후 모든 변경·배포 전에.** 브랜치+PR, 미리보기 확인, 롤백, 점수 동결 |
 | `docs/DECISIONS.md` | "왜 이렇게 했지?"가 궁금할 때. 결정을 바꾸면 여기에 추가 |
 | `docs/design/*.png` | 시각 기준. 화면 구현 후 비교 |
 
@@ -65,6 +66,7 @@ pnpm --filter web build           # 배포 빌드 → apps/web/dist
 - 작업 단위마다: 관련 문서 읽기 → 구현 → 테스트 → (UI면) Playwright 캡처를 `docs/design/` 시안과 비교 → 커밋.
 - 채점 로직이나 `calibration.json`을 바꾸면 골든 테스트를 **의도적으로** 갱신하고 이유를 커밋 메시지에 쓴다.
 - 문서와 코드가 어긋나면 코드를 문서에 맞춘다. 문서가 틀렸다고 판단되면 고치기 전에 이지원에게 묻는다.
+- **출시(11/01) 이후에는 main에 직접 푸시하지 않는다.** `docs/RELEASE.md`의 브랜치+PR 흐름을 따르고, 점수 변경은 동결한다.
 - 모바일 우선. 기준 화면 390×844. PC는 폭 420px 가운데 정렬.
 - 기본 개발 환경에서 GA4는 `debug_mode`로만 전송. 실서버에서 직접 테스트할 때는 `?internal=1`로 접속 (내부 트래픽 표시 + debug_mode라 DebugView에서 보인다).
 
