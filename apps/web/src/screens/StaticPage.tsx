@@ -60,14 +60,14 @@ export function About() {
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <p className="border-t border-dashed border-ink pt-4 text-center text-sm text-ink-soft">{p.notice}</p>
-      <p className="text-center text-sm text-ink-soft">
+      <p className="border-t border-dashed border-ink pt-4 text-center text-sm text-ink-soft">
         {p.updatesLink.before}
         <a className="underline" href="/updates">
           {p.updatesLink.label}
         </a>
         {p.updatesLink.after}
       </p>
+      <p className="text-center text-sm text-ink-soft">{p.notice}</p>
     </Page>
   );
 }
