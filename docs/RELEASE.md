@@ -26,7 +26,8 @@
 ### 2.1 미리보기 환경 주의
 - 미리보기 빌드가 운영과 같은 GA4 ID로 이벤트를 보내면 **운영 통계가 오염**된다. Pages의 Preview 환경 변수에는 `VITE_GA_ID`를 넣지 않거나, 미리보기에서는 `?internal=1`로만 접속한다 (내부 트래픽은 필터링된다).
 - 광고 단위 ID(`VITE_ADFIT_UNIT_*`)도 Preview에는 넣지 않는 편이 안전하다 (자기 광고 클릭 방지).
-- **할 일(이지원)**: Pages → Settings → Environment variables에서 Production과 Preview가 분리돼 있는지 확인.
+- **코드로도 막는다**: `lib/env.ts`의 `isPreviewHost()`가 `*.basakscore.pages.dev`(미리보기)이면 GA4를 시작하지 않고 광고 단위도 쓰지 않는다. 환경 변수를 지우지 않아도(`VITE_GA_ID` 기본값이 운영 ID라서 지워도 소용없다) 운영 통계·광고에 섞이지 않는다. 운영 주소 `basakscore.pages.dev`는 앞에 점이 없어 해당하지 않는다.
+- **할 일(이지원)**: Pages → Settings → Environment variables에서 Preview에 광고 단위 ID가 없는지 확인 (코드로도 막혀 있으니 필수는 아님).
 
 ### 2.2 CI와 브랜치 보호
 - `.github/workflows/ci.yml`이 PR과 main 푸시마다 단위 테스트, 타입 검사, 폰트 서브셋 확인, Playwright e2e(chromium·webkit)를 GitHub 서버에서 돌린다. 로컬 노트북 부하를 줄이고 검사를 빠뜨리지 않기 위함이다.

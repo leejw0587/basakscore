@@ -16,6 +16,7 @@ import {
   WEAKNESS_LINE,
 } from './copy';
 import { anniversaryOf } from './easter';
+import { isPreviewHost } from './env';
 import { checkAndRemember } from './history';
 import { buildReceiptData, composeComments, type ScoreOk } from './receipt-data';
 
@@ -179,5 +180,18 @@ describe('score_bucket (ARCHITECTURE.md §6.3)', () => {
     expect(scoreBucket(99.9)).toBe('95-100');
     expect(scoreBucket(55.3)).toBe('55-60');
     expect(scoreBucket(0)).toBe('0-5');
+  });
+});
+
+describe('미리보기 주소 판별 (RELEASE.md §2.1)', () => {
+  it('미리보기 배포 주소만 true', () => {
+    expect(isPreviewHost('abc123.basakscore.pages.dev')).toBe(true);
+    expect(isPreviewHost('copy-about-bottom-order.basakscore.pages.dev')).toBe(true);
+  });
+  it('운영 주소·기본 주소·로컬은 false', () => {
+    expect(isPreviewHost('basakscore.online')).toBe(false);
+    expect(isPreviewHost('basakscore.pages.dev')).toBe(false);
+    expect(isPreviewHost('localhost')).toBe(false);
+    expect(isPreviewHost('evilbasakscore.pages.dev')).toBe(false);
   });
 });

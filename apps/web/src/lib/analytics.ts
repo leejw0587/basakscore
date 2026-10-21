@@ -5,7 +5,7 @@
 import type { Grade } from 'scoring';
 import type { DecodePath } from './decode';
 import type { ErrorCode } from './copy';
-import type { Platform } from './env';
+import { isPreviewHost, type Platform } from './env';
 
 const GA_ID = import.meta.env.VITE_GA_ID ?? 'G-V454DDVGMH';
 const INTERNAL_KEY = 'bsk_internal';
@@ -93,6 +93,7 @@ let started = false;
 export function initAnalytics(search: string = location.search) {
   if (started || typeof window === 'undefined') return;
   started = true;
+  if (isPreviewHost()) return; // 미리보기 배포는 운영 GA4로 보내지 않는다
   applyInternalFlag(search);
   window.dataLayer ||= [];
   gtag('js', new Date());

@@ -21,6 +21,13 @@ export function detectEnv(ua: string = navigator.userAgent): Env {
   return { platform, inApp: inAppName !== null, inAppName };
 }
 
+/**
+ * Cloudflare Pages 미리보기 배포(`<해시 또는 브랜치>.basakscore.pages.dev`)인지.
+ * 미리보기에서 GA4·광고가 운영 통계·광고 계정에 섞이지 않게 쓴다 (RELEASE.md §2.1).
+ * 운영 주소 `basakscore.pages.dev`는 앞에 점이 없어 해당하지 않는다.
+ */
+export const isPreviewHost = (host: string = location.hostname): boolean => /\.basakscore\.pages\.dev$/.test(host);
+
 /** Android 인앱 → Chrome으로 현재 페이지를 여는 intent 링크 */
 export function chromeIntentUrl(loc: Location = location): string {
   return `intent://${loc.host}${loc.pathname}${loc.search}#Intent;scheme=${loc.protocol.replace(':', '')};package=com.android.chrome;end`;

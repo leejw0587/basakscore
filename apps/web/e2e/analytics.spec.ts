@@ -53,7 +53,7 @@ test('GA4 이벤트: 시작 → 성공 → 도전장, 매개변수 이름이 표
   await page.goto('/');
   await upload(page, wav(crunch(8)), '앨범에서 선택');
   await page.getByRole('button', { name: '분석 결과 확인하기' }).click({ timeout: 15_000 });
-  await expect(page.getByRole('img', { name: /^바삭점수 / })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^바삭점수 / })).toBeVisible({ timeout: 15_000 }); // 영수증 PNG 생성(폰트 로드 포함)이 느린 CI에서 5초를 넘길 수 있다
 
   await page.getByRole('button', { name: '친구에게 도전장 보내기' }).click();
   await page.waitForTimeout(500);
