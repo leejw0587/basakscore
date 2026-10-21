@@ -198,6 +198,13 @@ test('robots.txt와 sitemap.xml이 받아진다', async ({ request }) => {
   for (const p of ['/', '/about', '/privacy', '/terms', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
 });
 
+test('canonical은 basakscore.online 기준이고 쿼리를 뺀다', async ({ page }) => {
+  await page.goto('/about?utm_source=x');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://basakscore.online/about');
+  await page.goto('/?vs=92.4');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://basakscore.online/');
+});
+
 test('security.txt가 받아진다', async ({ request }) => {
   const r = await request.get('/.well-known/security.txt');
   expect(r.ok()).toBe(true);
