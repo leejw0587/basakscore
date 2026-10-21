@@ -14,7 +14,7 @@ import { ErrorReceipt } from './screens/ErrorReceipt';
 import { Landing } from './screens/Landing';
 import { NotFound } from './screens/NotFound';
 import { Result } from './screens/Result';
-import { About, Contact, Privacy, Terms } from './screens/StaticPage';
+import { About, Contact, Privacy, Terms, Updates } from './screens/StaticPage';
 
 // DEV일 때만 import가 남고, 프로덕션 빌드에서는 청크째 제거된다.
 const DevReceipts = import.meta.env.DEV
@@ -23,7 +23,7 @@ const DevReceipts = import.meta.env.DEV
 
 let challengeOpenedSent = false; // StrictMode 이중 실행·재마운트에도 한 번만
 
-const STATIC_PAGES: Record<string, () => JSX.Element> = { '/about': About, '/privacy': Privacy, '/terms': Terms, '/contact': Contact };
+const STATIC_PAGES: Record<string, () => JSX.Element> = { '/about': About, '/privacy': Privacy, '/terms': Terms, '/updates': Updates, '/contact': Contact };
 
 /** landing → analyzing → result | error (ARCHITECTURE.md §3) */
 type View = { name: 'landing' } | { name: 'analyzing' } | { name: 'result'; data: ReceiptData; analysis: ScoreOk } | { name: 'error'; code: ErrorCode };

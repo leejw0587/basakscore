@@ -138,6 +138,20 @@ describe('재감정 이력 (SCORING.md §8.2)', () => {
     expect(checkAndRemember(1, s)).toBe(true);
     expect(checkAndRemember(2, s)).toBe(false);
   });
+  it('버전이 다르면 같은 영상도 새 감정이다', () => {
+    const s = fake();
+    expect(checkAndRemember(7, s, '1.0')).toBe(false);
+    expect(checkAndRemember(7, s, '1.0')).toBe(true);
+    expect(checkAndRemember(7, s, '1.1')).toBe(false); // 모델이 바뀌어 점수가 달라질 수 있다
+    expect(checkAndRemember(7, s, '1.1')).toBe(true);
+    expect(checkAndRemember(7, s, '1.0')).toBe(true);
+  });
+  it('예전 형식(숫자 해시만 저장)은 1.0으로 읽는다', () => {
+    const s = fake();
+    s.setItem('bsk_history', JSON.stringify([5]));
+    expect(checkAndRemember(5, s, '1.0')).toBe(true);
+    expect(checkAndRemember(5, s, '1.1')).toBe(false);
+  });
   it('최대 50개, 오래된 것부터 버린다', () => {
     const s = fake();
     for (let i = 0; i < 51; i++) checkAndRemember(i, s);

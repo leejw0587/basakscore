@@ -7,10 +7,11 @@ import { Header } from '../components/Header';
 import { ReceiptImage } from '../components/ReceiptImage';
 import { parseChallenge } from '../lib/challenge';
 import { LANDING } from '../lib/copy';
+import { CRISP_LABEL } from 'scoring/src/version';
 import { stickerBlob } from '../lib/share';
 import { useBlobUrl } from '../lib/useBlobUrl';
 
-const sample = SAMPLE_RECEIPTS.find((s) => s.name === 'grade-A+')!.data; // 실제 렌더러로 그린 예시
+const sample = { ...SAMPLE_RECEIPTS.find((s) => s.name === 'grade-A+')!.data, brand: CRISP_LABEL }; // 실제 렌더러로 그린 예시
 const challenge = parseChallenge(location.search);
 
 export function Landing({ onFile }: { onFile: (file: File, source: 'camera' | 'gallery') => void }) {

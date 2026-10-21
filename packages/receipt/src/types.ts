@@ -27,6 +27,8 @@ export interface ReceiptData {
   comments: readonly [string, string, string];
   anniversary: AnniversaryKey | null;
   reappraisal: boolean;
+  /** 맨 위 브랜드 글자. 없으면 `CRISP v1.0`. 앱이 현재 CRISP 버전으로 채운다 */
+  brand?: string;
 }
 
 export interface RenderOptions {

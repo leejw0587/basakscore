@@ -198,6 +198,18 @@ test('robots.txt와 sitemap.xml이 받아진다', async ({ request }) => {
   for (const p of ['/', '/about', '/privacy', '/terms', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
 });
 
+test('업데이트 기록: 헤더의 버전과 소개 페이지에서 열린다', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /CRISP v1\.0/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '업데이트 기록' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^v1\.0/ })).toBeVisible();
+  await expect(page.getByText('이미 저장한 영수증의 점수와 버전은 그대로 남습니다.')).toBeVisible();
+  await page.screenshot({ path: join(CAPTURES, `${info.project.name}-updates.png`), fullPage: true });
+  await page.goto('/about');
+  await page.getByRole('link', { name: '업데이트 기록', exact: true }).click(); // 헤더 링크의 이름은 `CRISP v1.0 업데이트 기록`이라 정확히 일치하지 않는다
+  await expect(page.getByRole('heading', { level: 1, name: '업데이트 기록' })).toBeVisible();
+});
+
 test('canonical은 basakscore.online 기준이고 쿼리를 뺀다', async ({ page }) => {
   await page.goto('/about?utm_source=x');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://basakscore.online/about');

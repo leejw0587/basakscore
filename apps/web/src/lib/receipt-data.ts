@@ -1,5 +1,6 @@
 /** ScoreResult + 앱 계층 값(시각·재감정·기념일) → 영수증 데이터. COPY.md §3 코멘트 조합 포함 */
 import type { Grade, ScoreResult } from 'scoring';
+import { CRISP_LABEL } from 'scoring/src/version';
 import type { AnniversaryKey, ReceiptData } from 'receipt';
 import {
   ADVICE_LINES,
@@ -65,5 +66,6 @@ export function buildReceiptData(r: ScoreOk, now: Date, reappraisal: boolean): R
     comments: composeComments(r, anniversary),
     anniversary,
     reappraisal,
+    brand: CRISP_LABEL,
   };
 }

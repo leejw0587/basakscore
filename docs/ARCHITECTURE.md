@@ -57,7 +57,7 @@ Leaves/                         ← 저장소 루트
 │  │  └─ _headers               ← Cloudflare 캐시 헤더
 │  └─ src/
 │     ├─ main.tsx / App.tsx     ← 화면 상태 머신 (landing → analyzing → result | error)
-│     ├─ screens/               ← Landing, Analyzing, Result, ErrorReceipt, About, Privacy, Contact
+│     ├─ screens/               ← Landing, Analyzing, Result, ErrorReceipt, About, Privacy, Terms, Updates, Contact
 │     ├─ components/            ← Button, Header, AdSlot, ChallengeBanner, ReceiptPreview, DebugView
 │     ├─ lib/
 │     │  ├─ decode.ts           ← 디코딩 파이프라인 (§4)

@@ -356,7 +356,7 @@ export function renderReceipt(ctx: Ctx2D, d: ReceiptData, options: RenderOptions
   const x0 = 16;
   const x1 = W - 16;
 
-  text(ctx, T.brand, cx, L.brand, font(700, 15, G11), { align: 'center', sp: 0.9 });
+  text(ctx, d.brand ?? T.brand, cx, L.brand, font(700, 15, G11), { align: 'center', sp: 0.9 });
   text(ctx, d.isGold ? T.subtitleGold : T.subtitle, cx, L.sub, font(400, 9, G9), { align: 'center', sp: 0.36 });
   hline(ctx, x0, x1, L.dash1, [3, 3], 0.8);
 

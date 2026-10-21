@@ -61,6 +61,13 @@ export function About() {
         ))}
       </ul>
       <p className="border-t border-dashed border-ink pt-4 text-center text-sm text-ink-soft">{p.notice}</p>
+      <p className="text-center text-sm text-ink-soft">
+        {p.updatesLink.before}
+        <a className="underline" href="/updates">
+          {p.updatesLink.label}
+        </a>
+        {p.updatesLink.after}
+      </p>
     </Page>
   );
 }
@@ -81,6 +88,28 @@ function Legal({ page }: { page: { title: string; effective: string; sections: r
 
 export const Privacy = () => <Legal page={PAGES.privacy} />;
 export const Terms = () => <Legal page={PAGES.terms} />;
+
+export function Updates() {
+  const p = PAGES.updates;
+  return (
+    <Page title={p.title}>
+      <p>{p.intro}</p>
+      {p.entries.map((e) => (
+        <section key={e.version}>
+          <h2 className={h2}>
+            {e.version} <span className="font-sans text-sm font-normal text-ink-soft">{e.date}</span>
+          </h2>
+          <ul className="mt-2 flex list-disc flex-col gap-2 pl-4">
+            {e.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p className="border-t border-dashed border-ink pt-4 text-center text-sm text-ink-soft">{p.note}</p>
+    </Page>
+  );
+}
 
 export function Contact() {
   const p = PAGES.contact;

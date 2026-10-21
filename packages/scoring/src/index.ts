@@ -1,6 +1,7 @@
 import defaultCalibration from './calibration.json';
 import { analyzeSignal, removeDc, rmsDb, type Params, type Step } from './dsp';
 
+export { CRISP_LABEL, CRISP_VERSION } from './version';
 export { analyzeSignal, type Analysis, type Params, type Step } from './dsp';
 
 export type Grade = 'S' | 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';

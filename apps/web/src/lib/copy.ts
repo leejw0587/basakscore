@@ -1,5 +1,6 @@
 /** docs/COPY.md의 문구 원본 사본. 문구를 바꾸면 COPY.md와 함께 고친다 (폰트 서브셋도 다시 만든다). */
 import type { Grade } from 'scoring';
+import { CRISP_LABEL } from 'scoring/src/version'; // 숫자만 담은 작은 파일이라 채점 코드가 메인 번들에 들어가지 않는다
 
 /** §2 등급 칭호 */
 export const TITLES: Record<Grade, string> = {
@@ -65,7 +66,8 @@ export const ANNIVERSARY_ADVICE = {
 /** §5.1~5.2 공통·랜딩 */
 export const COMMON = {
   headerTitle: '바삭점수',
-  headerVersion: 'CRISP v1.0',
+  headerVersion: CRISP_LABEL,
+  updatesLabel: '업데이트 기록',
   footerLinks: [
     { label: '소개', href: '/about' },
     { label: '개인정보처리방침', href: '/privacy' },
@@ -182,6 +184,7 @@ export const PAGES = {
       '휴대폰을 발 가까이에 두고, 마이크를 손으로 가리지 마세요.',
       '바람·차 소리·말소리가 적은 곳이 좋습니다. 어느 정도는 걸러내지만 소음이 크면 밟는 소리를 놓칠 수 있습니다.',
     ],
+    updatesLink: { before: '점수 기준이 바뀐 이력은 ', label: '업데이트 기록', after: '에서 볼 수 있습니다.' },
     notice: '바삭점수는 재미를 위한 서비스입니다. 점수는 소리의 특징을 계산한 결과이며, 낙엽의 실제 품질을 보증하지 않습니다.',
   },
   privacy: {
@@ -212,6 +215,23 @@ export const PAGES = {
       { title: '서비스의 변경과 종료', text: '이 서비스는 2026년 단풍 시즌에 한해 운영하며, 12월 중순에 종료될 수 있습니다. 내용은 예고 없이 바뀔 수 있고, 종료할 때는 사이트에서 안내합니다.' },
       { title: '책임의 범위', text: '서비스는 있는 그대로 제공됩니다. 법이 허용하는 범위에서, 서비스 이용 중 생긴 문제에 대해 책임을 지지 않습니다.' },
       { title: '문의처', text: 'support@basakscore.online' },
+    ],
+  },
+  updates: {
+    title: '업데이트 기록',
+    intro: 'CRISP의 점수 기준이 바뀔 때마다 버전을 올리고 여기에 기록합니다.',
+    note: '이미 저장한 영수증의 점수와 버전은 그대로 남습니다.',
+    /** 새 버전은 맨 위에 추가한다 (CRISP_VERSION도 함께 올린다) */
+    entries: [
+      {
+        version: 'v1.0',
+        date: '2026.10.22',
+        notes: [
+          '바삭도, 타격감, 파열 밀도, 여운 네 가지를 재서 점수를 매깁니다.',
+          '눅눅한 낙엽은 60점 아래로 내려갑니다. 등급은 F가 60점 미만, D가 60점 이상 72점 미만입니다.',
+          '낙엽 소리 샘플 59개로 기준을 맞췄습니다.',
+        ],
+      },
     ],
   },
   contact: {
