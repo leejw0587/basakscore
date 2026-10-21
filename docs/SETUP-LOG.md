@@ -45,3 +45,12 @@
 - 애드핏 단위 `analyzing` = `DAN-T3e0lF6hYz7FHBY9` (320×100, 2026-10-20 생성). 스크립트는 애드핏 가이드의 `t1.kakaocdn.net/kas/static/ba.min.js`. `result` = `DAN-J3oPCgkecFzCjXfG` (320×100, 2026-10-20 생성). 남은 것: Pages 환경 변수 입력·재배포.
 - [x] 카카오 애드핏 가입·매체 등록 (매체 승인 2026-10-20). 단위 ID는 Pages 환경 변수에 입력·배포 완료. Chrome에서 분석·결과 화면 모두 실제 광고 노출 확인 (2026-10-20, 이지원) (사이트 주소 `https://basakscore.online`)
 - [x] 애드센스 신청 (2026-10-20, 소유 확인은 `ads.txt`, 심사 대기). 승인되면 광고 자리 결정(애드핏과의 관계) 필요
+
+## 보안 (Cloudflare 보안 인사이트, 2026-10-21)
+- [x] HSTS: `apps/web/public/_headers`에 `Strict-Transport-Security: max-age=15552000`(180일, includeSubDomains·preload 없음)
+- [x] `security.txt`: `/.well-known/security.txt` (연락처 `support@basakscore.online`, 만료 2027-10-21)
+- [ ] 🧑 Cloudflare 계정 MFA(2단계 인증) 켜기 — 계정이 탈취되면 DNS·Pages·광고 스크립트를 바꿀 수 있어 가장 중요
+- [ ] 🧑 DMARC 레코드: 이 도메인은 메일을 받기만 하므로 `_dmarc` TXT에 `v=DMARC1; p=reject; adkim=s; aspf=s` (Cloudflare 이메일 보안 마법사). 이 도메인에서 메일을 보내지 않는 경우에만
+- 보류: Bot Fight 모드(정적 사이트라 이득이 작고 인앱 브라우저·링크 미리보기 봇을 막을 수 있음), AI 라비린스, Turnstile(폼 없음)
+- 참고: `bamsam.site`(다른 프로젝트) 항목은 이 서비스와 무관 (항상 HTTPS, 최소 TLS 1.2 권장)
+

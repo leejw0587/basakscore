@@ -198,6 +198,14 @@ test('robots.txt와 sitemap.xml이 받아진다', async ({ request }) => {
   for (const p of ['/', '/about', '/privacy', '/terms', '/contact']) expect(xml).toContain(`<loc>https://basakscore.online${p}</loc>`);
 });
 
+test('security.txt가 받아진다', async ({ request }) => {
+  const r = await request.get('/.well-known/security.txt');
+  expect(r.ok()).toBe(true);
+  const t = await r.text();
+  expect(t).toContain('Contact: mailto:support@basakscore.online');
+  expect(t).toMatch(/^Expires: /m);
+});
+
 test('favicon·OG 메타가 있고 파일이 받아진다', async ({ page, request }) => {
   await page.goto('/');
   for (const href of ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/og.png']) {
