@@ -16,7 +16,7 @@ import {
   WEAKNESS_LINE,
 } from './copy';
 import { anniversaryOf } from './easter';
-import { isPreviewHost } from './env';
+import { isPreviewHost, isTossHost } from './env';
 import { checkAndRemember } from './history';
 import { buildReceiptData, composeComments, type ScoreOk } from './receipt-data';
 
@@ -193,5 +193,14 @@ describe('미리보기 주소 판별 (RELEASE.md §2.1)', () => {
     expect(isPreviewHost('basakscore.pages.dev')).toBe(false);
     expect(isPreviewHost('localhost')).toBe(false);
     expect(isPreviewHost('evilbasakscore.pages.dev')).toBe(false);
+  });
+});
+
+describe('앱인토스 미니앱 주소 판별', () => {
+  it('운영·QR 테스트 주소는 true, 웹 주소는 false', () => {
+    expect(isTossHost('basakscore.web.tossmini.com')).toBe(true);
+    expect(isTossHost('basakscore.private-web.tossmini.com')).toBe(true);
+    expect(isTossHost('basakscore.online')).toBe(false);
+    expect(isTossHost('eviltossmini.com')).toBe(false);
   });
 });

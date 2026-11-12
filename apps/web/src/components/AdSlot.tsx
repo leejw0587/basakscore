@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AD_LABEL } from '../lib/copy';
-import { isPreviewHost } from '../lib/env';
+import { isPreviewHost, isTossHost } from '../lib/env';
 
 /** 카카오 애드핏 단위 크기. AdFit에서 단위를 만들 때 같은 크기로 만든다 (SETUP-LOG.md) */
 const AD_W = 320;
@@ -27,6 +27,8 @@ export function AdSlot({ slot }: { slot: keyof typeof UNITS }) {
     document.body.appendChild(s);
     return () => s.remove();
   }, [unit]);
+
+  if (isTossHost()) return null; // 토스 미니앱에는 광고를 두지 않는다 (자리표시도 없음)
 
   return (
     <div

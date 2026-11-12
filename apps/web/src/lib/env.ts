@@ -28,6 +28,12 @@ export function detectEnv(ua: string = navigator.userAgent): Env {
  */
 export const isPreviewHost = (host: string = location.hostname): boolean => /\.basakscore\.pages\.dev$/.test(host);
 
+/**
+ * 앱인토스 미니앱으로 실행 중인지. 3.x 미니앱은 `<appName>.web.tossmini.com`(운영)과
+ * `<appName>.private-web.tossmini.com`(QR 테스트)에서 돈다. 같은 번들을 웹과 토스에 함께 쓰기 위한 분기점.
+ */
+export const isTossHost = (host: string = location.hostname): boolean => /\.tossmini\.com$/.test(host);
+
 /** Android 인앱 → Chrome으로 현재 페이지를 여는 intent 링크 */
 export function chromeIntentUrl(loc: Location = location): string {
   return `intent://${loc.host}${loc.pathname}${loc.search}#Intent;scheme=${loc.protocol.replace(':', '')};package=com.android.chrome;end`;

@@ -5,3 +5,5 @@ packages:
 # esbuild(tsx 의존) 설치 스크립트는 바이너리 확인용이라 불필요. 미지정이면 CI 설치가 실패한다
 allowBuilds:
   esbuild: false
+  # protobufjs(@apps-in-toss/web-framework 의존)의 postinstall도 불필요
+  protobufjs: false
