@@ -29,6 +29,8 @@ export interface ReceiptData {
   reappraisal: boolean;
   /** 맨 위 브랜드 글자. 없으면 `CRISP v1.0`. 앱이 현재 CRISP 버전으로 채운다 */
   brand?: string;
+  /** 해시태그·주소 줄. 없으면 기본 문구 (`RECEIPT_TEXT.hashtag`) */
+  hashtag?: string;
 }
 
 export interface RenderOptions {

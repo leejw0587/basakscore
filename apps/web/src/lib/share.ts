@@ -1,5 +1,6 @@
-import { renderBadge, renderReceipt, receiptSize, BADGE_SIZE, RECEIPT_FONTS } from 'receipt';
+import { renderBadge, renderReceipt, receiptSize, BADGE_SIZE, RECEIPT_FONTS, RECEIPT_TEXT } from 'receipt';
 import type { ReceiptData } from 'receipt';
+import { isTossHost } from './env';
 
 export type ShareMethod = 'webshare' | 'clipboard' | 'long_press';
 
@@ -20,7 +21,9 @@ async function toPng(width: number, height: number, draw: (ctx: CanvasRenderingC
   );
 }
 
-export function stickerBlob(d: ReceiptData, transparent = true): Promise<Blob> {
+export function stickerBlob(data: ReceiptData, transparent = true): Promise<Blob> {
+  // 토스 미니앱에서는 영수증(첫 화면 예시 포함)에 자사 사이트 주소를 넣지 않는다 (D-48)
+  const d = isTossHost() ? { ...data, hashtag: RECEIPT_TEXT.hashtagToss } : data;
   const { width, height } = receiptSize(d);
   return toPng(width, height, (ctx) => renderReceipt(ctx, d, { transparent }));
 }

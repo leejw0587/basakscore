@@ -419,7 +419,7 @@ export function renderReceipt(ctx: Ctx2D, d: ReceiptData, options: RenderOptions
     ctx.fillRect(bx, L.barcode, bwid, 30);
     bx += bwid + gap;
   }
-  text(ctx, T.hashtag, cx, L.hashtag, font(400, 9, G9), { align: 'center', sp: 0.36 });
+  text(ctx, d.hashtag ?? T.hashtag, cx, L.hashtag, font(400, 9, G9), { align: 'center', sp: 0.36 });
   ctx.globalAlpha = 0.7;
   text(ctx, T.fine, cx, L.fine, font(400, 8, G9), { align: 'center' });
   ctx.globalAlpha = 1;

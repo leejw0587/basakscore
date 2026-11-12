@@ -8,6 +8,8 @@ export const RECEIPT_TEXT = {
   reappraisal: '재감정 · 결과 동일',
   overloadBadge: '측정 한계 초과',
   hashtag: '#바삭점수 · basakscore.online',
+  /** 토스 미니앱용: 자사 사이트 주소를 뺀다 (D-48) */
+  hashtagToss: '#바삭점수',
   fine: '법적 효력 없음 · 낙엽 환불 불가',
 } as const;
 

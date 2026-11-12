@@ -6,7 +6,7 @@ import { Button, buttonClass } from '../components/Button';
 import { Header } from '../components/Header';
 import { ReceiptImage } from '../components/ReceiptImage';
 import { scoreBucket, track } from '../lib/analytics';
-import { challengeUrl } from '../lib/challenge';
+import { challengeLink } from '../lib/challenge';
 import { challengeCopyText, challengeMessage, FEEDBACK, receiptAlt, RESULT } from '../lib/copy';
 import { chromeIntentUrl, detectEnv } from '../lib/env';
 import { feedbackEnabled, type Rating } from '../lib/feedback';
@@ -61,7 +61,7 @@ export function Result({ data, analysis, onAgain }: { data: ReceiptData; analysi
 
   async function sendChallenge() {
     const text = challengeMessage(scoreText, data.grade === 'S');
-    const url = challengeUrl(data.score);
+    const url = await challengeLink(data.score);
     const created = () => track('challenge_created', { score_bucket: scoreBucket(data.score) });
     try {
       if (navigator.share) {

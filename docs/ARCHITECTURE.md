@@ -119,6 +119,7 @@ File
 - PNG 생성: `canvas.toBlob('image/png')` → `File` (파일명 규칙 DESIGN.md §4.4).
 - 일반 다운로드(`<a download>`)는 인앱 브라우저에서 동작이 불안정하므로 1·2 이후의 보조 수단으로만.
 - **도전 링크**: `https://basakscore.online/?vs=92.4` `navigator.share({ url, text })` → 실패 시 클립보드 복사.
+  - 토스 미니앱에서는 `Share.createLink({ path: 'intoss://basakscore/?vs=92.4' })`로 만든 토스 공유 링크를 쓴다 (자사 사이트로 보내는 링크 금지, D-48). GA4와 광고도 토스 안에서는 끈다.
   - `?vs=` 검증: `^(\d{1,2}\.\d|err)$`, 0.0~99.9 범위. 벗어나면 무시.
 - 인앱 브라우저 감지(`env.ts`): UA에 `Instagram`, `FBAN`/`FBAV`, `KAKAOTALK` 포함 여부. 결과는 `in_app` 매개변수로 기록.
 
