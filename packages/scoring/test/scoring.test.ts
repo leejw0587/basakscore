@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { lcg, synth } from './synth';
+import { crunch, GOLDEN_CASES, lcg, synth } from './synth';
 import { analysisHash, analyzeSignal, calibration, GRADE_CUTOFFS, gradeOf, SAMPLE_RATE as SR, score, scoreFromQuantile, totalQuantile } from '../src/index';
 
 describe('예외', () => {
@@ -139,11 +139,9 @@ describe('골든 파일', () => {
   // 실제 샘플 PCM과 기대 결과. calibration.json을 바꾸면 `pnpm calibrate`로 의도적으로 갱신한다
   const dir = join(import.meta.dirname, 'golden');
   const ids = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
-  it('5개', () => expect(ids).toHaveLength(5));
-  it.each(ids)('%s', (id) => {
-    const buf = readFileSync(join(dir, `${id}.f32`));
-    const pcm = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-    expect(score(pcm)).toEqual(JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')));
+  it('합성 입력 5개와 JSON이 짝이 맞다', () => expect(ids.sort()).toEqual(Object.keys(GOLDEN_CASES).sort()));
+  it.each(Object.keys(GOLDEN_CASES))('%s', (id) => {
+    expect(score(crunch(GOLDEN_CASES[id]!))).toEqual(JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')));
   });
 });
 

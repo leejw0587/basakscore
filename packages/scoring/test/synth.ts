@@ -26,3 +26,32 @@ export function synth(kind: 'crunch' | 'sine' | 'none', sec = 6, seed = 1): Floa
   }
   return x;
 }
+
+/**
+ * 밟기마다 2ms 광대역 파열 `bursts`개를 0.3초 안에 흩뿌린 합성음. 진폭 `amp`, 감쇠 시정수 `tau`(초), 배경 잡음 `noise`.
+ * 골든 입력용: 타인 영상 소리 대신 코드로 만든 결정적 입력을 쓴다 (D-50).
+ */
+export type CrunchOpts = { sec: number; seed: number; bursts: number; amp: number; tau: number; noise: number };
+export function crunch(o: CrunchOpts): Float32Array {
+  const rnd = lcg(o.seed);
+  const x = new Float32Array(Math.round(o.sec * SR));
+  for (let i = 0; i < x.length; i++) x[i] = o.noise * rnd();
+  for (let t0 = 0.5; t0 + 0.4 < o.sec; t0 += 1) {
+    const s = Math.round(t0 * SR);
+    for (let c = 0; c < o.bursts; c++) {
+      const at = Math.round(((rnd() + 1) / 2) * 0.3 * SR);
+      const a = o.amp * Math.exp(-at / SR / o.tau);
+      for (let i = 0; i < 0.002 * SR; i++) x[s + at + i]! += a * rnd();
+    }
+  }
+  return x;
+}
+
+/** 골든 입력 5개. 결과는 `golden/<id>.json`. 바꾸면 `pnpm calibrate`나 골든 갱신으로 JSON도 의도적으로 다시 만든다 */
+export const GOLDEN_CASES: Record<string, CrunchOpts> = {
+  'golden-no-crunch': { sec: 12, seed: 11, bursts: 45, amp: 0.05, tau: 0.15, noise: 0.02 },
+  'golden-dull': { sec: 12, seed: 12, bursts: 20, amp: 0.3, tau: 0.05, noise: 0.02 },
+  'golden-short': { sec: 12, seed: 13, bursts: 45, amp: 0.3, tau: 0.05, noise: 0.02 },
+  'golden-noisy': { sec: 12, seed: 14, bursts: 20, amp: 0.3, tau: 0.4, noise: 0.02 },
+  'golden-crisp': { sec: 12, seed: 15, bursts: 90, amp: 0.3, tau: 0.15, noise: 0.001 },
+};

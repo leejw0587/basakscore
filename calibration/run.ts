@@ -21,6 +21,7 @@ import {
   type Step,
 } from '../packages/scoring/src/index.ts';
 import { percentile } from '../packages/scoring/src/dsp.ts';
+import { crunch, GOLDEN_CASES } from '../packages/scoring/test/synth.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const SAMPLES = join(ROOT, 'samples');
@@ -239,15 +240,10 @@ writeFileSync(
   ) + '\n',
 );
 
-// ── 5. 골든 파일: 말소리 없는 샘플 5개의 PCM(.f32)과 현재 기준값의 결과 ──
+// ── 5. 골든 파일: 합성 입력(GOLDEN_CASES)의 현재 기준값 결과. 입력은 코드로 만들어 타인 소리를 저장소에 두지 않는다 (D-50) ──
 const GOLDEN = join(ROOT, 'packages/scoring/test/golden');
-const GOLDEN_FILES = ['길거리_50점', '길거리_62점', '길거리_80점', '길거리_87점', '길거리_96점'];
 mkdirSync(GOLDEN, { recursive: true });
-for (const name of GOLDEN_FILES) {
-  const file = files.find((f) => f.normalize('NFC').startsWith(name + '_') || f.normalize('NFC').startsWith(name + '.'))!;
-  const pcm = decode(file).subarray(0, 15 * SR);
-  const id = `golden-${/_(\d+)점/.exec(name)![1]}`;
-  writeFileSync(join(GOLDEN, `${id}.f32`), new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength));
-  writeFileSync(join(GOLDEN, `${id}.json`), JSON.stringify(score(pcm, SR, { calibration: finalCal }), null, 2) + '\n');
+for (const [id, opts] of Object.entries(GOLDEN_CASES)) {
+  writeFileSync(join(GOLDEN, `${id}.json`), JSON.stringify(score(crunch(opts), SR, { calibration: finalCal }), null, 2) + '\n');
 }
-console.log(`저장: ${CAL_OUT}, ${RESULTS_OUT}, 골든 ${GOLDEN_FILES.length}개`);
+console.log(`저장: ${CAL_OUT}, ${RESULTS_OUT}, 골든 ${Object.keys(GOLDEN_CASES).length}개`);
