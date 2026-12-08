@@ -34,6 +34,12 @@ export const isPreviewHost = (host: string = location.hostname): boolean => /\.b
  */
 export const isTossHost = (host: string = location.hostname): boolean => /\.tossmini\.com$/.test(host);
 
+/**
+ * 시즌 종료 스위치 (D-49). true면 광고를 켜지 않는다 (GA4는 계속 켠다). 다음 시즌에 되살릴 때 `VITE_SEASON_ENDED=0`으로 빌드하거나 기본값을 바꾼다.
+ * e2e는 광고 자리 경로를 계속 검증하도록 playwright.config.ts에서 0으로 빌드한다.
+ */
+export const SEASON_ENDED: boolean = import.meta.env.VITE_SEASON_ENDED !== '0';
+
 /** Android 인앱 → Chrome으로 현재 페이지를 여는 intent 링크 */
 export function chromeIntentUrl(loc: Location = location): string {
   return `intent://${loc.host}${loc.pathname}${loc.search}#Intent;scheme=${loc.protocol.replace(':', '')};package=com.android.chrome;end`;

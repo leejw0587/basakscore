@@ -31,3 +31,6 @@ Claude outputs/
 
 # 개인용 촬영 가이드
 docs/sample-shooting-guide.md
+
+# GA4·BigQuery 내보내기 (방문자 식별자 포함, 커밋 금지)
+calibration/Analytics/

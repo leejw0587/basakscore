@@ -171,7 +171,7 @@ test('정적 페이지: 소개·개인정보처리방침·문의 (광고 없음,
   await expect(page.getByText('보관 기간은 14개월입니다.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'support@basakscore.online' }).first()).toHaveAttribute('href', 'mailto:support@basakscore.online');
 
-  await expect(page.getByText('이 방침은 2026년 11월 1일부터 적용됩니다.')).toBeVisible();
+  await expect(page.getByText('이 방침은 2026년 12월 10일부터 적용됩니다.')).toBeVisible();
   await expect(page.getByRole('heading', { name: '외부 서비스와 국외 이전' })).toBeVisible();
   await expect(page.getByRole('heading', { name: '개인정보 보호책임자' })).toBeVisible();
 

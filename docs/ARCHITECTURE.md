@@ -215,7 +215,7 @@ File
 ## 12. 시즌 종료 절차
 
 1. GA4 보고서와 BigQuery 테이블을 CSV로 내보내기 (BigQuery 샌드박스는 60일 후 자동 삭제).
-2. 광고 스크립트와 GA4 제거 → 재배포.
-3. `basakscore.pages.dev`는 데모로 유지. `basakscore.online`은 만료되도록 둔다.
+2. 광고 끄기(`SEASON_ENDED`) → 재배포. GA4는 유지한다 (D-49).
+3. 사이트는 내리지 않는다 (D-49). 도메인은 결제된 기간까지 유지하고 자동 갱신만 끈다. 광고만 끄고 GA4는 유지하며, 방침·이용 조건에서 광고 문장을 뺀다.
 4. Python으로 시즌 리포트 작성 → `docs/season-report.md`.
 5. 저장소 공개 전 점검: `samples/` 미포함, 비밀 값 없음, README 작성.

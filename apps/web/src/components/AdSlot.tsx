@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AD_LABEL } from '../lib/copy';
-import { isPreviewHost, isTossHost } from '../lib/env';
+import { SEASON_ENDED, isPreviewHost, isTossHost } from '../lib/env';
 
 /** 카카오 애드핏 단위 크기. AdFit에서 단위를 만들 때 같은 크기로 만든다 (SETUP-LOG.md) */
 const AD_W = 320;
@@ -18,7 +18,7 @@ const UNITS = {
  * 랜딩·정적 페이지에는 두지 않는다. 저장·공유 버튼과는 24px 이상 띄운다.
  */
 export function AdSlot({ slot }: { slot: keyof typeof UNITS }) {
-  const unit = isPreviewHost() ? undefined : UNITS[slot]; // 미리보기에서는 광고 단위를 쓰지 않는다 (자기 광고 클릭 방지)
+  const unit = SEASON_ENDED || isPreviewHost() ? undefined : UNITS[slot]; // 미리보기에서는 광고 단위를 쓰지 않는다 (자기 광고 클릭 방지)
   useEffect(() => {
     if (!unit) return;
     const s = document.createElement('script');
@@ -28,7 +28,7 @@ export function AdSlot({ slot }: { slot: keyof typeof UNITS }) {
     return () => s.remove();
   }, [unit]);
 
-  if (isTossHost()) return null; // 토스 미니앱에는 광고를 두지 않는다 (자리표시도 없음)
+  if (SEASON_ENDED || isTossHost()) return null; // 시즌 종료(D-49)와 토스 미니앱에는 광고를 두지 않는다 (자리표시도 없음)
 
   return (
     <div

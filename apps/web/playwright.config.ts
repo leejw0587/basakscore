@@ -7,7 +7,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 3,
   use: { baseURL: 'http://localhost:4173', reducedMotion: 'reduce' },
   webServer: {
-    command: 'pnpm build && pnpm preview',
+    command: 'VITE_SEASON_ENDED=0 pnpm build && pnpm preview', // 시즌 중 광고 자리 경로를 검증한다 (D-49)
     url: 'http://localhost:4173',
     reuseExistingServer: true,
     timeout: 120_000,
