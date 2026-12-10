@@ -34,3 +34,7 @@ docs/sample-shooting-guide.md
 
 # GA4·BigQuery 내보내기 (방문자 식별자 포함, 커밋 금지)
 calibration/Analytics/
+
+# 토스 콘솔 등록용 이미지 (개인 보관)
+docs/design/toss/
+docs/design/toss-logo-600.png

@@ -98,4 +98,4 @@ pnpm --filter web build     # 배포 빌드 → apps/web/dist
 ## 라이선스
 
 - 코드: 별도 라이선스를 두지 않았습니다 (모든 권리 보유).
-- 폰트: Galmuri, IBM Plex Mono, Pretendard 모두 SIL Open Font License 1.1을 따릅니다.
+- 폰트: Galmuri, IBM Plex, Pretendard 모두 SIL Open Font License 1.1을 따릅니다. 라이선스 전문은 `docs/design/fonts/`와 `apps/web/public/fonts/`의 `OFL-*.txt`에 있습니다. 사이트에서는 쓰는 글자만 남긴 서브셋을 씁니다.
