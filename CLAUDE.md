@@ -109,3 +109,4 @@ pnpm --filter web build:toss      # 앱인토스 번들 → apps/web/basakscore.
 - 2026-10-22: CRISP 버전 관리(D-46): `packages/scoring/src/version.ts`의 `CRISP_VERSION` 한 곳에서 헤더·영수증·재감정 기록이 읽고, 재감정 기록은 `해시@버전`. 업데이트 기록 페이지 `/updates`(헤더 버전·소개 페이지 링크). LIVE의 점수 동결은 버전 릴리스 규칙으로 바뀜. 단위 테스트 37+6+20개·e2e 34개.
 - 2026-10-22: 배포 모드를 `LIVE`로 전환 (디스코드 서버 소프트 런칭, D-47). 이후 main 직접 푸시 금지(브랜치+PR), 점수 변경은 CRISP 버전 릴리스로. 릴스·본격 바이럴은 플라타너스 잎이 떨어지기 시작할 때.
 - 2026-11-12: 앱인토스(토스 미니앱) 병행 시작 (D-48). `pnpm --filter web build:toss` → `apps/web/basakscore.ait`(동작 확인용, 광고 없음, `isTossHost()`). 다음: 🧑 콘솔에 `basakscore` 등록·번들 업로드·QR 테스트 → 결과에 따라 입력·저장·공유·헤더·주소 표기 분기.
+- 2026-12-09~10: **시즌 종료** (D-49, D-50). 광고만 끄고(`SEASON_ENDED`) GA4·사이트·토스 미니앱은 유지, 방침에서 광고 문장 제거. 시즌 리포트 최종본(`docs/season-report.md`). 골든 입력을 합성음으로 바꾸고 git 기록에서 타인 소리를 지운 뒤 저장소 공개. 폰트 OFL 전문 추가. 다음 판단은 2027년 10월 (season-report §6).
